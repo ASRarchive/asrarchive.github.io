@@ -135,6 +135,11 @@
       transition: background-color 0.2s, border-color 0.2s;
     }
 
+    /* Página com titulos: false -> a faixa inteira de títulos some do topo */
+    .toc-horizontal-bar.toc-oculta {
+      display: none;
+    }
+
     .toc-horizontal-bar::-webkit-scrollbar {
       height: 4px;
     }
@@ -562,6 +567,18 @@
     //
     // ATALHO: se o nome exibido puder ser igual ao nome do arquivo (sem o .html),
     // você pode escrever só o arquivo entre aspas, por exemplo:  "pagina1.html",
+    // (nesse formato curto a barra de títulos sempre aparece; para desligá-la, use o formato com chaves)
+    //
+    // OPÇÃO (opcional): BARRA DE TÍTULOS H1/H2 NO TOPO, PÁGINA POR PÁGINA
+    //   Por padrão, toda página mostra no topo a barra horizontal com os títulos H1/H2.
+    //   Para a página NÃO ter essa barra (ex.: uma página que já tem cabeçalho próprio),
+    //   acrescente  titulos: false  na linha dela:
+    //
+    //        { nome: "Nome", arquivo: "pagina.html", titulos: false },
+    //
+    //   - Sem essa opção, ou com  titulos: true , a barra aparece normalmente.
+    //   - Com  titulos: false , a faixa inteira some e sobra só o botão do menu e o nome da página.
+    //   - Para voltar a mostrar a barra, apague  , titulos: false  da linha (ou troque por true).
     // =====================================================================
     const PAGINAS = [
       { nome: "1980s",     arquivo: "1980s.html" },
@@ -570,10 +587,12 @@
       { nome: "ÍDOLOS",    arquivo: "IDOLOS.html" },
       { nome: "JOGADORES", arquivo: "JOGADORES.html" },
       { nome: "DERBY",     arquivo: "DERBY.html" },
-      { nome: "ESTATÍSTICAS",     arquivo: "francesco_totti_stats_offline.html"}
+      { nome: "ESTATÍSTICAS", arquivo: "francesco_totti_stats_offline.html", titulos: false }
 
       // Adicione mais linhas seguindo o mesmo padrão (lembre da vírgula na linha de cima!):
       // ,{ nome: "Página 3", arquivo: "pagina3.html" }
+      // Página SEM a barra de títulos H1/H2 no topo:
+      // ,{ nome: "Página 4", arquivo: "pagina4.html", titulos: false }
     ];
     // =====================================================================
   </script>
@@ -588,7 +607,7 @@
       const DARK_MODE_KEY = 'asrarchive-dark-mode';
 
       const state = {
-        pages: [],            // [{ id, slug, nome, arquivo }]
+        pages: [],            // [{ id, slug, nome, arquivo, titulos }]
         activePageId: null,
         darkMode: false,
         configError: null
@@ -638,6 +657,7 @@
         PAGINAS.forEach((item, i) => {
           let nome = '';
           let arquivo = '';
+          let titulos = true; // padrão: mostra a barra de títulos H1/H2
 
           if (typeof item === 'string') {
             arquivo = item.trim();
@@ -645,6 +665,7 @@
           } else if (item && typeof item === 'object') {
             arquivo = String(item.arquivo || '').trim();
             nome = String(item.nome || '').trim() || nomeDoArquivoSemExtensao(arquivo);
+            titulos = item.titulos !== false; // só esconde se estiver escrito  titulos: false
           }
 
           if (!arquivo) {
@@ -657,7 +678,8 @@
             id: 'pagina-' + i,
             slug: slug,
             nome: nome,
-            arquivo: arquivo
+            arquivo: arquivo,
+            titulos: titulos
           });
         });
 
@@ -921,6 +943,9 @@
       pageFrame.addEventListener('load', () => {
         if (state.activePageId === HOME_PAGE_ID) return;
 
+        const paginaAtiva = state.pages.find((p) => p.id === state.activePageId);
+        const mostrarTitulos = !paginaAtiva || paginaAtiva.titulos !== false;
+
         let doc = null;
         try {
           doc = pageFrame.contentDocument;
@@ -931,6 +956,7 @@
         // Em navegadores Android que isolam file:// por arquivo (Chrome/Brave),
         // o iframe exibe a página normalmente, apenas sem leitura externa do DOM.
         if (!doc) {
+          if (!mostrarTitulos) return;
           tocList.innerHTML = '';
           const msg = document.createElement('div');
           msg.className = 'toc-empty';
@@ -940,7 +966,9 @@
         }
 
         try {
-          buildHorizontalHeadingsBar(doc);
+          if (mostrarTitulos) {
+            buildHorizontalHeadingsBar(doc);
+          }
           setupInternalLinks(doc);
 
           if (pendingAnchor) {
@@ -964,6 +992,7 @@
 
         tocList.innerHTML = '';
         tocList.scrollLeft = 0;
+        tocList.classList.remove('toc-oculta');
 
         pageFrame.classList.add('hidden');
         homeView.classList.remove('hidden');
@@ -988,6 +1017,12 @@
         state.activePageId = page.id;
         currentPageTitle.textContent = page.nome;
         atualizarItemAtivoDoMenu();
+
+        // Opção titulos: false na lista PAGINAS -> esconde a faixa de títulos H1/H2
+        tocList.classList.toggle('toc-oculta', page.titulos === false);
+        if (page.titulos === false) {
+          tocList.innerHTML = '';
+        }
 
         homeView.classList.add('hidden');
         pageFrame.classList.remove('hidden');
