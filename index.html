@@ -4,33 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ASRarchive</title>
-
-  <!-- Ícones do site (favicon, atalho na tela inicial). Os arquivos ficam na MESMA PASTA do index.html:
-       favicon.ico, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png, manifest.webmanifest -->
-  <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="manifest" href="manifest.webmanifest" />
   <style>
+    /* Tema escuro fixo (sem botão de alternar) */
     :root {
-      --bg-bar: #ffffff;
-      --bg-toc: #fafafa;
-      --bg-sidebar: #ffffff;
-      --bg-hover: #f0f1f4;
-      --bg-active: #fdf2f4;
-      --bg-canvas: #f8f9fa;
-      --text-primary: #111827;
-      --text-secondary: #6b7280;
-      --border-color: #e5e7eb;
-      --accent: #7a1c2e;
-      --accent-hover: #5e1422;
-      --accent-secondary: #c2591b;
-      --accent-text: #ffffff;
-      --shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
-      --backdrop: rgba(0, 0, 0, 0.45);
-    }
-
-    body.dark-mode {
+      color-scheme: dark;
       --bg-bar: #121214;
       --bg-toc: #17171a;
       --bg-sidebar: #161619;
@@ -140,11 +117,6 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
       transition: background-color 0.2s, border-color 0.2s;
-    }
-
-    /* Página com titulos: false -> a faixa inteira de títulos some do topo */
-    .toc-horizontal-bar.toc-oculta {
-      display: none;
     }
 
     .toc-horizontal-bar::-webkit-scrollbar {
@@ -271,56 +243,6 @@
       background-color: var(--bg-hover);
     }
 
-    .sidebar-actions {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .dark-mode-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 4px 2px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-primary);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .switch {
-      position: relative;
-      width: 40px;
-      height: 22px;
-      background-color: var(--border-color);
-      border-radius: 999px;
-      transition: background-color 0.2s;
-    }
-
-    .switch::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background-color: #ffffff;
-      transition: transform 0.2s;
-    }
-
-    body.dark-mode .switch {
-      background-color: var(--accent);
-    }
-
-    body.dark-mode .switch::after {
-      transform: translateX(18px);
-    }
-
     /* Menu lateral: INÍCIO + lista automática das páginas */
     .page-list {
       list-style: none;
@@ -367,10 +289,6 @@
     }
 
     .page-item.active .page-select-btn {
-      color: var(--accent);
-    }
-
-    body.dark-mode .page-item.active .page-select-btn {
       color: var(--accent-secondary);
     }
 
@@ -469,6 +387,100 @@
       word-break: break-all;
     }
 
+    /* Barra vertical de seções da temporada (liga/desliga por página com secoes: true) */
+    .sec-nav {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      z-index: 50;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .sec-nav.hidden {
+      display: none;
+    }
+
+    .sec-nav-handle {
+      width: 22px;
+      height: 68px;
+      border: 1px solid var(--border-color);
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      background-color: var(--bg-bar);
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.88;
+      flex-shrink: 0;
+    }
+
+    .sec-nav-handle:hover,
+    .sec-nav.open .sec-nav-handle {
+      color: var(--text-primary);
+      opacity: 1;
+    }
+
+    .sec-nav-panel {
+      display: none;
+      flex-direction: column;
+      width: min(196px, 62vw);
+      max-height: min(70vh, 440px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 6px 8px 8px;
+      background-color: var(--bg-bar);
+      border: 1px solid var(--border-color);
+      border-right: none;
+      border-radius: 12px 0 0 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .sec-nav.open .sec-nav-panel {
+      display: flex;
+    }
+
+    .sec-nav-season {
+      padding: 4px 8px 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-secondary);
+    }
+
+    .sec-nav-item {
+      width: 100%;
+      border: none;
+      border-left: 3px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+      padding: 9px 8px;
+      cursor: pointer;
+      line-height: 1.25;
+    }
+
+    .sec-nav-item:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .sec-nav-item.active {
+      background-color: var(--bg-active);
+      border-left-color: var(--accent-secondary);
+      color: var(--text-primary);
+    }
+
     /* O iframe mantém o fundo branco padrão do navegador para não alterar o layout das páginas */
     #page-frame {
       width: 100%;
@@ -509,13 +521,6 @@
       <button type="button" class="close-sidebar-btn" id="close-sidebar-btn" aria-label="Fechar menu">×</button>
     </div>
 
-    <div class="sidebar-actions">
-      <div class="dark-mode-row" id="dark-mode-toggle" role="switch" aria-checked="false" tabindex="0">
-        <span>Modo escuro (menus)</span>
-        <div class="switch"></div>
-      </div>
-    </div>
-
     <ul class="page-list" id="pinned-page-list">
       <li class="page-item" id="home-page-item">
         <button type="button" class="page-select-btn" id="home-select-btn">INÍCIO</button>
@@ -532,6 +537,15 @@
     </section>
 
     <iframe id="page-frame" class="hidden" title="Conteúdo da página"></iframe>
+
+    <!-- Barra vertical de seções (FICHA TÉCNICA, JOGOS, etc.) da temporada em que você está -->
+    <div class="sec-nav hidden" id="sec-nav">
+      <div class="sec-nav-panel" id="sec-nav-panel" role="navigation" aria-label="Seções da temporada">
+        <div class="sec-nav-season" id="sec-nav-season"></div>
+        <div id="sec-nav-list"></div>
+      </div>
+      <button type="button" class="sec-nav-handle" id="sec-nav-handle" aria-expanded="false" aria-label="Abrir seções da temporada">&#8249;</button>
+    </div>
   </main>
 
 
@@ -574,33 +588,44 @@
     //
     // ATALHO: se o nome exibido puder ser igual ao nome do arquivo (sem o .html),
     // você pode escrever só o arquivo entre aspas, por exemplo:  "pagina1.html",
-    // (nesse formato curto a barra de títulos sempre aparece; para desligá-la, use o formato com chaves)
     //
-    // OPÇÃO (opcional): BARRA DE TÍTULOS H1/H2 NO TOPO, PÁGINA POR PÁGINA
-    //   Por padrão, toda página mostra no topo a barra horizontal com os títulos H1/H2.
-    //   Para a página NÃO ter essa barra (ex.: uma página que já tem cabeçalho próprio),
-    //   acrescente  titulos: false  na linha dela:
-    //
-    //        { nome: "Nome", arquivo: "pagina.html", titulos: false },
-    //
-    //   - Sem essa opção, ou com  titulos: true , a barra aparece normalmente.
-    //   - Com  titulos: false , a faixa inteira some e sobra só o botão do menu e o nome da página.
-    //   - Para voltar a mostrar a barra, apague  , titulos: false  da linha (ou troque por true).
+    // BARRA VERTICAL DE SEÇÕES (opcional, liga e desliga por página):
+    //   Para ligar em uma página, acrescente  secoes: true  na linha dela, assim:
+    //        { nome: "1980s", arquivo: "1980s.html", secoes: true },
+    //   Sem isso (ou com secoes: false) a barra não aparece naquela página.
+    //   As palavras que viram atalho ficam na lista SECOES_PALAVRAS, logo abaixo da PAGINAS.
     // =====================================================================
     const PAGINAS = [
-      { nome: "1980s",     arquivo: "1980s.html" },
-      { nome: "1990s",     arquivo: "1990s.html" },
-      { nome: "2000s",     arquivo: "2000s.html" },
-      { nome: "2010s",     arquivo: "2010s.html" },
+      { nome: "1980s",     arquivo: "1980s.html", secoes: true },
+      { nome: "1990s",     arquivo: "1990s.html", secoes: true },
+      { nome: "2000s",     arquivo: "2000s.html", secoes: true },
       { nome: "ÍDOLOS",    arquivo: "IDOLOS.html" },
       { nome: "JOGADORES", arquivo: "JOGADORES.html" },
       { nome: "DERBY",     arquivo: "DERBY.html" },
-      { nome: "ESTATÍSTICAS", arquivo: "statsplayer.html", titulos: false }
+      { nome: "ESTATÍSTICAS",     arquivo: "francesco_totti_stats_offline.html"}
 
       // Adicione mais linhas seguindo o mesmo padrão (lembre da vírgula na linha de cima!):
       // ,{ nome: "Página 3", arquivo: "pagina3.html" }
-      // Página SEM a barra de títulos H1/H2 no topo:
-      // ,{ nome: "Página 4", arquivo: "pagina4.html", titulos: false }
+    ];
+    // =====================================================================
+
+    // =====================================================================
+    // PALAVRAS QUE VIRAM ATALHO NA BARRA VERTICAL (só nas páginas com secoes: true)
+    // =====================================================================
+    // Só vira atalho um PARÁGRAFO INTEIRO em negrito cujo texto seja exatamente uma
+    // destas palavras (maiúsculas, minúsculas e acentos não importam). Por isso a palavra
+    // "jogos" no meio de uma frase, no cabeçalho de uma tabela ou numa linha de partida
+    // nunca vira atalho. A ordem dos botões é a ordem em que aparecem na página.
+    // Para adicionar uma seção nova, acrescente a palavra aqui (ex.: "GALERIA").
+    // =====================================================================
+    const SECOES_PALAVRAS = [
+      "FICHA TÉCNICA",
+      "DESEMPENHO",
+      "CONTRATAÇÕES",
+      "XI INICIAL",
+      "ARTILHEIROS",
+      "JOGOS",
+      "MOMENTOS CHAVE"
     ];
     // =====================================================================
   </script>
@@ -612,12 +637,10 @@
       // ESTADO
       // -------------------------------------------------------------------
       const HOME_PAGE_ID = '__home__';
-      const DARK_MODE_KEY = 'asrarchive-dark-mode';
 
       const state = {
-        pages: [],            // [{ id, slug, nome, arquivo, titulos }]
+        pages: [],            // [{ id, slug, nome, arquivo }]
         activePageId: null,
-        darkMode: false,
         configError: null
       };
 
@@ -637,7 +660,6 @@
       const homeSelectBtn = document.getElementById('home-select-btn');
       const currentPageTitle = document.getElementById('current-page-title');
       const tocList = document.getElementById('toc-list');
-      const darkModeToggle = document.getElementById('dark-mode-toggle');
       const homeView = document.getElementById('home-view');
       const homeLogoImg = document.getElementById('home-logo-img');
       const homeContent = document.getElementById('home-content');
@@ -665,7 +687,7 @@
         PAGINAS.forEach((item, i) => {
           let nome = '';
           let arquivo = '';
-          let titulos = true; // padrão: mostra a barra de títulos H1/H2
+          let secoes = false;
 
           if (typeof item === 'string') {
             arquivo = item.trim();
@@ -673,7 +695,7 @@
           } else if (item && typeof item === 'object') {
             arquivo = String(item.arquivo || '').trim();
             nome = String(item.nome || '').trim() || nomeDoArquivoSemExtensao(arquivo);
-            titulos = item.titulos !== false; // só esconde se estiver escrito  titulos: false
+            secoes = item.secoes === true;
           }
 
           if (!arquivo) {
@@ -687,7 +709,7 @@
             slug: slug,
             nome: nome,
             arquivo: arquivo,
-            titulos: titulos
+            secoes: secoes
           });
         });
 
@@ -695,37 +717,6 @@
           console.warn(avisos.join('\n'));
         }
       }
-
-      // -------------------------------------------------------------------
-      // MODO ESCURO (somente menus)
-      // -------------------------------------------------------------------
-      function applyDarkMode(enabled) {
-        state.darkMode = Boolean(enabled);
-        document.body.classList.toggle('dark-mode', state.darkMode);
-        darkModeToggle.setAttribute('aria-checked', String(state.darkMode));
-        try {
-          localStorage.setItem(DARK_MODE_KEY, state.darkMode ? '1' : '0');
-        } catch (_) {}
-      }
-
-      function lerModoEscuroSalvo() {
-        try {
-          return localStorage.getItem(DARK_MODE_KEY) === '1';
-        } catch (_) {
-          return false;
-        }
-      }
-
-      darkModeToggle.addEventListener('click', () => {
-        applyDarkMode(!state.darkMode);
-      });
-
-      darkModeToggle.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          applyDarkMode(!state.darkMode);
-        }
-      });
 
       // -------------------------------------------------------------------
       // MENU LATERAL
@@ -927,6 +918,264 @@
       window.addEventListener('hashchange', handleHashChange);
 
       // -------------------------------------------------------------------
+      // BARRA VERTICAL DE SEÇÕES (FICHA TÉCNICA, JOGOS, MOMENTOS CHAVE...)
+      // Só roda nas páginas da lista PAGINAS com  secoes: true
+      //
+      // Como funciona (resumo):
+      //  1) Percorre a página em ordem. Cada H1/H2 abre uma "temporada".
+      //  2) Um parágrafo só vira seção se o texto INTEIRO dele for uma das palavras de
+      //     SECOES_PALAVRAS e estiver em negrito. Cada seção fica presa à temporada
+      //     (H1/H2) que veio antes dela.
+      //  3) O botão leva ao elemento exato guardado, nunca procura pelo nome. Por isso
+      //     "MOMENTOS CHAVE" de 1994/95 só pode levar ao de 1994/95.
+      //  4) Ao rolar, a barra mostra só as seções da temporada que está na tela.
+      // -------------------------------------------------------------------
+      const secNav = document.getElementById('sec-nav');
+      const secNavHandle = document.getElementById('sec-nav-handle');
+      const secNavSeason = document.getElementById('sec-nav-season');
+      const secNavList = document.getElementById('sec-nav-list');
+
+      const secState = {
+        win: null,            // janela (window) do iframe da página aberta
+        temporadas: [],       // [{ titulo, el, itens: [{ nome, el }] }]
+        temporadaAtual: -1,   // índice da temporada exibida na barra
+        itemAtivo: -1,        // índice da seção destacada
+        pausado: false,       // true enquanto a rolagem do clique está acontecendo
+        timerPausa: null,
+        rafPendente: false
+      };
+
+      function textoNormalizado(t) {
+        return String(t || '')
+          .replace(/\u00a0/g, ' ')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toUpperCase();
+      }
+
+      function telaEstreita() {
+        return window.matchMedia('(max-width: 700px)').matches;
+      }
+
+      function abrirPainelSecoes() {
+        secNav.classList.add('open');
+        secNavHandle.setAttribute('aria-expanded', 'true');
+        secNavHandle.innerHTML = '&#8250;';
+      }
+
+      function fecharPainelSecoes() {
+        secNav.classList.remove('open');
+        secNavHandle.setAttribute('aria-expanded', 'false');
+        secNavHandle.innerHTML = '&#8249;';
+      }
+
+      secNavHandle.addEventListener('click', () => {
+        if (secNav.classList.contains('open')) fecharPainelSecoes();
+        else abrirPainelSecoes();
+      });
+
+      function limparBarraSecoes() {
+        clearTimeout(secState.timerPausa);
+        secState.win = null;
+        secState.temporadas = [];
+        secState.temporadaAtual = -1;
+        secState.itemAtivo = -1;
+        secState.pausado = false;
+        secNav.classList.add('hidden');
+        fecharPainelSecoes();
+        secNavList.innerHTML = '';
+        secNavSeason.textContent = '';
+      }
+
+      // Devolve o nome do atalho se o parágrafo for um rótulo de seção; senão, null
+      function nomeDaSecao(win, p, mapaDePalavras) {
+        const chave = textoNormalizado(p.textContent);
+        if (!mapaDePalavras.has(chave)) return null;
+
+        // Palavra solta dentro de tabela, lista ou citação nunca conta
+        if (p.closest('table, li, blockquote')) return null;
+
+        // O parágrafo inteiro precisa estar em negrito
+        let textoNegrito = '';
+        p.querySelectorAll('strong, b').forEach((el) => { textoNegrito += el.textContent; });
+        const tudoNegrito = textoNormalizado(textoNegrito) === chave;
+
+        const peso = win.getComputedStyle(p).fontWeight;
+        const negritoPorEstilo = peso === 'bold' || parseInt(peso, 10) >= 600;
+
+        if (!tudoNegrito && !negritoPorEstilo) return null;
+        return mapaDePalavras.get(chave);
+      }
+
+      function lerSecoesDaPagina(doc) {
+        const palavras = (typeof SECOES_PALAVRAS !== 'undefined' && Array.isArray(SECOES_PALAVRAS))
+          ? SECOES_PALAVRAS
+          : [];
+        const mapa = new Map();
+        palavras.forEach((w) => mapa.set(textoNormalizado(w), String(w).trim()));
+
+        const temporadas = [];
+        let atual = null;
+
+        doc.body.querySelectorAll('h1, h2, p').forEach((el) => {
+          const tag = el.tagName;
+
+          if (tag === 'H1' || tag === 'H2') {
+            const titulo = el.textContent.trim();
+            if (!titulo) return;
+            atual = { titulo: titulo, el: el, itens: [] };
+            temporadas.push(atual);
+            return;
+          }
+
+          if (!atual) return;
+          const nome = nomeDaSecao(doc.defaultView, el, mapa);
+          if (nome) atual.itens.push({ nome: nome, el: el });
+        });
+
+        // Se a mesma palavra aparecer duas vezes na mesma temporada: JOGOS, JOGOS 2...
+        temporadas.forEach((t) => {
+          const vistos = {};
+          t.itens.forEach((it) => {
+            vistos[it.nome] = (vistos[it.nome] || 0) + 1;
+            if (vistos[it.nome] > 1) it.nome = it.nome + ' ' + vistos[it.nome];
+          });
+        });
+
+        return temporadas;
+      }
+
+      function renderizarSecoesDaTemporada(temporada) {
+        secNavSeason.textContent = temporada.titulo;
+        secNavList.innerHTML = '';
+
+        temporada.itens.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sec-nav-item';
+          btn.textContent = item.nome;
+          btn.dataset.idx = String(idx);
+          btn.addEventListener('click', () => {
+            irParaSecao(idx);
+            if (telaEstreita()) fecharPainelSecoes();
+          });
+          secNavList.appendChild(btn);
+        });
+      }
+
+      function destacarSecao(idx) {
+        secState.itemAtivo = idx;
+        secNavList.querySelectorAll('.sec-nav-item').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.idx) === idx);
+        });
+      }
+
+      function irParaSecao(idx) {
+        const temporada = secState.temporadas[secState.temporadaAtual];
+        if (!temporada || !temporada.itens[idx]) return;
+
+        // Pausa a atualização automática enquanto a rolagem suave acontece,
+        // para o destaque não ficar pulando pelas seções do caminho
+        secState.pausado = true;
+        clearTimeout(secState.timerPausa);
+        secState.timerPausa = setTimeout(liberarAtualizacao, 450);
+
+        destacarSecao(idx);
+        temporada.itens[idx].el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function liberarAtualizacao() {
+        secState.pausado = false;
+        atualizarBarraSecoes();
+      }
+
+      // Descobre a temporada e a seção que estão na tela e atualiza a barra
+      function atualizarBarraSecoes() {
+        secState.rafPendente = false;
+        const win = secState.win;
+        if (!win || secState.pausado) return;
+
+        let doc;
+        try { doc = win.document; } catch (_) { return; }
+
+        const alturaJanela = win.innerHeight;
+        const raiz = doc.scrollingElement || doc.documentElement;
+        const noFinal = raiz.scrollTop + alturaJanela >= raiz.scrollHeight - 4;
+
+        // Linha de referência: 30% da altura da tela (ou o fim da tela quando a página chegou ao final)
+        const linha = noFinal ? alturaJanela : alturaJanela * 0.3;
+
+        const temporadas = secState.temporadas;
+        let iTemporada = -1;
+        for (let i = temporadas.length - 1; i >= 0; i--) {
+          if (temporadas[i].el.getBoundingClientRect().top <= linha) {
+            iTemporada = i;
+            break;
+          }
+        }
+
+        if (iTemporada < 0 || temporadas[iTemporada].itens.length === 0) {
+          secNav.classList.add('hidden');
+          secState.temporadaAtual = -1;
+          return;
+        }
+
+        secNav.classList.remove('hidden');
+
+        if (iTemporada !== secState.temporadaAtual) {
+          secState.temporadaAtual = iTemporada;
+          secState.itemAtivo = -1;
+          renderizarSecoesDaTemporada(temporadas[iTemporada]);
+        }
+
+        const itens = temporadas[iTemporada].itens;
+        let iItem = -1;
+        for (let i = itens.length - 1; i >= 0; i--) {
+          if (itens[i].el.getBoundingClientRect().top <= linha) {
+            iItem = i;
+            break;
+          }
+        }
+        if (iItem !== secState.itemAtivo) destacarSecao(iItem);
+      }
+
+      function agendarAtualizacaoSecoes() {
+        // Durante a rolagem de um clique: só espera a rolagem parar para liberar
+        if (secState.pausado) {
+          clearTimeout(secState.timerPausa);
+          secState.timerPausa = setTimeout(liberarAtualizacao, 150);
+          return;
+        }
+        if (secState.rafPendente) return;
+        secState.rafPendente = true;
+        requestAnimationFrame(atualizarBarraSecoes);
+      }
+
+      function configurarBarraSecoes(doc) {
+        limparBarraSecoes();
+
+        const win = doc.defaultView;
+        if (!win || !doc.body) return;
+
+        secState.temporadas = lerSecoesDaPagina(doc);
+        const temAlgumaSecao = secState.temporadas.some((t) => t.itens.length > 0);
+        if (!temAlgumaSecao) return;
+
+        secState.win = win;
+        win.addEventListener('scroll', agendarAtualizacaoSecoes, { passive: true });
+        win.addEventListener('resize', agendarAtualizacaoSecoes);
+
+        // Em tela estreita, tocar no texto da página fecha o painel
+        doc.addEventListener('pointerdown', () => {
+          if (telaEstreita()) fecharPainelSecoes();
+        }, { passive: true });
+
+        atualizarBarraSecoes();
+      }
+
+      // -------------------------------------------------------------------
       // CARREGAMENTO NATIVO NO IFRAME (SEM FETCH / SEM DUPLICAÇÃO EM RAM)
       // -------------------------------------------------------------------
       function limparObserverDeTitulos() {
@@ -951,9 +1200,6 @@
       pageFrame.addEventListener('load', () => {
         if (state.activePageId === HOME_PAGE_ID) return;
 
-        const paginaAtiva = state.pages.find((p) => p.id === state.activePageId);
-        const mostrarTitulos = !paginaAtiva || paginaAtiva.titulos !== false;
-
         let doc = null;
         try {
           doc = pageFrame.contentDocument;
@@ -964,7 +1210,7 @@
         // Em navegadores Android que isolam file:// por arquivo (Chrome/Brave),
         // o iframe exibe a página normalmente, apenas sem leitura externa do DOM.
         if (!doc) {
-          if (!mostrarTitulos) return;
+          limparBarraSecoes();
           tocList.innerHTML = '';
           const msg = document.createElement('div');
           msg.className = 'toc-empty';
@@ -974,10 +1220,16 @@
         }
 
         try {
-          if (mostrarTitulos) {
-            buildHorizontalHeadingsBar(doc);
-          }
+          buildHorizontalHeadingsBar(doc);
           setupInternalLinks(doc);
+
+          // Barra vertical de seções: só nas páginas com secoes: true
+          const paginaAberta = state.pages.find((p) => p.id === state.activePageId);
+          if (paginaAberta && paginaAberta.secoes) {
+            configurarBarraSecoes(doc);
+          } else {
+            limparBarraSecoes();
+          }
 
           if (pendingAnchor) {
             const anchorToOpen = pendingAnchor;
@@ -992,6 +1244,7 @@
 
       function selectHomePage() {
         limparObserverDeTitulos();
+        limparBarraSecoes();
         state.activePageId = HOME_PAGE_ID;
         currentPageTitle.textContent = 'Início';
         atualizarItemAtivoDoMenu();
@@ -1000,7 +1253,6 @@
 
         tocList.innerHTML = '';
         tocList.scrollLeft = 0;
-        tocList.classList.remove('toc-oculta');
 
         pageFrame.classList.add('hidden');
         homeView.classList.remove('hidden');
@@ -1026,12 +1278,6 @@
         currentPageTitle.textContent = page.nome;
         atualizarItemAtivoDoMenu();
 
-        // Opção titulos: false na lista PAGINAS -> esconde a faixa de títulos H1/H2
-        tocList.classList.toggle('toc-oculta', page.titulos === false);
-        if (page.titulos === false) {
-          tocList.innerHTML = '';
-        }
-
         homeView.classList.add('hidden');
         pageFrame.classList.remove('hidden');
 
@@ -1053,6 +1299,7 @@
         }
 
         limparObserverDeTitulos();
+        limparBarraSecoes();
         displayedId = page.id;
         pendingAnchor = targetAnchor;
 
@@ -1229,7 +1476,6 @@
       // INICIALIZAÇÃO
       // -------------------------------------------------------------------
       function init() {
-        applyDarkMode(lerModoEscuroSalvo());
         carregarListaDePaginas();
         renderizarMenuLateral();
         inicializarTelaInicio();
