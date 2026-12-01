@@ -119,6 +119,11 @@
       transition: background-color 0.2s, border-color 0.2s;
     }
 
+    /* Página com titulos: false -> a barra de títulos H1/H2 some por completo */
+    .toc-horizontal-bar.off {
+      display: none;
+    }
+
     .toc-horizontal-bar::-webkit-scrollbar {
       height: 4px;
     }
@@ -547,6 +552,14 @@
     // ATALHO: se o nome exibido puder ser igual ao nome do arquivo (sem o .html),
     // você pode escrever só o arquivo entre aspas, por exemplo:  "pagina1.html",
     //
+    // BARRA DE TÍTULOS H1/H2 NO TOPO (opcional, desliga por página):
+    //   Por padrão toda página mostra a barra de atalhos dos títulos H1/H2 no topo.
+    //   Para DESLIGAR em uma página (ex.: uma página que já tem o próprio cabeçalho),
+    //   acrescente  titulos: false  na linha dela, assim:
+    //        { nome: "ESTATÍSTICAS", arquivo: "statsplayer.html", titulos: false },
+    //   Sem isso (ou com titulos: true) a barra aparece normalmente.
+    //   É independente da segunda barra de seções (secoes: true), uma não afeta a outra.
+    //
     // SEGUNDA BARRA HORIZONTAL DE SEÇÕES (opcional, liga e desliga por página):
     //   Aparece embaixo da barra de temporadas, com FICHA TÉCNICA, JOGOS etc. da temporada atual.
     //   Para ligar em uma página, acrescente  secoes: true  na linha dela, assim:
@@ -562,7 +575,7 @@
       { nome: "ÍDOLOS",    arquivo: "IDOLOS.html" },
       { nome: "JOGADORES", arquivo: "JOGADORES.html" },
       { nome: "DERBY",     arquivo: "DERBY.html" },
-      { nome: "ESTATÍSTICAS",     arquivo: "statsplayer.html"}
+      { nome: "ESTATÍSTICAS", arquivo: "statsplayer.html", titulos: false }
 
       // Adicione mais linhas seguindo o mesmo padrão (lembre da vírgula na linha de cima!):
       // ,{ nome: "Página 3", arquivo: "pagina3.html" }
@@ -648,6 +661,7 @@
           let nome = '';
           let arquivo = '';
           let secoes = false;
+          let titulos = true;
 
           if (typeof item === 'string') {
             arquivo = item.trim();
@@ -656,6 +670,7 @@
             arquivo = String(item.arquivo || '').trim();
             nome = String(item.nome || '').trim() || nomeDoArquivoSemExtensao(arquivo);
             secoes = item.secoes === true;
+            titulos = item.titulos !== false;
           }
 
           if (!arquivo) {
@@ -669,7 +684,8 @@
             slug: slug,
             nome: nome,
             arquivo: arquivo,
-            secoes: secoes
+            secoes: secoes,
+            titulos: titulos
           });
         });
 
@@ -1145,6 +1161,9 @@
       pageFrame.addEventListener('load', () => {
         if (state.activePageId === HOME_PAGE_ID) return;
 
+        const paginaAberta = state.pages.find((p) => p.id === state.activePageId);
+        const mostrarTitulos = !(paginaAberta && paginaAberta.titulos === false);
+
         let doc = null;
         try {
           doc = pageFrame.contentDocument;
@@ -1157,19 +1176,26 @@
         if (!doc) {
           limparBarraSecoes();
           tocList.innerHTML = '';
-          const msg = document.createElement('div');
-          msg.className = 'toc-empty';
-          msg.textContent = 'Atalhos de títulos indisponíveis em modo local restrito (file://).';
-          tocList.appendChild(msg);
+          if (mostrarTitulos) {
+            const msg = document.createElement('div');
+            msg.className = 'toc-empty';
+            msg.textContent = 'Atalhos de títulos indisponíveis em modo local restrito (file://).';
+            tocList.appendChild(msg);
+          }
           return;
         }
 
         try {
-          buildHorizontalHeadingsBar(doc);
+          if (mostrarTitulos) {
+            buildHorizontalHeadingsBar(doc);
+          } else {
+            // Página com titulos: false: não monta a barra de títulos nem o observador dela
+            limparObserverDeTitulos();
+            tocList.innerHTML = '';
+          }
           setupInternalLinks(doc);
 
           // Segunda barra horizontal de seções: só nas páginas com secoes: true
-          const paginaAberta = state.pages.find((p) => p.id === state.activePageId);
           if (paginaAberta && paginaAberta.secoes) {
             configurarBarraSecoes(doc);
           } else {
@@ -1198,6 +1224,7 @@
 
         tocList.innerHTML = '';
         tocList.scrollLeft = 0;
+        tocList.classList.remove('off');
 
         pageFrame.classList.add('hidden');
         homeView.classList.remove('hidden');
@@ -1222,6 +1249,9 @@
         state.activePageId = page.id;
         currentPageTitle.textContent = page.nome;
         atualizarItemAtivoDoMenu();
+
+        // titulos: false na lista PAGINAS -> esconde a barra de títulos H1/H2 desta página
+        tocList.classList.toggle('off', page.titulos === false);
 
         homeView.classList.add('hidden');
         pageFrame.classList.remove('hidden');
