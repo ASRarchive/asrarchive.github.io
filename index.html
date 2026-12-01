@@ -387,97 +387,60 @@
       word-break: break-all;
     }
 
-    /* Barra vertical de seções da temporada (liga/desliga por página com secoes: true) */
-    .sec-nav {
-      position: absolute;
-      top: 50%;
-      right: 0;
-      transform: translateY(-50%);
-      z-index: 50;
+    /* Segunda barra horizontal: seções da temporada (FICHA TÉCNICA, JOGOS...), embaixo da barra de temporadas.
+       Liga por página com secoes: true. Fica sempre no mesmo lugar para a tela não "pular" ao rolar. */
+    .sec-bar {
+      position: relative;
+      background-color: var(--bg-toc);
+      border-top: 1px solid var(--border-color);
       display: flex;
       flex-direction: row;
       align-items: center;
-    }
-
-    .sec-nav.hidden {
-      display: none;
-    }
-
-    .sec-nav-handle {
-      width: 22px;
-      height: 68px;
-      border: 1px solid var(--border-color);
-      border-right: none;
-      border-radius: 10px 0 0 10px;
-      background-color: var(--bg-bar);
-      color: var(--text-secondary);
-      font-size: 16px;
-      line-height: 1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0.88;
-      flex-shrink: 0;
-    }
-
-    .sec-nav-handle:hover,
-    .sec-nav.open .sec-nav-handle {
-      color: var(--text-primary);
-      opacity: 1;
-    }
-
-    .sec-nav-panel {
-      display: none;
-      flex-direction: column;
-      width: min(196px, 62vw);
-      max-height: min(70vh, 440px);
-      overflow-y: auto;
+      gap: 6px;
+      padding: 7px 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
       -webkit-overflow-scrolling: touch;
-      padding: 8px 6px 8px 8px;
+      scrollbar-width: none;
+      min-height: 44px;
+    }
+
+    .sec-bar.off {
+      display: none;
+    }
+
+    .sec-bar.vazia {
+      visibility: hidden;
+    }
+
+    .sec-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sec-item {
+      flex-shrink: 0;
       background-color: var(--bg-bar);
       border: 1px solid var(--border-color);
-      border-right: none;
-      border-radius: 12px 0 0 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .sec-nav.open .sec-nav-panel {
-      display: flex;
-    }
-
-    .sec-nav-season {
-      padding: 4px 8px 8px;
-      margin-bottom: 4px;
-      border-bottom: 1px solid var(--border-color);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent-secondary);
-    }
-
-    .sec-nav-item {
-      width: 100%;
-      border: none;
-      border-left: 3px solid transparent;
       border-radius: 6px;
-      background: transparent;
       color: var(--text-secondary);
       font-size: 12.5px;
       font-weight: 600;
-      text-align: left;
-      padding: 9px 8px;
       cursor: pointer;
-      line-height: 1.25;
+      padding: 5px 11px;
+      line-height: 1.3;
+      white-space: nowrap;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
     }
 
-    .sec-nav-item:hover {
+    .sec-item:hover {
       background-color: var(--bg-hover);
       color: var(--text-primary);
     }
 
-    .sec-nav-item.active {
+    .sec-item.active {
       background-color: var(--bg-active);
-      border-left-color: var(--accent-secondary);
+      border-color: var(--accent-secondary);
       color: var(--text-primary);
     }
 
@@ -509,6 +472,9 @@
     </div>
 
     <nav class="toc-horizontal-bar" id="toc-list" aria-label="Atalhos de títulos da página"></nav>
+
+    <!-- Segunda linha: seções da temporada em que você está (só em páginas com secoes: true) -->
+    <nav class="sec-bar off" id="sec-bar" aria-label="Seções da temporada"></nav>
   </header>
 
   <!-- Fundo escuro ao abrir menu lateral -->
@@ -538,14 +504,6 @@
 
     <iframe id="page-frame" class="hidden" title="Conteúdo da página"></iframe>
 
-    <!-- Barra vertical de seções (FICHA TÉCNICA, JOGOS, etc.) da temporada em que você está -->
-    <div class="sec-nav hidden" id="sec-nav">
-      <div class="sec-nav-panel" id="sec-nav-panel" role="navigation" aria-label="Seções da temporada">
-        <div class="sec-nav-season" id="sec-nav-season"></div>
-        <div id="sec-nav-list"></div>
-      </div>
-      <button type="button" class="sec-nav-handle" id="sec-nav-handle" aria-expanded="false" aria-label="Abrir seções da temporada">&#8249;</button>
-    </div>
   </main>
 
 
@@ -589,17 +547,17 @@
     // ATALHO: se o nome exibido puder ser igual ao nome do arquivo (sem o .html),
     // você pode escrever só o arquivo entre aspas, por exemplo:  "pagina1.html",
     //
-    // BARRA VERTICAL DE SEÇÕES (opcional, liga e desliga por página):
+    // SEGUNDA BARRA HORIZONTAL DE SEÇÕES (opcional, liga e desliga por página):
+    //   Aparece embaixo da barra de temporadas, com FICHA TÉCNICA, JOGOS etc. da temporada atual.
     //   Para ligar em uma página, acrescente  secoes: true  na linha dela, assim:
     //        { nome: "1980s", arquivo: "1980s.html", secoes: true },
-    //   Sem isso (ou com secoes: false) a barra não aparece naquela página.
+    //   Sem isso (ou com secoes: false) a segunda barra não aparece naquela página.
     //   As palavras que viram atalho ficam na lista SECOES_PALAVRAS, logo abaixo da PAGINAS.
     // =====================================================================
     const PAGINAS = [
       { nome: "1980s",     arquivo: "1980s.html", secoes: true },
       { nome: "1990s",     arquivo: "1990s.html", secoes: true },
       { nome: "2000s",     arquivo: "2000s.html", secoes: true },
-      { nome: "2010s",     arquivo: "2010s.html", secoes: true },
       { nome: "ÍDOLOS",    arquivo: "IDOLOS.html" },
       { nome: "JOGADORES", arquivo: "JOGADORES.html" },
       { nome: "DERBY",     arquivo: "DERBY.html" },
@@ -611,7 +569,7 @@
     // =====================================================================
 
     // =====================================================================
-    // PALAVRAS QUE VIRAM ATALHO NA BARRA VERTICAL (só nas páginas com secoes: true)
+    // PALAVRAS QUE VIRAM ATALHO NA SEGUNDA BARRA (só nas páginas com secoes: true)
     // =====================================================================
     // Só vira atalho um PARÁGRAFO INTEIRO em negrito cujo texto seja exatamente uma
     // destas palavras (maiúsculas, minúsculas e acentos não importam). Por isso a palavra
@@ -919,7 +877,7 @@
       window.addEventListener('hashchange', handleHashChange);
 
       // -------------------------------------------------------------------
-      // BARRA VERTICAL DE SEÇÕES (FICHA TÉCNICA, JOGOS, MOMENTOS CHAVE...)
+      // SEGUNDA BARRA HORIZONTAL DE SEÇÕES (FICHA TÉCNICA, JOGOS, MOMENTOS CHAVE...)
       // Só roda nas páginas da lista PAGINAS com  secoes: true
       //
       // Como funciona (resumo):
@@ -931,10 +889,7 @@
       //     "MOMENTOS CHAVE" de 1994/95 só pode levar ao de 1994/95.
       //  4) Ao rolar, a barra mostra só as seções da temporada que está na tela.
       // -------------------------------------------------------------------
-      const secNav = document.getElementById('sec-nav');
-      const secNavHandle = document.getElementById('sec-nav-handle');
-      const secNavSeason = document.getElementById('sec-nav-season');
-      const secNavList = document.getElementById('sec-nav-list');
+      const secBar = document.getElementById('sec-bar');
 
       const secState = {
         win: null,            // janela (window) do iframe da página aberta
@@ -956,27 +911,7 @@
           .toUpperCase();
       }
 
-      function telaEstreita() {
-        return window.matchMedia('(max-width: 700px)').matches;
-      }
-
-      function abrirPainelSecoes() {
-        secNav.classList.add('open');
-        secNavHandle.setAttribute('aria-expanded', 'true');
-        secNavHandle.innerHTML = '&#8250;';
-      }
-
-      function fecharPainelSecoes() {
-        secNav.classList.remove('open');
-        secNavHandle.setAttribute('aria-expanded', 'false');
-        secNavHandle.innerHTML = '&#8249;';
-      }
-
-      secNavHandle.addEventListener('click', () => {
-        if (secNav.classList.contains('open')) fecharPainelSecoes();
-        else abrirPainelSecoes();
-      });
-
+      // Página sem secoes: true -> a segunda barra some por completo
       function limparBarraSecoes() {
         clearTimeout(secState.timerPausa);
         secState.win = null;
@@ -984,10 +919,18 @@
         secState.temporadaAtual = -1;
         secState.itemAtivo = -1;
         secState.pausado = false;
-        secNav.classList.add('hidden');
-        fecharPainelSecoes();
-        secNavList.innerHTML = '';
-        secNavSeason.textContent = '';
+        secBar.innerHTML = '';
+        secBar.classList.add('off');
+        secBar.classList.remove('vazia');
+      }
+
+      // Barra ligada, mas sem seções para mostrar agora: mantém o espaço (invisível)
+      // para o conteúdo não subir e descer enquanto você rola
+      function esvaziarBarraSecoes() {
+        secBar.innerHTML = '';
+        secBar.classList.add('vazia');
+        secState.temporadaAtual = -1;
+        secState.itemAtivo = -1;
       }
 
       // Devolve o nome do atalho se o parágrafo for um rótulo de seção; senão, null
@@ -1049,27 +992,30 @@
       }
 
       function renderizarSecoesDaTemporada(temporada) {
-        secNavSeason.textContent = temporada.titulo;
-        secNavList.innerHTML = '';
+        secBar.innerHTML = '';
+        secBar.scrollLeft = 0;
 
         temporada.itens.forEach((item, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'sec-nav-item';
+          btn.className = 'sec-item';
           btn.textContent = item.nome;
           btn.dataset.idx = String(idx);
-          btn.addEventListener('click', () => {
-            irParaSecao(idx);
-            if (telaEstreita()) fecharPainelSecoes();
-          });
-          secNavList.appendChild(btn);
+          btn.addEventListener('click', () => irParaSecao(idx));
+          secBar.appendChild(btn);
         });
       }
 
       function destacarSecao(idx) {
         secState.itemAtivo = idx;
-        secNavList.querySelectorAll('.sec-nav-item').forEach((btn) => {
-          btn.classList.toggle('active', Number(btn.dataset.idx) === idx);
+        secBar.querySelectorAll('.sec-item').forEach((btn) => {
+          const ativo = Number(btn.dataset.idx) === idx;
+          btn.classList.toggle('active', ativo);
+          if (ativo) {
+            // Centraliza o botão ativo dentro da própria barra, sem mexer na página
+            const alvo = btn.offsetLeft - (secBar.clientWidth - btn.offsetWidth) / 2;
+            secBar.scrollTo({ left: Math.max(0, alvo), behavior: 'smooth' });
+          }
         });
       }
 
@@ -1118,12 +1064,11 @@
         }
 
         if (iTemporada < 0 || temporadas[iTemporada].itens.length === 0) {
-          secNav.classList.add('hidden');
-          secState.temporadaAtual = -1;
+          esvaziarBarraSecoes();
           return;
         }
 
-        secNav.classList.remove('hidden');
+        secBar.classList.remove('vazia');
 
         if (iTemporada !== secState.temporadaAtual) {
           secState.temporadaAtual = iTemporada;
@@ -1165,13 +1110,11 @@
         if (!temAlgumaSecao) return;
 
         secState.win = win;
+        secBar.classList.remove('off');
+        secBar.classList.add('vazia');
+
         win.addEventListener('scroll', agendarAtualizacaoSecoes, { passive: true });
         win.addEventListener('resize', agendarAtualizacaoSecoes);
-
-        // Em tela estreita, tocar no texto da página fecha o painel
-        doc.addEventListener('pointerdown', () => {
-          if (telaEstreita()) fecharPainelSecoes();
-        }, { passive: true });
 
         atualizarBarraSecoes();
       }
@@ -1224,7 +1167,7 @@
           buildHorizontalHeadingsBar(doc);
           setupInternalLinks(doc);
 
-          // Barra vertical de seções: só nas páginas com secoes: true
+          // Segunda barra horizontal de seções: só nas páginas com secoes: true
           const paginaAberta = state.pages.find((p) => p.id === state.activePageId);
           if (paginaAberta && paginaAberta.secoes) {
             configurarBarraSecoes(doc);
