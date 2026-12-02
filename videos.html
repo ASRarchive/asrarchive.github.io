@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VÍDEOS</title>
+<style>
+  /* ---------- Cores (mesma linha do site: vinho e dourado, fundo escuro) ---------- */
+  :root{
+    --fundo:#0e0d11;
+    --card:#1a161d;
+    --borda:#3a2a35;
+    --texto:#ece8e1;
+    --suave:#a39ba3;
+    --ouro:#fbbf24;
+    --vinho:#8c1d3b;
+    --ok:#4ade80;
+    --erro:#f87171;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;background:var(--fundo);color:var(--texto);
+       font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:1000px;margin:0 auto;padding:18px 16px 48px}
+  a{color:var(--ouro)}
+
+  h1,h2{font-family:Georgia,"Times New Roman",serif;color:var(--ouro);text-align:center}
+  h1{font-size:1.9rem;margin:10px 0 6px}
+  h2{font-size:1.3rem;margin:32px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--vinho)}
+  .sub{text-align:center;color:var(--suave);margin:0 0 18px}
+
+  button:focus-visible,a:focus-visible,.campo:focus{outline:2px solid var(--ouro);outline-offset:2px}
+
+  /* ---------- Campos e botões ---------- */
+  .campo{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--borda);
+         background:var(--card);color:var(--texto);font-size:1rem}
+  .btn{padding:10px 18px;border-radius:10px;border:0;background:var(--ouro);color:#1a1205;
+       font-weight:700;font-size:1rem;cursor:pointer}
+
+  /* ---------- Cards e player ---------- */
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--borda);border-radius:10px;
+        overflow:hidden;display:flex;flex-direction:column}
+  .tela{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat}
+  .tela video,.tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+  .play{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;
+        display:grid;place-items:center;
+        background:linear-gradient(rgba(140,29,59,.35),rgba(0,0,0,.55))}
+  .play:disabled{cursor:not-allowed;opacity:.5}
+  .play svg{width:64px;height:64px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+  .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .titulo{font-weight:600}
+  .desc{color:var(--suave);font-size:.9rem;margin:0}
+  .abrir{font-size:.85rem;margin-top:auto;padding-top:6px}
+  .aviso{margin:6px 0 0;font-size:.88rem;color:var(--erro)}
+  .vazio{text-align:center;color:var(--suave)}
+
+  /* ---------- Painel de teste ---------- */
+  .painel{border:1px dashed var(--vinho);border-radius:10px;padding:2px 16px 16px;
+          margin:20px 0;background:rgba(140,29,59,.08)}
+  .painel .tela{margin-top:12px;border-radius:8px}
+  .linha{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .linha .campo{flex:1 1 240px;width:auto}
+  .log{list-style:none;padding:0;margin:12px 0 0;font-size:.92rem}
+  .log li{padding:3px 0}
+  .log .ok{color:var(--ok)}
+  .log .erro{color:var(--erro)}
+  .log .alerta{color:var(--ouro)}
+  .log .info{color:var(--suave)}
+  pre.codigo{background:#000;border:1px solid var(--borda);border-radius:8px;padding:10px;
+             overflow-x:auto;white-space:pre-wrap;word-break:break-all;font-size:.85rem;margin:6px 0 10px}
+
+  .busca{margin:6px 0 4px}
+</style>
+</head>
+<body>
+<main>
+  <h1>VÍDEOS</h1>
+  <p class="sub">Toque na capa para reproduzir.</p>
+
+  <!-- O painel de teste é criado aqui pelo código (veja MOSTRAR_TESTE) -->
+  <div id="area-teste"></div>
+
+  <input id="busca" class="campo busca" type="search" placeholder="Buscar vídeo…" aria-label="Buscar vídeo">
+
+  <!-- Os grupos e cards são criados aqui pelo código, a partir da lista GRUPOS -->
+  <div id="lista"></div>
+</main>
+
+<script>
+"use strict";
+
+/* ==========================================================================
+   1) CONFIGURAÇÃO — É AQUI QUE VOCÊ EDITA
+   ========================================================================== */
+
+/* Endereço-base da sua release no GitHub (precisa terminar com "/").
+   Troque SEU_USUARIO, SEU_REPO e a tag (no exemplo, "videos") pelos seus.
+   Com isso, nos vídeos você escreve só o nome do arquivo (campo "arquivo"). */
+const BASE_RELEASE = "https://github.com/ASRarchive/asrarchive.github.io/releases/download/video1/";
+
+/* true  = mostra o painel "Teste de link" no topo da página.
+   false = esconde o painel (use quando terminar de testar). */
+const MOSTRAR_TESTE = true;
+
+/* LISTA DE VÍDEOS
+   ---------------
+   Cada GRUPO vira um título (H2) na página, com os vídeos embaixo.
+   Para ADICIONAR UM VÍDEO: copie uma linha { ... }, cole dentro de "videos"
+   do grupo desejado e troque os textos. Não esqueça a vírgula no fim da linha.
+   Para ADICIONAR UM GRUPO: copie o bloco { titulo: "...", videos: [ ... ] },
+   cole depois do último grupo e preencha.
+
+   Campos de cada vídeo:
+     titulo   → nome mostrado no card (obrigatório)
+     arquivo  → nome do arquivo anexado na release do GitHub (ex.: "totti-v-juventus-2001.mp4")
+     url      → link completo (YouTube ou MP4 direto de qualquer lugar).
+                Use "arquivo" OU "url". Se tiver os dois, vale a "url".
+     desc     → texto pequeno embaixo do título (opcional)
+     capa     → endereço de uma imagem de capa (opcional; sem ela a capa fica escura) */
+const GRUPOS = [
+  {
+    titulo: "Testes",
+    videos: [
+      { titulo: "Vídeo de controle",
+        url: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        desc: "Serve só para ver se o player funciona no site. Pode apagar depois." },
+
+      { titulo: "Totti v Parma, 04/02/2001",
+        arquivo: "Totti.v.Parma.Calcio.04-02-2001.mp4",
+        desc: "Vídeo de teste vindo da release do GitHub." },
+
+      { titulo: "Exemplo do YouTube",
+        url: "https://www.youtube.com/watch?v=SEU_ID_AQUI",
+        desc: "Troque pelo link do seu vídeo." }
+    ]
+  }
+
+  /* Exemplo de outro grupo (para usar, apague os marcadores de comentário ao redor):
+  ,{
+    titulo: "Totti — 2000s",
+    videos: [
+      { titulo: "Totti v Juventus 2001", arquivo: "totti-v-juventus-2001.mp4", desc: "Serie A 2000/01" }
+    ]
+  }
+  */
+];
+
+
+/* ==========================================================================
+   2) FUNÇÕES AUXILIARES (não precisa mexer daqui para baixo)
+   ========================================================================== */
+
+const $ = (seletor, raiz = document) => raiz.querySelector(seletor);
+
+/* Cria um elemento já com classe e texto (textContent evita problemas com caracteres especiais) */
+function criar(tag, classe, texto){
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+}
+
+/* Minúsculas e sem acento, para a busca achar "joao" em "João" */
+function normalizar(s){
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+/* Descobre o link final do vídeo: "url" tem prioridade; senão monta com BASE_RELEASE + "arquivo" */
+function resolverUrl(v){
+  if (v.url) return String(v.url).trim();
+  if (v.arquivo) return BASE_RELEASE + encodeURIComponent(String(v.arquivo).trim());
+  return "";
+}
+
+/* Se o link for do YouTube, devolve o ID do vídeo; senão devolve null */
+function idYoutube(url){
+  const m = String(url).match(
+    /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/
+  );
+  return m ? m[1] : null;
+}
+
+/* Traduz o código de erro do <video> para uma frase */
+function mensagemErro(video){
+  const codigo = video.error && video.error.code;
+  const textos = {
+    1: "O carregamento foi interrompido.",
+    2: "Erro de rede ao baixar o vídeo.",
+    3: "O navegador não conseguiu decodificar o vídeo (use MP4 com H.264 + AAC).",
+    4: "Link inválido, arquivo não encontrado ou formato não suportado."
+  };
+  return textos[codigo] || "Não foi possível reproduzir este vídeo.";
+}
+
+function formatarTempo(seg){
+  if (!isFinite(seg)) return "?";
+  const h = Math.floor(seg / 3600);
+  const m = Math.floor((seg % 3600) / 60);
+  const s = Math.floor(seg % 60);
+  const ss = String(s).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+}
+
+const ICONE_PLAY =
+  '<svg viewBox="0 0 64 64" aria-hidden="true">' +
+  '<circle cx="32" cy="32" r="30" fill="#0e0d11" fill-opacity=".72" stroke="#fbbf24" stroke-width="3"/>' +
+  '<path d="M26 20l20 12-20 12z" fill="#fbbf24"/></svg>';
+
+/* Coloca o player dentro da "tela": iframe para YouTube, <video> para o resto.
+   aoErro(msg) é chamada se o vídeo falhar; autoplay = começa a tocar ao criar. */
+function montarPlayer(url, tela, aoErro, autoplay){
+  tela.innerHTML = "";
+  const yt = idYoutube(url);
+
+  if (yt){
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube.com/embed/" + yt + "?rel=0" + (autoplay ? "&autoplay=1" : "");
+    f.title = "Vídeo do YouTube";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    /* O YouTube exige o referer; sem isso aparece o erro 153 */
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.allowFullscreen = true;
+    tela.appendChild(f);
+    return f;
+  }
+
+  const v = document.createElement("video");
+  v.controls = true;
+  v.playsInline = true;      /* no iPhone, não abre em tela cheia sozinho */
+  v.preload = "metadata";    /* só baixa o começo; o resto vem ao tocar */
+  v.autoplay = autoplay;
+  v.addEventListener("error", () => aoErro(mensagemErro(v)));
+  /* Só um vídeo toca por vez */
+  v.addEventListener("play", () => {
+    document.querySelectorAll("video").forEach(o => { if (o !== v) o.pause(); });
+  });
+  v.src = url;
+  tela.appendChild(v);
+  return v;
+}
+
+
+/* ==========================================================================
+   3) LISTA DE VÍDEOS NA PÁGINA
+   ========================================================================== */
+
+function criarCard(v){
+  const url = resolverUrl(v);
+  const card = criar("article", "card");
+  card.dataset.busca = normalizar((v.titulo || "") + " " + (v.desc || ""));
+
+  const tela = criar("div", "tela");
+  if (v.capa) tela.style.backgroundImage = 'url("' + String(v.capa).replace(/"/g, "%22") + '")';
+
+  const aviso = criar("p", "aviso");
+  aviso.hidden = true;
+  const mostrarErro = msg => {
+    aviso.textContent = msg + " Tente o link abaixo para abrir direto.";
+    aviso.hidden = false;
+  };
+
+  /* Botão de play: o vídeo só é carregado quando a pessoa toca (a página fica leve) */
+  const botao = criar("button", "play");
+  botao.type = "button";
+  botao.setAttribute("aria-label", "Reproduzir " + (v.titulo || "vídeo"));
+  botao.innerHTML = ICONE_PLAY;
+  botao.addEventListener("click", () => montarPlayer(url, tela, mostrarErro, true));
+  if (!url){
+    botao.disabled = true;
+    aviso.textContent = 'Falta o campo "url" ou "arquivo" nesta linha da lista.';
+    aviso.hidden = false;
+  }
+  tela.appendChild(botao);
+
+  const info = criar("div", "info");
+  info.appendChild(criar("div", "titulo", v.titulo || "Sem título"));
+  if (v.desc) info.appendChild(criar("p", "desc", v.desc));
+  info.appendChild(aviso);
+
+  /* Link de reserva, caso o player falhe */
+  if (url){
+    const a = criar("a", "abrir", idYoutube(url) ? "Assistir no YouTube" : "Abrir o arquivo em outra aba");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    info.appendChild(a);
+  }
+
+  card.append(tela, info);
+  return card;
+}
+
+function renderizarLista(){
+  const lista = $("#lista");
+  lista.innerHTML = "";
+
+  if (!GRUPOS.length){
+    lista.appendChild(criar("p", "vazio", "Nenhum vídeo cadastrado ainda. Adicione na lista GRUPOS, no código."));
+    return;
+  }
+
+  GRUPOS.forEach((g, i) => {
+    const secao = criar("section", "grupo");
+    const titulo = criar("h2", "", g.titulo || "Sem título");
+    titulo.id = "grupo-" + (i + 1);
+    const grade = criar("div", "grade");
+    (g.videos || []).forEach(v => grade.appendChild(criarCard(v)));
+    secao.append(titulo, grade);
+    lista.appendChild(secao);
+  });
+}
+
+/* Busca: esconde os cards que não combinam e os grupos que ficaram vazios */
+$("#busca").addEventListener("input", e => {
+  const q = normalizar(e.target.value.trim());
+  document.querySelectorAll(".grupo").forEach(secao => {
+    let visiveis = 0;
+    secao.querySelectorAll(".card").forEach(c => {
+      const ok = !q || c.dataset.busca.includes(q);
+      c.hidden = !ok;
+      if (ok) visiveis++;
+    });
+    secao.hidden = visiveis === 0;
+  });
+});
+
+
+/* ==========================================================================
+   4) PAINEL "TESTE DE LINK"
+   ========================================================================== */
+
+function iniciarPainelTeste(){
+  $("#area-teste").innerHTML = `
+    <section class="painel">
+      <h2>Teste de link</h2>
+      <p class="desc">Cole o link de um vídeo (arquivo da release do GitHub, MP4 direto ou YouTube) e toque em Testar.</p>
+      <div class="linha">
+        <input id="teste-url" class="campo" type="url" autocomplete="off"
+               placeholder="https://github.com/.../releases/download/videos/arquivo.mp4">
+        <button id="teste-btn" class="btn" type="button">Testar</button>
+      </div>
+      <div id="teste-tela" class="tela" hidden></div>
+      <ul id="teste-log" class="log"></ul>
+      <div id="teste-linha" hidden>
+        <p class="desc">Linha pronta para colar na lista GRUPOS:</p>
+        <pre id="teste-codigo" class="codigo"></pre>
+        <button id="teste-copiar" class="btn" type="button">Copiar linha</button>
+      </div>
+    </section>`;
+
+  const campo = $("#teste-url");
+  const tela = $("#teste-tela");
+  const log = $("#teste-log");
+  const blocoLinha = $("#teste-linha");
+  const codigo = $("#teste-codigo");
+  const copiar = $("#teste-copiar");
+
+  /* Escreve uma linha no resultado: tipo = ok | erro | alerta | info */
+  function anotar(tipo, texto){
+    const marca = { ok: "✔ ", erro: "✘ ", alerta: "⚠ ", info: "• " }[tipo];
+    log.appendChild(criar("li", tipo, marca + texto));
+  }
+
+  /* Monta a linha { titulo, arquivo/url } para copiar */
+  function mostrarLinha(url){
+    const aspas = s => s.replace(/"/g, '\\"');
+    let nome = null;
+    if (url.startsWith(BASE_RELEASE)){
+      try { nome = decodeURIComponent(url.slice(BASE_RELEASE.length)); } catch (e) { nome = null; }
+    }
+    codigo.textContent = nome
+      ? `{ titulo: "COLOQUE O TÍTULO", arquivo: "${aspas(nome)}", desc: "" },`
+      : `{ titulo: "COLOQUE O TÍTULO", url: "${aspas(url)}", desc: "" },`;
+    blocoLinha.hidden = false;
+  }
+
+  /* Testa se dá para pular para o meio do vídeo (indício de que o servidor aceita "Range") */
+  function testarAvanco(v){
+    if (!isFinite(v.duration) || v.duration < 20){
+      anotar("info", "Vídeo curto demais para testar o avanço.");
+      return;
+    }
+    anotar("info", "Testando o avanço para o meio do vídeo…");
+    const limite = setTimeout(() => anotar("alerta",
+      "O avanço não respondeu em 10 s. O servidor pode não aceitar trechos (Range); avançar e voltar podem falhar."), 10000);
+    v.addEventListener("seeked", () => {
+      clearTimeout(limite);
+      anotar("ok", "Avanço funcionou: dá para pular para qualquer ponto do vídeo.");
+    }, { once: true });
+    v.currentTime = v.duration / 2;
+  }
+
+  function testar(){
+    const url = campo.value.trim();
+    log.innerHTML = "";
+    tela.innerHTML = "";
+    blocoLinha.hidden = true;
+
+    if (!url){
+      tela.hidden = true;
+      anotar("erro", "Cole um link primeiro.");
+      return;
+    }
+    tela.hidden = false;
+
+    if (location.protocol === "file:"){
+      anotar("alerta", "A página está aberta como arquivo local. Para um teste de verdade, abra pelo endereço publicado (https://…github.io).");
+    }
+    if (/github\.com\/[^/]+\/[^/]+\/releases\/(tag|latest)/.test(url)){
+      tela.hidden = true;
+      anotar("erro", "Esse é o link da página da release, não do vídeo. Use o link do arquivo: …/releases/download/TAG/ARQUIVO.mp4");
+      return;
+    }
+    if (/github\.com\/[^/]+\/[^/]+\/blob\//.test(url)){
+      tela.hidden = true;
+      anotar("erro", "Link /blob/ abre a página do arquivo, não o vídeo. Use /releases/download/… ou o link “raw”.");
+      return;
+    }
+
+    /* YouTube: só dá para conferir visualmente */
+    if (idYoutube(url)){
+      montarPlayer(url, tela, () => {}, false);
+      anotar("info", "Link do YouTube: o player foi carregado num iframe.");
+      anotar("info", "Se aparecer erro 153 ou “Assistir no YouTube”, o referer não foi enviado. Teste na página publicada.");
+      mostrarLinha(url);
+      return;
+    }
+
+    /* Vídeo direto (MP4): mede o tempo, lê a duração e testa o avanço */
+    const t0 = performance.now();
+    const v = montarPlayer(url, tela, msg => anotar("erro", msg), false);
+    anotar("info", "Carregando metadados…");
+
+    v.addEventListener("loadedmetadata", () => {
+      const seg = (performance.now() - t0) / 1000;
+      anotar("ok", `Metadados carregados em ${seg.toFixed(1)} s. Duração ${formatarTempo(v.duration)}, ${v.videoWidth}×${v.videoHeight}.`);
+      if (seg > 8){
+        anotar("alerta", "Demorou para começar. O MP4 pode ter os metadados no fim do arquivo; rode: ffmpeg -i entrada.mp4 -c copy -movflags +faststart saida.mp4");
+      }
+      mostrarLinha(url);
+      testarAvanco(v);
+    }, { once: true });
+  }
+
+  $("#teste-btn").addEventListener("click", testar);
+  campo.addEventListener("keydown", e => { if (e.key === "Enter") testar(); });
+
+  copiar.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(codigo.textContent);
+      copiar.textContent = "Copiado";
+    } catch (e) {
+      /* Se o navegador bloquear a cópia, deixa o texto selecionado */
+      const r = document.createRange();
+      r.selectNodeContents(codigo);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      copiar.textContent = "Selecionado: copie manualmente";
+    }
+    setTimeout(() => { copiar.textContent = "Copiar linha"; }, 2500);
+  });
+}
+
+
+/* ==========================================================================
+   5) INÍCIO
+   ========================================================================== */
+renderizarLista();
+if (MOSTRAR_TESTE) iniciarPainelTeste();
+</script>
+</body>
+</html>
