@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VÍDEOS</title>
 <style>
-  /* ---------- Cores (mesma linha do site: vinho e dourado, fundo escuro) ---------- */
+  /* ---------- Cores (tiradas de um print do site: fundo cinza-escuro, links dourados) ---------- */
   :root{
-    --fundo:#0e0d11;
-    --card:#1a161d;
-    --borda:#3a2a35;
-    --texto:#ece8e1;
-    --suave:#a39ba3;
+    --fundo:#0f0f11;
+    --card:#151518;
+    --linha:#2c2d32;
+    --linha-suave:#1f1e23;
+    --texto:#e4e4e7;
+    --suave:#9a9aa3;
     --ouro:#fbbf24;
-    --vinho:#8c1d3b;
     --ok:#4ade80;
     --erro:#f87171;
     color-scheme:dark;
@@ -21,131 +21,116 @@
   *{box-sizing:border-box}
   [hidden]{display:none !important}
   body{margin:0;background:var(--fundo);color:var(--texto);
-       font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  main{max-width:1000px;margin:0 auto;padding:18px 16px 48px}
-  a{color:var(--ouro)}
+       font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:900px;margin:0 auto;padding:16px 16px 56px}
+  img{max-width:100%;height:auto}
+  p{margin:.8em 0}
 
-  h1,h2{font-family:Georgia,"Times New Roman",serif;color:var(--ouro);text-align:center}
-  h1{font-size:1.9rem;margin:10px 0 6px}
-  h2{font-size:1.3rem;margin:32px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--vinho)}
-  .sub{text-align:center;color:var(--suave);margin:0 0 18px}
+  /* Títulos: brancos, em negrito, com linha fina embaixo (como nas outras páginas) */
+  h1,h2,h3{color:#fff;font-weight:700;line-height:1.2}
+  h1{font-size:2rem;margin:1.5em 0 .7em;padding-bottom:.3em;border-bottom:1px solid var(--linha-suave)}
+  h2{font-size:1.5rem;margin:1.8em 0 .7em;padding-bottom:.3em;border-bottom:1px solid var(--linha-suave)}
+  h3{font-size:1.2rem;margin:1.4em 0 .5em}
 
-  button:focus-visible,a:focus-visible,.campo:focus{outline:2px solid var(--ouro);outline-offset:2px}
+  /* Links: dourados e sublinhados */
+  a{color:var(--ouro);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+  button:focus-visible,a:focus-visible,.campo:focus{outline:2px solid var(--ouro);outline-offset:3px}
 
-  /* ---------- Campos e botões ---------- */
-  .campo{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--borda);
-         background:var(--card);color:var(--texto);font-size:1rem}
-  .btn{padding:10px 18px;border-radius:10px;border:0;background:var(--ouro);color:#1a1205;
-       font-weight:700;font-size:1rem;cursor:pointer}
+  /* ---------- Logo (escudos) ---------- */
+  .logo-card{background:var(--card);border-radius:16px;padding:18px;margin:8px 0 6px;
+             box-shadow:0 2px 14px rgba(0,0,0,.45);text-align:center}
+  .logo-card img{display:block;margin:0 auto}
 
-  /* ---------- Cards e player ---------- */
-  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--borda);border-radius:10px;
-        overflow:hidden;display:flex;flex-direction:column}
-  .tela{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat}
+  /* ---------- Player ---------- */
+  .video{margin:1.2rem 0;max-width:820px}
+  .tela{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;
+        border:1px solid var(--linha);border-radius:10px;overflow:hidden}
   .tela video,.tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
   .play{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;
-        display:grid;place-items:center;
-        background:linear-gradient(rgba(140,29,59,.35),rgba(0,0,0,.55))}
-  .play:disabled{cursor:not-allowed;opacity:.5}
+        display:grid;place-items:center;background:rgba(0,0,0,.4)}
   .play svg{width:64px;height:64px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
-  .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
-  .titulo{font-weight:600}
-  .desc{color:var(--suave);font-size:.9rem;margin:0}
-  .abrir{font-size:.85rem;margin-top:auto;padding-top:6px}
-  .aviso{margin:6px 0 0;font-size:.88rem;color:var(--erro)}
-  .vazio{text-align:center;color:var(--suave)}
+  .abrir{display:inline-block;margin-top:6px;font-size:.9rem}
+  .aviso{margin:6px 0 0;font-size:.9rem;color:var(--erro)}
+  .desc{color:var(--suave);font-size:.92rem;margin:.3em 0}
 
   /* ---------- Painel de teste ---------- */
-  .painel{border:1px dashed var(--vinho);border-radius:10px;padding:2px 16px 16px;
-          margin:20px 0;background:rgba(140,29,59,.08)}
-  .painel .tela{margin-top:12px;border-radius:8px}
+  .painel{border:1px dashed var(--linha);border-radius:10px;padding:2px 16px 16px;margin:18px 0;background:var(--card)}
+  .painel h2{border-bottom:0}
   .linha{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-  .linha .campo{flex:1 1 240px;width:auto}
+  .campo{flex:1 1 240px;padding:11px 14px;border-radius:10px;border:1px solid var(--linha);
+         background:var(--fundo);color:var(--texto);font-size:1rem}
+  .btn{padding:10px 18px;border-radius:10px;border:0;background:var(--ouro);color:#1a1205;
+       font-weight:700;font-size:1rem;cursor:pointer}
+  .painel .tela{margin-top:12px}
   .log{list-style:none;padding:0;margin:12px 0 0;font-size:.92rem}
   .log li{padding:3px 0}
   .log .ok{color:var(--ok)}
   .log .erro{color:var(--erro)}
   .log .alerta{color:var(--ouro)}
   .log .info{color:var(--suave)}
-  pre.codigo{background:#000;border:1px solid var(--borda);border-radius:8px;padding:10px;
+  pre.codigo{background:#000;border:1px solid var(--linha);border-radius:8px;padding:10px;
              overflow-x:auto;white-space:pre-wrap;word-break:break-all;font-size:.85rem;margin:6px 0 10px}
-
-  .busca{margin:6px 0 4px}
 </style>
 </head>
 <body>
 <main>
-  <h1>VÍDEOS</h1>
-  <p class="sub">Toque na capa para reproduzir.</p>
 
-  <!-- O painel de teste é criado aqui pelo código (veja MOSTRAR_TESTE) -->
+  <!-- A logo e o painel de teste são colocados aqui pelo código (veja LOGO e MOSTRAR_TESTE) -->
+  <div id="area-logo"></div>
   <div id="area-teste"></div>
 
-  <input id="busca" class="campo busca" type="search" placeholder="Buscar vídeo…" aria-label="Buscar vídeo">
+  <!-- ==================================================================
+       CONTEÚDO DA PÁGINA — É AQUI QUE VOCÊ ESCREVE E EDITA OS TEXTOS
 
-  <!-- Os grupos e cards são criados aqui pelo código, a partir da lista GRUPOS -->
-  <div id="lista"></div>
+       Escreva em HTML normal: títulos (h1, h2), parágrafos (p), negrito (b),
+       links (a), imagens (img)... Tudo o que você escrever aparece na página.
+
+       Para colocar um vídeo, escreva o marcador sozinho em uma linha,
+       no ponto onde o vídeo deve aparecer:
+
+         [[video: nome-do-arquivo.mp4]]              arquivo anexado na release do GitHub
+         [[video: https://youtu.be/ID_DO_VIDEO]]     link do YouTube
+         [[video: https://site.com/arquivo.mp4]]     MP4 direto de qualquer lugar
+         [[video: arquivo.mp4 | capa.jpg]]           com imagem de capa (opcional)
+
+       O texto em volta do marcador é livre: pode vir antes, depois ou entre vídeos.
+       Se o conteúdo vier de um documento convertido, escreva o marcador no
+       próprio documento, sem formatar só uma parte dele.
+       ================================================================== -->
+  <div id="conteudo">
+
+    <h1>VÍDEOS</h1>
+    <p>Troque este texto pelo seu. Aqui dá para escrever o que quiser, com <b>negrito</b>, links e imagens.</p>
+
+    <h2>Totti v Parma (04/02/2001)</h2>
+    <p>Texto sobre o jogo, que aparece junto do vídeo.</p>
+
+    [[video: Totti.v.Parma.Calcio.04-02-2001.mp4]]
+
+    <p>Mais texto depois do vídeo, se quiser.</p>
+
+  </div>
 </main>
 
 <script>
 "use strict";
 
 /* ==========================================================================
-   1) CONFIGURAÇÃO — É AQUI QUE VOCÊ EDITA
+   1) CONFIGURAÇÃO
    ========================================================================== */
 
-/* Endereço-base da sua release no GitHub (precisa terminar com "/").
-   Troque SEU_USUARIO, SEU_REPO e a tag (no exemplo, "videos") pelos seus.
-   Com isso, nos vídeos você escreve só o nome do arquivo (campo "arquivo"). */
+/* Endereço-base da release no GitHub (precisa terminar com "/").
+   Nos marcadores [[video: nome.mp4]] o código junta este endereço com o nome do arquivo.
+   Se o marcador tiver um link completo (https://...), este endereço não é usado. */
 const BASE_RELEASE = "https://github.com/ASRarchive/asrarchive.github.io/releases/download/video1/";
 
-/* true  = mostra o painel "Teste de link" no topo da página.
+/* Imagem dos escudos, mostrada no topo da página (fica na mesma pasta da página).
+   Deixe "" (vazio) para não mostrar. */
+const LOGO = "logo.webp";
+
+/* true  = mostra o painel "Teste de link" no topo.
    false = esconde o painel (use quando terminar de testar). */
 const MOSTRAR_TESTE = true;
-
-/* LISTA DE VÍDEOS
-   ---------------
-   Cada GRUPO vira um título (H2) na página, com os vídeos embaixo.
-   Para ADICIONAR UM VÍDEO: copie uma linha { ... }, cole dentro de "videos"
-   do grupo desejado e troque os textos. Não esqueça a vírgula no fim da linha.
-   Para ADICIONAR UM GRUPO: copie o bloco { titulo: "...", videos: [ ... ] },
-   cole depois do último grupo e preencha.
-
-   Campos de cada vídeo:
-     titulo   → nome mostrado no card (obrigatório)
-     arquivo  → nome do arquivo anexado na release do GitHub (ex.: "totti-v-juventus-2001.mp4")
-     url      → link completo (YouTube ou MP4 direto de qualquer lugar).
-                Use "arquivo" OU "url". Se tiver os dois, vale a "url".
-     desc     → texto pequeno embaixo do título (opcional)
-     capa     → endereço de uma imagem de capa (opcional; sem ela a capa fica escura) */
-const GRUPOS = [
-  {
-    titulo: "Testes",
-    videos: [
-      { titulo: "Vídeo de controle",
-        url: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-        desc: "Serve só para ver se o player funciona no site. Pode apagar depois." },
-
-      { titulo: "Totti v Parma, 04/02/2001",
-        arquivo: "Totti.v.Parma.Calcio.04-02-2001.mp4",
-        desc: "Vídeo de teste vindo da release do GitHub." },
-
-      { titulo: "Exemplo do YouTube",
-        url: "https://www.youtube.com/watch?v=SEU_ID_AQUI",
-        desc: "Troque pelo link do seu vídeo." }
-    ]
-  }
-
-  /* Exemplo de outro grupo (para usar, apague os marcadores de comentário ao redor):
-  ,{
-    titulo: "Totti — 2000s",
-    videos: [
-      { titulo: "Totti v Juventus 2001", arquivo: "totti-v-juventus-2001.mp4", desc: "Serie A 2000/01" }
-    ]
-  }
-  */
-];
 
 
 /* ==========================================================================
@@ -154,7 +139,7 @@ const GRUPOS = [
 
 const $ = (seletor, raiz = document) => raiz.querySelector(seletor);
 
-/* Cria um elemento já com classe e texto (textContent evita problemas com caracteres especiais) */
+/* Cria um elemento com classe e texto (textContent evita problemas com caracteres especiais) */
 function criar(tag, classe, texto){
   const e = document.createElement(tag);
   if (classe) e.className = classe;
@@ -162,16 +147,15 @@ function criar(tag, classe, texto){
   return e;
 }
 
-/* Minúsculas e sem acento, para a busca achar "joao" em "João" */
-function normalizar(s){
-  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-}
+/* Marcador [[video: fonte]] ou [[video: fonte | capa]] */
+const MARCADOR = /\[\[\s*video\s*:\s*([^\]|]+?)\s*(?:\|\s*([^\]]+?)\s*)?\]\]/gi;
+const TEM_MARCADOR = /\[\[\s*video\s*:/i;
 
-/* Descobre o link final do vídeo: "url" tem prioridade; senão monta com BASE_RELEASE + "arquivo" */
-function resolverUrl(v){
-  if (v.url) return String(v.url).trim();
-  if (v.arquivo) return BASE_RELEASE + encodeURIComponent(String(v.arquivo).trim());
-  return "";
+/* Link final do vídeo: se começa com http é um link completo; senão é nome de arquivo da release */
+function resolverFonte(valor){
+  const v = String(valor).trim();
+  if (/^https?:\/\//i.test(v)) return v;
+  return BASE_RELEASE + encodeURIComponent(v);
 }
 
 /* Se o link for do YouTube, devolve o ID do vídeo; senão devolve null */
@@ -205,7 +189,7 @@ function formatarTempo(seg){
 
 const ICONE_PLAY =
   '<svg viewBox="0 0 64 64" aria-hidden="true">' +
-  '<circle cx="32" cy="32" r="30" fill="#0e0d11" fill-opacity=".72" stroke="#fbbf24" stroke-width="3"/>' +
+  '<circle cx="32" cy="32" r="30" fill="#0f0f11" fill-opacity=".72" stroke="#fbbf24" stroke-width="3"/>' +
   '<path d="M26 20l20 12-20 12z" fill="#fbbf24"/></svg>';
 
 /* Coloca o player dentro da "tela": iframe para YouTube, <video> para o resto.
@@ -243,16 +227,27 @@ function montarPlayer(url, tela, aoErro, autoplay){
 
 
 /* ==========================================================================
-   3) LISTA DE VÍDEOS NA PÁGINA
+   3) LOGO E MARCADORES DE VÍDEO
    ========================================================================== */
 
-function criarCard(v){
-  const url = resolverUrl(v);
-  const card = criar("article", "card");
-  card.dataset.busca = normalizar((v.titulo || "") + " " + (v.desc || ""));
+function montarLogo(){
+  if (!LOGO) return;
+  const card = criar("div", "logo-card");
+  const img = document.createElement("img");
+  img.src = LOGO;
+  img.alt = "Escudos históricos da Roma";
+  img.decoding = "async";
+  img.addEventListener("error", () => card.remove());   /* se a imagem não existir, some */
+  card.appendChild(img);
+  $("#area-logo").appendChild(card);
+}
 
+/* Monta o bloco do vídeo: capa com botão de play (o vídeo só carrega quando a pessoa toca) */
+function criarBloco(valor, capa){
+  const url = resolverFonte(valor);
+  const fig = criar("figure", "video");
   const tela = criar("div", "tela");
-  if (v.capa) tela.style.backgroundImage = 'url("' + String(v.capa).replace(/"/g, "%22") + '")';
+  if (capa) tela.style.backgroundImage = 'url("' + String(capa).replace(/"/g, "%22") + '")';
 
   const aviso = criar("p", "aviso");
   aviso.hidden = true;
@@ -261,70 +256,56 @@ function criarCard(v){
     aviso.hidden = false;
   };
 
-  /* Botão de play: o vídeo só é carregado quando a pessoa toca (a página fica leve) */
   const botao = criar("button", "play");
   botao.type = "button";
-  botao.setAttribute("aria-label", "Reproduzir " + (v.titulo || "vídeo"));
+  botao.setAttribute("aria-label", "Reproduzir vídeo");
   botao.innerHTML = ICONE_PLAY;
   botao.addEventListener("click", () => montarPlayer(url, tela, mostrarErro, true));
-  if (!url){
-    botao.disabled = true;
-    aviso.textContent = 'Falta o campo "url" ou "arquivo" nesta linha da lista.';
-    aviso.hidden = false;
-  }
   tela.appendChild(botao);
 
-  const info = criar("div", "info");
-  info.appendChild(criar("div", "titulo", v.titulo || "Sem título"));
-  if (v.desc) info.appendChild(criar("p", "desc", v.desc));
-  info.appendChild(aviso);
-
   /* Link de reserva, caso o player falhe */
-  if (url){
-    const a = criar("a", "abrir", idYoutube(url) ? "Assistir no YouTube" : "Abrir o arquivo em outra aba");
-    a.href = url;
-    a.target = "_blank";
-    a.rel = "noopener";
-    info.appendChild(a);
-  }
+  const a = criar("a", "abrir", idYoutube(url) ? "Assistir no YouTube" : "Abrir o vídeo em outra aba");
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener";
 
-  card.append(tela, info);
-  return card;
+  fig.append(tela, aviso, a);
+  return fig;
 }
 
-function renderizarLista(){
-  const lista = $("#lista");
-  lista.innerHTML = "";
-
-  if (!GRUPOS.length){
-    lista.appendChild(criar("p", "vazio", "Nenhum vídeo cadastrado ainda. Adicione na lista GRUPOS, no código."));
-    return;
+/* Transforma um texto com marcadores em: pedaços de texto + blocos de vídeo */
+function fragmentoDe(texto, ignorarVazios){
+  const frag = document.createDocumentFragment();
+  let ultimo = 0;
+  const addTexto = t => {
+    if (t && !(ignorarVazios && !t.trim())) frag.appendChild(document.createTextNode(t));
+  };
+  for (const m of texto.matchAll(MARCADOR)){
+    addTexto(texto.slice(ultimo, m.index));
+    frag.appendChild(criarBloco(m[1], m[2]));
+    ultimo = m.index + m[0].length;
   }
-
-  GRUPOS.forEach((g, i) => {
-    const secao = criar("section", "grupo");
-    const titulo = criar("h2", "", g.titulo || "Sem título");
-    titulo.id = "grupo-" + (i + 1);
-    const grade = criar("div", "grade");
-    (g.videos || []).forEach(v => grade.appendChild(criarCard(v)));
-    secao.append(titulo, grade);
-    lista.appendChild(secao);
-  });
+  addTexto(texto.slice(ultimo));
+  return frag;
 }
 
-/* Busca: esconde os cards que não combinam e os grupos que ficaram vazios */
-$("#busca").addEventListener("input", e => {
-  const q = normalizar(e.target.value.trim());
-  document.querySelectorAll(".grupo").forEach(secao => {
-    let visiveis = 0;
-    secao.querySelectorAll(".card").forEach(c => {
-      const ok = !q || c.dataset.busca.includes(q);
-      c.hidden = !ok;
-      if (ok) visiveis++;
-    });
-    secao.hidden = visiveis === 0;
+/* Procura os marcadores [[video: ...]] no conteúdo e troca cada um pelo player */
+function processarMarcadores(raiz){
+  const nos = [];
+  const andador = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+  while (andador.nextNode()){
+    if (TEM_MARCADOR.test(andador.currentNode.nodeValue)) nos.push(andador.currentNode);
+  }
+  nos.forEach(no => {
+    if (!no.isConnected) return;   /* o parágrafo dele já foi trocado */
+    const bloco = no.parentElement ? no.parentElement.closest("p,div,li") : null;
+    /* Se o parágrafo só tem marcadores, troca o parágrafo inteiro pelo(s) vídeo(s) */
+    const soMarcadores = bloco && bloco !== raiz &&
+                         bloco.textContent.replace(MARCADOR, "").trim() === "";
+    if (soMarcadores) bloco.replaceWith(fragmentoDe(bloco.textContent, true));
+    else no.replaceWith(fragmentoDe(no.nodeValue, false));
   });
-});
+}
 
 
 /* ==========================================================================
@@ -338,15 +319,15 @@ function iniciarPainelTeste(){
       <p class="desc">Cole o link de um vídeo (arquivo da release do GitHub, MP4 direto ou YouTube) e toque em Testar.</p>
       <div class="linha">
         <input id="teste-url" class="campo" type="url" autocomplete="off"
-               placeholder="https://github.com/.../releases/download/videos/arquivo.mp4">
+               placeholder="https://github.com/.../releases/download/video1/arquivo.mp4">
         <button id="teste-btn" class="btn" type="button">Testar</button>
       </div>
       <div id="teste-tela" class="tela" hidden></div>
       <ul id="teste-log" class="log"></ul>
       <div id="teste-linha" hidden>
-        <p class="desc">Linha pronta para colar na lista GRUPOS:</p>
+        <p class="desc">Marcador pronto para colar no conteúdo da página:</p>
         <pre id="teste-codigo" class="codigo"></pre>
-        <button id="teste-copiar" class="btn" type="button">Copiar linha</button>
+        <button id="teste-copiar" class="btn" type="button">Copiar marcador</button>
       </div>
     </section>`;
 
@@ -363,16 +344,13 @@ function iniciarPainelTeste(){
     log.appendChild(criar("li", tipo, marca + texto));
   }
 
-  /* Monta a linha { titulo, arquivo/url } para copiar */
-  function mostrarLinha(url){
-    const aspas = s => s.replace(/"/g, '\\"');
+  /* Monta o marcador [[video: ...]] para copiar */
+  function mostrarMarcador(url){
     let nome = null;
     if (url.startsWith(BASE_RELEASE)){
       try { nome = decodeURIComponent(url.slice(BASE_RELEASE.length)); } catch (e) { nome = null; }
     }
-    codigo.textContent = nome
-      ? `{ titulo: "COLOQUE O TÍTULO", arquivo: "${aspas(nome)}", desc: "" },`
-      : `{ titulo: "COLOQUE O TÍTULO", url: "${aspas(url)}", desc: "" },`;
+    codigo.textContent = "[[video: " + (nome || url) + "]]";
     blocoLinha.hidden = false;
   }
 
@@ -424,7 +402,7 @@ function iniciarPainelTeste(){
       montarPlayer(url, tela, () => {}, false);
       anotar("info", "Link do YouTube: o player foi carregado num iframe.");
       anotar("info", "Se aparecer erro 153 ou “Assistir no YouTube”, o referer não foi enviado. Teste na página publicada.");
-      mostrarLinha(url);
+      mostrarMarcador(url);
       return;
     }
 
@@ -439,7 +417,7 @@ function iniciarPainelTeste(){
       if (seg > 8){
         anotar("alerta", "Demorou para começar. O MP4 pode ter os metadados no fim do arquivo; rode: ffmpeg -i entrada.mp4 -c copy -movflags +faststart saida.mp4");
       }
-      mostrarLinha(url);
+      mostrarMarcador(url);
       testarAvanco(v);
     }, { once: true });
   }
@@ -460,7 +438,7 @@ function iniciarPainelTeste(){
       sel.addRange(r);
       copiar.textContent = "Selecionado: copie manualmente";
     }
-    setTimeout(() => { copiar.textContent = "Copiar linha"; }, 2500);
+    setTimeout(() => { copiar.textContent = "Copiar marcador"; }, 2500);
   });
 }
 
@@ -468,7 +446,8 @@ function iniciarPainelTeste(){
 /* ==========================================================================
    5) INÍCIO
    ========================================================================== */
-renderizarLista();
+montarLogo();
+processarMarcadores($("#conteudo"));
 if (MOSTRAR_TESTE) iniciarPainelTeste();
 </script>
 </body>
