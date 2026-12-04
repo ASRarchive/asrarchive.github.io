@@ -568,12 +568,12 @@
     //   As palavras que viram atalho ficam na lista SECOES_PALAVRAS, logo abaixo da PAGINAS.
     // =====================================================================
     const PAGINAS = [
-      { nome: "HISTÓRIA",     arquivo: "HISTORIA.html" },
       { nome: "1980s",     arquivo: "1980s.html", secoes: true },
       { nome: "1990s",     arquivo: "1990s.html", secoes: true },
       { nome: "2000s",     arquivo: "2000s.html", secoes: true },
       { nome: "2010s",     arquivo: "2010s.html", secoes: true },
       { nome: "ÍDOLOS",    arquivo: "IDOLOS.html" },
+      { nome: "videoS",    arquivo: "videos.html" },
       { nome: "JOGADORES", arquivo: "JOGADORES.html" },
       { nome: "DERBY",     arquivo: "DERBY.html" },
       { nome: "ESTATÍSTICAS", arquivo: "statsplayer.html", titulos: false },
@@ -1287,8 +1287,64 @@
         carregarNoIframeSemDuplicarHistorico(targetUrl);
       }
 
+      // As imagens das páginas usam loading="lazy" sem largura/altura: a página cresce
+      // enquanto a rolagem acontece e o título de destino "foge" para baixo. Depois que a
+      // rolagem para, conferimos se o título está no topo e, se não estiver, realinhamos.
+      let cancelarAlinhamentoAtual = null;
+
+      function cancelarAlinhamento() {
+        if (cancelarAlinhamentoAtual) {
+          cancelarAlinhamentoAtual();
+          cancelarAlinhamentoAtual = null;
+        }
+      }
+
+      function garantirAlinhamento(doc, target) {
+        cancelarAlinhamento();
+        const win = doc.defaultView;
+        if (!win) return;
+        const eventosDoUsuario = ['wheel', 'touchstart', 'mousedown', 'keydown'];
+        const inicio = Date.now();
+        let ativo = true;
+        let ultimoY = -1;
+        let parado = 0;
+        let alinhado = 0;
+        let tentativas = 0;
+        let timer = null;
+
+        const parar = () => {
+          if (!ativo) return;
+          ativo = false;
+          clearInterval(timer);
+          eventosDoUsuario.forEach((nome) => doc.removeEventListener(nome, parar, true));
+        };
+        // Se a pessoa mexer na página, não brigamos com ela.
+        eventosDoUsuario.forEach((nome) => doc.addEventListener(nome, parar, { capture: true, passive: true }));
+
+        timer = setInterval(() => {
+          if (!ativo) return;
+          if (!target.isConnected || Date.now() - inicio > 8000) { parar(); return; }
+          const y = win.scrollY;
+          parado = Math.abs(y - ultimoY) < 1 ? parado + 1 : 0;
+          ultimoY = y;
+          if (parado < 3) return; // ainda rolando
+          const distancia = target.getBoundingClientRect().top;
+          if (Math.abs(distancia) <= 3) {
+            alinhado += 1;
+            if (alinhado >= 10) parar(); // ficou alinhado por ~0,5s
+            return;
+          }
+          alinhado = 0;
+          if (tentativas >= 10) { parar(); return; }
+          tentativas += 1;
+          target.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }, 50);
+        cancelarAlinhamentoAtual = parar;
+      }
+
       function scrollToTarget(doc, targetId, smooth = true) {
         const win = pageFrame.contentWindow;
+        cancelarAlinhamento();
         if (!targetId) {
           if (win) win.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
           return true;
@@ -1298,6 +1354,7 @@
         const target = byId || byName;
         if (target) {
           target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+          garantirAlinhamento(doc, target);
           return true;
         }
         return false;
