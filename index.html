@@ -305,22 +305,70 @@
       background-color: var(--bg-canvas);
     }
 
-    /* Aviso de erro na lista PAGINAS (só aparece se a configuração estiver com erro) */
-    .config-erro {
+    /* Tela INÍCIO (lê logo.webp diretamente da pasta, online e offline) */
+    .home-view {
       width: 100%;
       height: 100%;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background-color: #0a0a0a;
       color: #f4f4f5;
-      padding: 48px 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
+      padding: 48px 24px 72px;
       text-align: center;
     }
 
-    .config-erro.hidden {
+    .home-view.hidden {
       display: none;
+    }
+
+    .home-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f4f4f5;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .home-logos {
+      max-width: 640px;
+      width: 100%;
+      height: auto;
+      margin-bottom: 44px;
+      mix-blend-mode: lighten;
+    }
+
+    .home-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .home-links a {
+      color: #fbbf24;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .home-links a:hover {
+      color: #f59e0b;
+    }
+
+    .home-empty {
+      color: #a1a1aa;
+      font-size: 0.95rem;
+      margin-top: 4px;
+      max-width: 420px;
+      line-height: 1.5;
     }
 
     .home-error {
@@ -453,7 +501,11 @@
 
   <!-- Área de Leitura -->
   <main class="viewer-container" id="viewer-container">
-    <section class="config-erro hidden" id="config-erro" aria-label="Aviso de configuração"></section>
+    <section class="home-view" id="home-view" aria-label="Página inicial">
+      <p class="home-title">Início</p>
+      <img class="home-logos" id="home-logo-img" alt="Escudos da AS Roma" />
+      <div id="home-content"></div>
+    </section>
 
     <iframe id="page-frame" class="hidden" title="Conteúdo da página"></iframe>
 
@@ -465,12 +517,11 @@
        =====================================================================
        Este bloco é separado do resto do código de propósito: se você errar
        uma vírgula ou uma aspa aqui, o site continua abrindo e mostra um aviso
-       na tela dizendo que a lista tem erro (em vez de ficar tudo em branco).
+       na tela INÍCIO dizendo que a lista tem erro (em vez de ficar tudo em branco).
        ===================================================================== -->
   <script>
-    // Arquivo da página INÍCIO (item fixo no topo do menu lateral).
-    // É uma página HTML independente: textos, imagens e atalhos ficam dentro dela.
-    const INICIO_ARQUIVO = "paginas/inicio.html";
+    // Nome do arquivo da logo na mesma pasta do index.html
+    const LOGO_ARQUIVO = "logo.webp";
 
     // =====================================================================
     // CONFIGURAÇÃO DAS PÁGINAS DO SITE
@@ -585,7 +636,9 @@
       const homeSelectBtn = document.getElementById('home-select-btn');
       const currentPageTitle = document.getElementById('current-page-title');
       const tocList = document.getElementById('toc-list');
-      const erroConfig = document.getElementById('config-erro');
+      const homeView = document.getElementById('home-view');
+      const homeLogoImg = document.getElementById('home-logo-img');
+      const homeContent = document.getElementById('home-content');
       const pageFrame = document.getElementById('page-frame');
 
       // -------------------------------------------------------------------
@@ -668,9 +721,7 @@
       homeSelectBtn.addEventListener('click', () => {
         closeSidebar();
         if (state.activePageId === HOME_PAGE_ID) {
-          try {
-            pageFrame.contentWindow.scrollTo({ top: 0, behavior: 'smooth' });
-          } catch (_) {}
+          homeView.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
           navigateTo(HOME_PAGE_ID, null);
         }
@@ -714,6 +765,61 @@
         pinnedPageList.querySelectorAll('.page-item[data-page-id]').forEach((item) => {
           item.classList.toggle('active', item.dataset.pageId === state.activePageId);
         });
+      }
+
+      // -------------------------------------------------------------------
+      // MONTAGEM DA TELA INÍCIO (LÊ logo.webp DIRETAMENTE DA PASTA)
+      // -------------------------------------------------------------------
+      function inicializarTelaInicio() {
+        const logoPath = typeof LOGO_ARQUIVO === 'string' ? LOGO_ARQUIVO.trim() : '';
+        if (logoPath) {
+          homeLogoImg.onerror = () => {
+            homeLogoImg.style.display = 'none';
+          };
+          homeLogoImg.src = logoPath;
+        } else {
+          homeLogoImg.style.display = 'none';
+        }
+
+        homeContent.innerHTML = '';
+
+        if (state.configError) {
+          const pErr = document.createElement('p');
+          pErr.className = 'home-error';
+          pErr.textContent = state.configError;
+
+          const pHint = document.createElement('p');
+          pHint.className = 'home-hint';
+          pHint.innerHTML = 'Abra o index.html e confira o bloco <code>CONFIGURAÇÃO DAS PÁGINAS DO SITE</code>.';
+
+          homeContent.appendChild(pErr);
+          homeContent.appendChild(pHint);
+          return;
+        }
+
+        if (state.pages.length === 0) {
+          const pEmpty = document.createElement('p');
+          pEmpty.className = 'home-empty';
+          pEmpty.textContent = 'Nenhuma página cadastrada ainda.';
+          homeContent.appendChild(pEmpty);
+          return;
+        }
+
+        const nav = document.createElement('nav');
+        nav.className = 'home-links';
+
+        state.pages.forEach((p) => {
+          const a = document.createElement('a');
+          a.href = '#' + encodeURIComponent(p.slug);
+          a.textContent = p.nome;
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            navigateTo(p.id, null);
+          });
+          nav.appendChild(a);
+        });
+
+        homeContent.appendChild(nav);
       }
 
       // -------------------------------------------------------------------
@@ -1056,14 +1162,7 @@
       }
 
       pageFrame.addEventListener('load', () => {
-        // Página INÍCIO: sem barras de títulos/seções, só liga os atalhos para as outras páginas
-        if (state.activePageId === HOME_PAGE_ID) {
-          try {
-            const docInicio = pageFrame.contentDocument;
-            if (docInicio && docInicio.body) setupInternalLinks(docInicio);
-          } catch (_) {}
-          return;
-        }
+        if (state.activePageId === HOME_PAGE_ID) return;
 
         const paginaAberta = state.pages.find((p) => p.id === state.activePageId);
         const mostrarTitulos = !(paginaAberta && paginaAberta.titulos === false);
@@ -1124,43 +1223,18 @@
         currentPageTitle.textContent = 'Início';
         atualizarItemAtivoDoMenu();
         pendingAnchor = null;
+        displayedId = HOME_PAGE_ID;
 
-        // INÍCIO não mostra a barra de títulos H1/H2
         tocList.innerHTML = '';
         tocList.scrollLeft = 0;
-        tocList.classList.add('off');
+        tocList.classList.remove('off');
 
-        // Erro na lista PAGINAS: mostra o aviso no lugar da página
-        if (state.configError) {
-          erroConfig.innerHTML = '';
-          const pErr = document.createElement('p');
-          pErr.className = 'home-error';
-          pErr.textContent = state.configError;
-          const pHint = document.createElement('p');
-          pHint.className = 'home-hint';
-          pHint.innerHTML = 'Abra o index.html e confira o bloco <code>CONFIGURAÇÃO DAS PÁGINAS DO SITE</code>.';
-          erroConfig.appendChild(pErr);
-          erroConfig.appendChild(pHint);
-          erroConfig.classList.remove('hidden');
-          pageFrame.classList.add('hidden');
-          displayedId = HOME_PAGE_ID;
-          return;
-        }
+        pageFrame.classList.add('hidden');
+        homeView.classList.remove('hidden');
+        homeView.scrollTop = 0;
 
-        erroConfig.classList.add('hidden');
-        pageFrame.classList.remove('hidden');
-
-        // Já está aberta: só volta ao topo, sem recarregar
-        if (displayedId === HOME_PAGE_ID) {
-          try {
-            pageFrame.contentWindow.scrollTo({ top: 0, behavior: 'smooth' });
-          } catch (_) {}
-          return;
-        }
-
-        displayedId = HOME_PAGE_ID;
-        const arquivoInicio = typeof INICIO_ARQUIVO === 'string' ? INICIO_ARQUIVO.trim() : '';
-        carregarNoIframeSemDuplicarHistorico(arquivoInicio || 'about:blank');
+        // Libera a memória da página anterior do iframe ao voltar para Início
+        carregarNoIframeSemDuplicarHistorico('about:blank');
       }
 
       function selectPage(pageId, targetAnchor = null) {
@@ -1182,7 +1256,7 @@
         // titulos: false na lista PAGINAS -> esconde a barra de títulos H1/H2 desta página
         tocList.classList.toggle('off', page.titulos === false);
 
-        erroConfig.classList.add('hidden');
+        homeView.classList.add('hidden');
         pageFrame.classList.remove('hidden');
 
         // Se a página já está aberta no iframe, apenas rola até o trecho sem recarregar
@@ -1439,6 +1513,7 @@
       function init() {
         carregarListaDePaginas();
         renderizarMenuLateral();
+        inicializarTelaInicio();
         handleHashChange();
       }
 
