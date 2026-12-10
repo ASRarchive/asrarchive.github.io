@@ -437,36 +437,40 @@ body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,
     const gs = COMP ? base.filter(g => g.k === COMP) : base;
 
     const map = {};
+    const appearances = {};
     let totalCount = 0;
 
-    if (ART_MODE === 'p') {
-      gs.forEach(g => {
-        const seen = {};
-        if (g.er) {
-          g.er.split(';').forEach(raw => {
-            const nm = raw.replace(/\s*\(\d+\)/g, '').replace(/\s*\(c\)/gi, '').trim();
-            if (nm && !seen[nm]) seen[nm] = 'Titular';
-          });
-        }
-        if (g.sr) {
-          g.sr.split(';').forEach(raw => {
-            const m = raw.match(/entra\s+(.+)$/i);
-            if (m) {
-              const nm = m[1].trim();
-              if (nm && !seen[nm]) seen[nm] = 'Entrou';
-            }
-          });
-        }
-        Object.keys(seen).forEach(nm => {
+    gs.forEach(g => {
+      const seen = {};
+      if (g.er) {
+        g.er.split(';').forEach(raw => {
+          const nm = raw.replace(/\s*\(\d+\)/g, '').replace(/\s*\(c\)/gi, '').trim();
+          if (nm && !seen[nm]) seen[nm] = 'Titular';
+        });
+      }
+      if (g.sr) {
+        g.sr.split(';').forEach(raw => {
+          const m = raw.match(/entra\s+(.+)$/i);
+          if (m) {
+            const nm = m[1].replace(/\s*\(\d+\)/g, '').replace(/\s*\(c\)/gi, '').trim();
+            if (nm && !seen[nm]) seen[nm] = 'Entrou';
+          }
+        });
+      }
+      Object.keys(seen).forEach(nm => {
+        appearances[nm] = (appearances[nm] || 0) + 1;
+        if (ART_MODE === 'p') {
           if (!map[nm]) map[nm] = { n: nm, c: 0, j: 0, comps: {}, matches: [] };
           map[nm].c++;
           map[nm].j++;
           map[nm].comps[g.k] = (map[nm].comps[g.k] || 0) + 1;
           map[nm].matches.push({ g: g, mins: [seen[nm]] });
           totalCount++;
-        });
+        }
       });
-    } else {
+    });
+
+    if (ART_MODE !== 'p') {
       gs.forEach(g => {
         const romGoals = (g.g || []).filter(x => x.rom !== undefined ? !!x.rom : (x.s === 'ROM'));
         if (!romGoals.length) return;
@@ -493,16 +497,19 @@ body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,
           }
         });
         Object.keys(perPlayer).forEach(nm => {
-          map[nm].j++;
           map[nm].matches.push({ g: g, mins: perPlayer[nm] });
         });
+      });
+
+      Object.values(map).forEach(p => {
+        p.j = appearances[p.n] || p.matches.length;
       });
     }
 
     const ql = Q.trim().toLowerCase();
     const list = Object.values(map)
       .filter(p => !ql || p.n.toLowerCase().indexOf(ql) >= 0)
-      .sort((a,b) => b.c - a.c || b.j - a.j || a.n.localeCompare(b.n));
+      .sort((a,b) => b.c - a.c || a.j - b.j || a.n.localeCompare(b.n));
 
     const modeLabels = { g: 'gols pró', a: 'assistências', ga: 'participações (G+A)', p: 'aparições' };
     let h = '<div class="fbar">' +
