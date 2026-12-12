@@ -1618,8 +1618,26 @@
       ui.statusFilter = "ALL";
       ui.searchQuery = "";
 
+      // Link por jogador: statsplayer.html#slug
       try {
-        history.replaceState(null, "", "#" + encodeURIComponent(meta.slug));
+        const novoHash = "#" + encodeURIComponent(meta.slug);
+        const dentroDoIframe = window.parent !== window;
+        if (location.hash !== novoHash) {
+          // No iframe do site usa sempre replaceState (o histórico é do index);
+          // sozinho, guarda no histórico só quando já havia um jogador no endereço.
+          if (!dentroDoIframe && location.hash) history.pushState(null, "", novoHash);
+          else history.replaceState(null, "", novoHash);
+        }
+      } catch (e) {}
+
+      // Título da aba por jogador
+      document.title = meta.name + " · ASRarchive";
+
+      // Avisa o index do site qual jogador está aberto (ele atualiza o endereço)
+      try {
+        if (window.parent !== window) {
+          window.parent.postMessage({ tipo: "asr-jogador", slug: meta.slug }, "*");
+        }
       } catch (e) {}
 
       renderDrawer();
