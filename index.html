@@ -423,6 +423,28 @@
       word-break: break-all;
     }
 
+    /* Contador "x pessoas online" (embaixo dos atalhos da tela INÍCIO) */
+    .home-online {
+      margin-top: 40px;
+      color: #a1a1aa;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    .home-online[hidden] {
+      display: none;
+    }
+
+    .home-online-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      vertical-align: middle;
+    }
+
     /* Segunda barra horizontal: seções da temporada (FICHA TÉCNICA, JOGOS...), embaixo da barra de temporadas.
        Liga por página com secoes: true. Fica sempre no mesmo lugar para a tela não "pular" ao rolar. */
     .sec-bar {
@@ -536,6 +558,7 @@
       <p class="home-title">Início</p>
       <img class="home-logos" id="home-logo-img" alt="Escudos da AS Roma" />
       <div id="home-content"></div>
+      <p class="home-online" id="home-online" hidden></p>
     </section>
 
     <iframe id="page-frame" class="hidden" title="Conteúdo da página"></iframe>
@@ -1550,6 +1573,116 @@
       }
 
       init();
+    })();
+  </script>
+  <!-- =====================================================================
+       CONTADOR "X PESSOAS ONLINE"  (aparece na tela INÍCIO, embaixo dos atalhos)
+       =====================================================================
+       Bloco independente: se algo der errado aqui, o resto do site continua normal
+       (a linha só não aparece). Enquanto ONLINE_FIREBASE_URL estiver vazio, não faz nada.
+
+       Como funciona: cada visitante com o site aberto avisa o Firebase "estou aqui" a cada
+       25 segundos. Quem avisou nos últimos 70 segundos conta como online. Ao fechar a aba ou
+       bloquear a tela, o visitante sai da contagem.
+       ===================================================================== -->
+  <script>
+    (function () {
+      // >>> COLE AQUI o endereço do seu Realtime Database (sem barra no final).
+      // Exemplo: "https://asrarchive-default-rtdb.firebaseio.com"
+      const ONLINE_FIREBASE_URL = "";
+
+      const INTERVALO_MS = 25000;  // de quanto em quanto tempo o visitante avisa que está aqui
+      const JANELA_MS = 70000;     // quem avisou dentro desse tempo conta como online
+      const LIMPEZA_MS = 600000;   // registros mais velhos que isso (10 min) são apagados do banco
+
+      try {
+        const el = document.getElementById('home-online');
+        const base = String(ONLINE_FIREBASE_URL || '').trim().replace(/\/+$/, '');
+        if (!el || !/^https:\/\/[^\s]+$/.test(base)) return;
+
+        // Identificador anônimo deste aparelho (aba e recarregamentos não contam duas vezes)
+        function pegarId() {
+          let id = '';
+          try { id = localStorage.getItem('asr_online_id') || ''; } catch (_) {}
+          if (!/^[A-Za-z0-9]{8,40}$/.test(id)) {
+            id = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+            try { localStorage.setItem('asr_online_id', id); } catch (_) {}
+          }
+          return id;
+        }
+
+        const id = pegarId();
+        const urlMeu = base + '/online/' + id + '.json';
+        const urlTodos = base + '/online.json';
+        let timer = null;
+        let ocupado = false;
+
+        function mostrar(n) {
+          const dot = document.createElement('span');
+          dot.className = 'home-online-dot';
+          el.textContent = '';
+          el.appendChild(dot);
+          el.appendChild(document.createTextNode(n === 1 ? '1 pessoa online' : n + ' pessoas online'));
+          el.hidden = false;
+        }
+
+        async function avisar() {
+          if (ocupado) return;
+          ocupado = true;
+          try {
+            // 1) grava "estou aqui" com o horário do servidor (evita erro de relógio do celular)
+            const r1 = await fetch(urlMeu, { method: 'PUT', body: JSON.stringify({ '.sv': 'timestamp' }) });
+            if (!r1.ok) throw new Error('gravar');
+
+            // 2) lê todos e conta quem avisou dentro da janela
+            const r2 = await fetch(urlTodos);
+            if (!r2.ok) throw new Error('ler');
+            const dados = (await r2.json()) || {};
+            const agora = dados[id]; // horário do servidor, gravado agora há pouco
+            if (typeof agora !== 'number') throw new Error('horario');
+
+            let n = 0;
+            const velhos = {};
+            let qtdVelhos = 0;
+            Object.keys(dados).forEach((k) => {
+              const t = dados[k];
+              if (typeof t !== 'number') return;
+              const idade = agora - t;
+              if (idade <= JANELA_MS) n++;
+              else if (idade > LIMPEZA_MS && qtdVelhos < 50) { velhos[k] = null; qtdVelhos++; }
+            });
+
+            mostrar(Math.max(n, 1));
+
+            // 3) limpeza de registros antigos (ninguém fica acumulando no banco)
+            if (qtdVelhos > 0) {
+              fetch(urlTodos, { method: 'PATCH', body: JSON.stringify(velhos) }).catch(() => {});
+            }
+          } catch (_) {
+            // silencioso: se falhar, a linha só não é atualizada
+          }
+          ocupado = false;
+        }
+
+        function iniciar() {
+          if (timer) return;
+          avisar();
+          timer = setInterval(avisar, INTERVALO_MS);
+        }
+
+        function parar() {
+          if (timer) { clearInterval(timer); timer = null; }
+          // sai da contagem ao fechar a aba ou bloquear a tela
+          try { fetch(urlMeu, { method: 'DELETE', keepalive: true }).catch(() => {}); } catch (_) {}
+        }
+
+        document.addEventListener('visibilitychange', () => { document.hidden ? parar() : iniciar(); });
+        window.addEventListener('pagehide', parar);
+        window.addEventListener('pageshow', () => { if (!document.hidden) iniciar(); });
+        if (!document.hidden) iniciar();
+      } catch (_) {
+        /* nunca deixa o contador quebrar o site */
+      }
     })();
   </script>
 </body>
