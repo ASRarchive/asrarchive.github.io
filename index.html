@@ -632,7 +632,7 @@
       { nome: "ÍDOLOS",    arquivo: "paginas/IDOLOS.html" },
       { nome: "JOGADORES", arquivo: "paginas/JOGADORES.html" },
       { nome: "DERBY",     arquivo: "paginas/DERBY.html" },
-      { nome: "ESTATÍSTICAS", arquivo: "paginas/statsplayer.html", titulos: false },
+      { nome: "ESTATÍSTICAS", arquivo: "paginas/statsplayer.html", titulos: false, jogadores: true },
       { nome: "SOBRE",     arquivo: "paginas/SOBRE.html", titulos: false}
 
       // Adicione mais linhas seguindo o mesmo padrão (lembre da vírgula na linha de cima!):
@@ -720,6 +720,7 @@
           let arquivo = '';
           let secoes = false;
           let titulos = true;
+          let jogadores = false;
 
           if (typeof item === 'string') {
             arquivo = item.trim();
@@ -729,6 +730,7 @@
             nome = String(item.nome || '').trim() || nomeDoArquivoSemExtensao(arquivo);
             secoes = item.secoes === true;
             titulos = item.titulos !== false;
+            jogadores = item.jogadores === true;
           }
 
           if (!arquivo) {
@@ -743,7 +745,8 @@
             nome: nome,
             arquivo: arquivo,
             secoes: secoes,
-            titulos: titulos
+            titulos: titulos,
+            jogadores: jogadores
           });
         });
 
@@ -950,6 +953,58 @@
       }
 
       window.addEventListener('hashchange', handleHashChange);
+
+      // -------------------------------------------------------------------
+      // LINK POR JOGADOR (páginas com  jogadores: true  na lista PAGINAS)
+      // O statsplayer avisa qual jogador está aberto e o endereço do site
+      // vira  #statsplayer/totti  (e abrir esse link já carrega o jogador).
+      // -------------------------------------------------------------------
+      let ultimoJogador = null;
+
+      function paginaAtivaComJogadores() {
+        const page = state.pages.find((p) => p.id === state.activePageId);
+        return page && page.jogadores ? page : null;
+      }
+
+      function sincronizarHashDoJogador(slug, permitirHistorico) {
+        const page = paginaAtivaComJogadores();
+        if (!page || !slug) return;
+        const alvo = '#' + encodeURIComponent(page.slug) + '/' + encodeURIComponent(slug);
+        if (window.location.hash === alvo) return;
+        // Se já havia um jogador no endereço, guarda no histórico (botão voltar);
+        // na primeira vez só substitui, para não criar uma entrada repetida.
+        const jaTinhaJogador = /^#[^/]+\/.+/.test(window.location.hash);
+        try {
+          if (permitirHistorico && jaTinhaJogador) {
+            history.pushState(null, '', alvo);
+          } else {
+            history.replaceState(null, '', alvo);
+          }
+        } catch (_) {}
+      }
+
+      window.addEventListener('message', (e) => {
+        if (e.source !== pageFrame.contentWindow) return;
+        const d = e.data;
+        if (!d || d.tipo !== 'asr-jogador' || typeof d.slug !== 'string') return;
+        if (!paginaAtivaComJogadores()) return;
+        ultimoJogador = d.slug;
+        sincronizarHashDoJogador(d.slug, true);
+      });
+
+      // Troca o jogador dentro do iframe sem criar entradas no histórico
+      function trocarJogadorNoIframe(slug) {
+        try {
+          const win = pageFrame.contentWindow;
+          const atual = decodeURIComponent((win.location.hash || '').replace(/^#/, ''));
+          if (atual === slug) return true;
+          const base = win.location.href.split('#')[0];
+          win.location.replace(base + '#' + encodeURIComponent(slug));
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
 
       // -------------------------------------------------------------------
       // SEGUNDA BARRA HORIZONTAL DE SEÇÕES (FICHA TÉCNICA, JOGOS, MOMENTOS CHAVE...)
@@ -1313,6 +1368,17 @@
 
         homeView.classList.add('hidden');
         pageFrame.classList.remove('hidden');
+
+        // Página com jogadores: true já aberta -> a âncora é o jogador (não é rolagem)
+        if (displayedId === page.id && page.jogadores) {
+          if (targetAnchor) {
+            if (trocarJogadorNoIframe(targetAnchor)) return;
+          } else {
+            // clicou em ESTATÍSTICAS no menu: mantém o jogador que já está aberto
+            if (ultimoJogador) sincronizarHashDoJogador(ultimoJogador, false);
+            return;
+          }
+        }
 
         // Se a página já está aberta no iframe, apenas rola até o trecho sem recarregar
         if (displayedId === page.id) {
