@@ -99,6 +99,8 @@ body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,
 .more{width:100%;background:var(--card);color:var(--gold);border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px}
 .empty{text-align:center;color:var(--mu);padding:48px 16px}
 .empty code{color:var(--gold);background:var(--card2);padding:2px 6px;border-radius:5px;font-size:12px}
+.mt{scroll-margin-top:8px;transition:box-shadow .6s}
+.mt.hl{box-shadow:0 0 0 2px var(--gold)}
 </style>
 </head>
 <body>
@@ -749,6 +751,30 @@ const JSON_PATH = 'stats/jogos.json';
     }
   });
 
+  // Abre um jogo direto pelo endereço (jogos.html#ID). É o que os links das
+  // páginas de temporada usam: vai para a temporada do jogo, limpa os filtros,
+  // abre o card e rola até ele.
+  function abrirJogoDoHash(){
+    let id = '';
+    try { id = decodeURIComponent((location.hash || '').replace(/^#/, '')); } catch (e) { return; }
+    if (!id) return;
+    let temp = '';
+    Object.keys(D.seasons).forEach(k => {
+      if (!temp && (D.seasons[k] || []).some(g => String(g.id) === id)) temp = k;
+    });
+    if (!temp) return;
+    S = temp; TAB = 'j'; COMP = ''; COACH = ''; RES = ''; VENUE = ''; Q = ''; ALL_J = false;
+    LIMIT = Math.max(LIMIT, D.seasons[temp].length);
+    OPEN_CARDS[id] = true;
+    render();
+    const el = document.querySelector('.mt[data-cid="' + id.replace(/["\\]/g, '') + '"]');
+    if (!el) return;
+    el.scrollIntoView({ block: 'start' });
+    el.classList.add('hl');
+    setTimeout(() => el.classList.remove('hl'), 2200);
+  }
+  window.addEventListener('hashchange', abrirJogoDoHash);
+
   window.ASRViewer = {
     setData: function(data, selectSeason){
       D = normalizeLoadedData(data);
@@ -763,6 +789,7 @@ const JSON_PATH = 'stats/jogos.json';
   if (window.__PRELOADED_STATE__) {
     D = normalizeLoadedData(window.__PRELOADED_STATE__);
     render();
+    abrirJogoDoHash();
   } else if (window.__ASR_EDITOR_MODE__) {
     render();
   } else {
@@ -775,6 +802,7 @@ const JSON_PATH = 'stats/jogos.json';
       .then(raw => {
         D = normalizeLoadedData(raw);
         render();
+        abrirJogoDoHash();
       })
       .catch(() => {
         const root = $('#app');
