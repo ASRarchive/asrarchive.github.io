@@ -1311,6 +1311,7 @@
           // Segunda barra horizontal de seções: só nas páginas com secoes: true
           if (paginaAberta && paginaAberta.secoes) {
             configurarBarraSecoes(doc);
+            ligarJogosDaTemporada(doc);
           } else {
             limparBarraSecoes();
           }
@@ -1625,6 +1626,228 @@
               }
             }
           }
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // LINKS AUTOMÁTICOS: jogos das temporadas -> página JOGOS
+      // Roda ao abrir uma página da lista PAGINAS com  secoes: true  (1980s,
+      // 1990s, 2000s, 2010s...). Não altera nenhum arquivo: lê as linhas de
+      // jogo ("Roma 1x0 Brescia - Serie A - 21/09/1980 ..."), casa cada uma com
+      // o jogos.json (data ±1 dia + placar + adversário) e deixa a linha
+      // clicável, abrindo aquele jogo na página JOGOS. Linha que não casar
+      // continua como texto normal. Se mudar o jogos.json de lugar, ajuste:
+      // -------------------------------------------------------------------
+      const JOGOS_JSON = 'paginas/stats/jogos.json';
+      let jogosPorTemporada = null; // promessa: { '1980-1981': [jogos...], ... }
+
+      const JOGO_LINHA = /^(.+?)\s+(\d+)\s*[xX×]\s*(\d+)\s+(.+?)\s+-\s+(.+?)\s+-\s+(\d{2})\/(\d{2})\/(\d{4})/;
+      const JOGO_TEMPORADA = /^\s*(\d{4})\s*[\/-]\s*(\d{4})\s*$/;
+
+      function carregarJogosPorTemporada() {
+        if (!jogosPorTemporada) {
+          jogosPorTemporada = fetch(JOGOS_JSON)
+            .then((r) => {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.json();
+            })
+            .then((raw) => (raw && raw.seasons && typeof raw.seasons === 'object') ? raw.seasons : null)
+            .catch((err) => {
+              console.warn('Links de jogos: não foi possível ler ' + JOGOS_JSON, err);
+              jogosPorTemporada = null;
+              return null;
+            });
+        }
+        return jogosPorTemporada;
+      }
+
+      function jogoNorm(s) {
+        return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+      }
+
+      function jogoNomeCombina(a, b) {
+        return !!a && !!b && (a.includes(b) || b.includes(a));
+      }
+
+      function jogoDia(iso) {
+        return Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000;
+      }
+
+      // m = resultado de JOGO_LINHA; jogos = jogos da temporada; usados = ids já ligados
+      function acharJogo(m, jogos, usados) {
+        const casa = jogoNorm(m[1]);
+        const fora = jogoNorm(m[4]);
+        const gc = +m[2];
+        const gf = +m[3];
+        const dia = Date.UTC(+m[8], +m[7] - 1, +m[6]) / 86400000;
+        const nomeOk = (g) => jogoNomeCombina(casa, jogoNorm(g.c)) || jogoNomeCombina(fora, jogoNorm(g.f));
+        const doPlacar = jogos.filter((g) => !usados.has(g.id) && g.gc === gc && g.gf === gf);
+
+        let melhor = null;
+        doPlacar.forEach((g) => {
+          const dif = Math.abs(jogoDia(g.d) - dia);
+          if (dif > 1) return;
+          const pts = (nomeOk(g) ? 2 : 0) - dif; // prefere o adversário certo e a data exata
+          if (!melhor || pts > melhor.pts) melhor = { g: g, pts: pts };
+        });
+        if (melhor) return melhor.g;
+
+        // Data da página diferente da do JSON: só liga se houver um único candidato
+        const porNome = doPlacar.filter(nomeOk);
+        return porNome.length === 1 ? porNome[0] : null;
+      }
+
+      // Posição, no texto original, onde terminam os n primeiros caracteres do texto
+      // normalizado (sem espaços nas pontas e com espaços repetidos juntos)
+      function jogoPosOriginal(raw, n) {
+        let i = 0;
+        let cont = 0;
+        let anteriorEspaco = true;
+        for (; i < raw.length && cont < n; i++) {
+          if (/\s/.test(raw[i])) {
+            if (anteriorEspaco) continue;
+            anteriorEspaco = true;
+          } else {
+            anteriorEspaco = false;
+          }
+          cont++;
+        }
+        return cont === n ? i : -1;
+      }
+
+      // Colore só "times, placar, campeonato e data" (do começo da linha até a data),
+      // deixando de fora os gols. Devolve false se não tiver certeza (aí a linha toda é colorida).
+      function colorirCabecalhoDoJogo(doc, p, nNorm) {
+        try {
+          const raw = p.textContent || '';
+          const fim = jogoPosOriginal(raw, nNorm);
+          if (fim <= 0) return false;
+          const cab = raw.slice(0, fim);
+          if (!/\d{2}\/\d{2}\/\d{4}$/.test(cab) || cab.indexOf('[') >= 0) return false;
+
+          const nos = [];
+          const it = doc.createTreeWalker(p, 4); // 4 = só nós de texto
+          for (let n = it.nextNode(); n; n = it.nextNode()) nos.push(n);
+
+          const alvo = [];
+          let pos = 0;
+          for (const no of nos) {
+            if (pos >= fim) break;
+            const len = no.nodeValue.length;
+            alvo.push({ no: no, ate: Math.min(len, fim - pos) });
+            pos += len;
+          }
+          if (!alvo.length) return false;
+
+          alvo.forEach((a) => {
+            if (a.ate < a.no.nodeValue.length) a.no.splitText(a.ate);
+            const span = doc.createElement('span');
+            span.className = 'asr-jogo-cab';
+            a.no.parentNode.insertBefore(span, a.no);
+            span.appendChild(a.no);
+          });
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      // Lê do próprio estilo.css como os links (a) ficam, para a linha ter a mesma cor
+      function estiloDeLink(doc) {
+        const padrao = { cor: '#fbbf24', deco: 'underline', off: '3px' };
+        try {
+          const a = doc.createElement('a');
+          a.href = '#';
+          a.style.display = 'none';
+          doc.body.appendChild(a);
+          const cs = doc.defaultView.getComputedStyle(a);
+          const r = {
+            cor: cs.color || padrao.cor,
+            deco: cs.textDecorationLine || padrao.deco,
+            off: cs.textUnderlineOffset && cs.textUnderlineOffset !== 'auto' ? cs.textUnderlineOffset : padrao.off
+          };
+          a.remove();
+          return r;
+        } catch (_) {
+          return padrao;
+        }
+      }
+
+      function paginaDosJogos() {
+        return state.pages.find((p) => /(^|\/)jogos\.html$/i.test(p.arquivo)) || null;
+      }
+
+      function abrirJogoDaLinha(e) {
+        const el = e.target && e.target.closest ? e.target.closest('p[data-jogo]') : null;
+        if (!el || e.target.closest('a')) return;
+        const sel = el.ownerDocument.getSelection();
+        if (sel && !sel.isCollapsed) return; // está selecionando texto, não clicando
+        const paginaJogos = paginaDosJogos();
+        if (!paginaJogos) return;
+
+        // Guarda a temporada no histórico: o botão voltar retorna para ela
+        try {
+          if (el.dataset.ancora && state.activePageId && state.activePageId !== HOME_PAGE_ID) {
+            history.replaceState(null, '', buildHashForRoute(state.activePageId, el.dataset.ancora));
+          }
+        } catch (_) {}
+
+        navigateTo(paginaJogos.id, el.dataset.jogo);
+      }
+
+      function ligarJogosDaTemporada(doc) {
+        if (!doc || !doc.body || !paginaDosJogos()) return;
+
+        carregarJogosPorTemporada().then((temporadas) => {
+          if (!temporadas) return;
+          let docAtual = null;
+          try { docAtual = pageFrame.contentDocument; } catch (_) {}
+          if (docAtual !== doc) return; // já saiu desta página
+
+          let chave = null;
+          let ancora = '';
+          let usados = new Set();
+          let ligados = 0;
+
+          doc.body.querySelectorAll('h1,h2,h3,h4,h5,h6,p').forEach((el) => {
+            if (el.tagName !== 'P') {
+              const t = JOGO_TEMPORADA.exec(el.textContent || '');
+              if (t) {
+                chave = t[1] + '-' + t[2];
+                ancora = el.id || '';
+                usados = new Set();
+              }
+              return;
+            }
+            if (!chave || !temporadas[chave]) return;
+            const m = JOGO_LINHA.exec((el.textContent || '').replace(/\s+/g, ' ').trim());
+            if (!m) return;
+            const nNorm = m[0].length;
+            const g = acharJogo(m, temporadas[chave], usados);
+            if (!g) return;
+            usados.add(g.id);
+            el.dataset.jogo = g.id;
+            el.dataset.ancora = ancora;
+            el.setAttribute('role', 'link');
+            el.setAttribute('tabindex', '0');
+            el.title = 'Ver ficha completa do jogo';
+            if (!colorirCabecalhoDoJogo(doc, el, nNorm)) el.dataset.cor = 'tudo';
+            ligados++;
+          });
+
+          if (!ligados || doc.getElementById('asr-jogos-estilo')) return;
+          const st = doc.createElement('style');
+          st.id = 'asr-jogos-estilo';
+          const lk = estiloDeLink(doc);
+          st.textContent =
+            'p[data-jogo]{cursor:pointer}' +
+            'p[data-jogo] .asr-jogo-cab,p[data-jogo][data-cor="tudo"]{color:' + lk.cor +
+              ';text-decoration:' + lk.deco + ';text-underline-offset:' + lk.off + '}' +
+            'p[data-jogo]:focus-visible{outline:1px dotted ' + lk.cor + '}';
+          doc.head.appendChild(st);
+          doc.addEventListener('click', abrirJogoDaLinha);
+          doc.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrirJogoDaLinha(e); });
         });
       }
 
