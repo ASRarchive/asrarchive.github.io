@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jogadores</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#121214;
+  --surface:#18181b;
+  --card:#1c1c20;
+  --card2:#27272a;
+  --hover:#222226;
+  --line:#27272a;
+  --line-soft:#1f1f23;
+  --gold:#fbbf24;
+  --amber:#f59e0b;
+  --gold-soft:#fef08a;
+  --gold-dim:rgba(251,191,36,0.14);
+  --amber-bg:rgba(245,158,11,0.06);
+  --hd:#ffffff;
+  --tx:#e4e4e7;
+  --tx2:#d4d4d8;
+  --mu:#a1a1aa;
+  --dg:#ef5b5b;
+  --ok:#3ecf8e;
+  --shadow:0 4px 20px rgba(0,0,0,0.6);
+  --font:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;
+  --mono:'Fira Code',Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg);color:var(--tx);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+a,.lnk{color:var(--gold);text-decoration:underline;text-underline-offset:3px;transition:color .15s}
+a:hover,.lnk:hover{color:var(--amber)}
+code{background:var(--card2);color:var(--gold-soft);padding:2px 7px;border-radius:4px;font-family:var(--mono);font-size:.9em}
+.wrap{max-width:850px;margin:0 auto;padding:1.5rem 1.5rem 4rem}
+@media(max-width:600px){.wrap{padding:1rem 14px 3.5rem}}
+
+/* Search & Filters */
+.controls{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.sbox{position:relative}
+.sbox input{width:100%;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px 38px 10px 36px;font-size:14px;outline:none;transition:border-color .15s}
+.sbox input::placeholder{color:var(--mu)}
+.sbox input:focus{border-color:var(--gold)}
+.sbox .sico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:15px;pointer-events:none}
+.sbox .sclr{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mu);font-size:20px;cursor:pointer;padding:2px 7px;line-height:1}
+.sbox .sclr:hover{color:var(--hd)}
+
+.pos-bar{display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none;align-items:center}
+.pos-bar::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--card);color:var(--mu);border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer;letter-spacing:.25px;transition:all .15s}
+.chip:hover{background:var(--hover);border-color:#3f3f46;color:var(--hd)}
+.chip.on{background:var(--gold);color:#121214;border-color:var(--gold);font-weight:700}
+
+.fselects{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+@media(max-width:540px){.fselects{grid-template-columns:1fr 1fr}.fselects .sort-wrap{grid-column:1/-1}}
+.fsel{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 10px;min-width:0;transition:border-color .15s}
+.fsel label{font-size:12px;color:var(--mu);flex:none;font-weight:600}
+.fsel select{flex:1;min-width:0;background:transparent;border:0;color:var(--tx);padding:8px 0;font-size:13px;outline:none;cursor:pointer}
+.fsel select option{background:var(--card);color:var(--tx)}
+.fsel:focus-within{border-color:var(--gold)}
+
+.meta-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--mu);padding-bottom:8px;border-bottom:1px solid var(--line-soft);margin:2px 0 14px;flex-wrap:wrap}
+.meta-bar b{color:var(--gold);font-weight:700}
+.lnk{background:none;border:0;font-size:12.5px;cursor:pointer;padding:0}
+
+/* Cards Grid */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+@media(max-width:480px){.pgrid{grid-template-columns:repeat(2,1fr);gap:10px}}
+
+.pcard{position:relative;border-radius:6px;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease;outline:2px solid transparent;outline-offset:2px;user-select:none;background:#0a0a0c}
+.pcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.pcard.open{outline-color:var(--gold);box-shadow:0 0 0 4px var(--gold-dim),var(--shadow)}
+
+/* Framed Card Graphic (exact 432x568 ratio from ASR frame) */
+.cframe-box{position:relative;width:100%;aspect-ratio:432 / 568;overflow:hidden;border-radius:4px;background:var(--surface);container-type:inline-size}
+.cwin{position:absolute;left:3.7037%;top:2.8169%;width:92.5926%;height:86.2676%;overflow:hidden;background:var(--surface)}
+.cwin img.pimg{position:absolute;left:50%;top:50%;max-width:none;max-height:none;transform:translate(-50%,-50%) scale(1);transform-origin:center center;pointer-events:none;user-select:none;-webkit-user-drag:none;display:block;border-radius:0;box-shadow:none}
+.cwin .nophoto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 35%,#27272a 0%,var(--bg) 78%);color:var(--mu);text-align:center;padding:12px}
+.cwin .nophoto .init{font-size:clamp(24px,22cqw,48px);font-weight:700;color:rgba(251,191,36,.35);letter-spacing:1px}
+.cwin .nophoto small{font-size:clamp(9px,6cqw,12px);color:var(--mu)}
+.cframe-img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:2;user-select:none;-webkit-user-drag:none;border-radius:0;box-shadow:none}
+.cname{position:absolute;top:89.0845%;bottom:0;left:2.2%;right:2.2%;z-index:3;display:flex;align-items:center;justify-content:center;text-align:center;color:#121214;font-weight:800;line-height:1.02;letter-spacing:.15px;font-size:clamp(9px,8.3cqw,20px);padding:0 2px;overflow:hidden;text-transform:uppercase}
+.cname.nm-md{font-size:clamp(8.5px,7.2cqw,17px)}
+.cname.nm-lg{font-size:clamp(7.5px,6.1cqw,14.5px)}
+.cname span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+
+/* Subtle pending indicator in editor only */
+.pbadge-miss{position:absolute;top:7px;right:7px;z-index:4;background:rgba(18,18,20,.9);color:var(--gold);border:1px solid rgba(251,191,36,.45);border-radius:4px;padding:2px 6px;font-size:10px;font-weight:700;pointer-events:none;backdrop-filter:blur(4px)}
+
+/* Expanded Inline Player Detail */
+.pdetail{grid-column:1 / -1;background:var(--card);border:1px solid var(--line);border-top:2px solid var(--amber);border-radius:8px;padding:18px;box-shadow:var(--shadow);animation:pdIn .18s ease-out;position:relative}
+@keyframes pdIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.pd-top{display:grid;grid-template-columns:188px 1fr;gap:18px;align-items:start}
+@media(max-width:620px){.pd-top{grid-template-columns:1fr;gap:14px}.pd-card-wrap{max-width:188px;margin:0 auto;width:100%}}
+.pd-card-wrap{width:100%}
+.pd-head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--line-soft);padding-bottom:8px}
+.pd-name{font-size:22px;font-weight:700;line-height:1.25;color:var(--hd)}
+.pd-actions{display:flex;gap:6px;flex:none;align-items:center}
+.ibtn{background:var(--surface);color:var(--hd);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px;font-weight:600;cursor:pointer;line-height:1;transition:border-color .15s,color .15s}
+.ibtn:hover{border-color:var(--gold);color:var(--gold)}
+.ibtn.close{font-size:15px;padding:5px 9px}
+.pd-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.bdg{display:inline-flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--line);color:var(--hd);border-radius:4px;padding:3px 9px;font-size:12px;font-weight:600}
+.pd-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-bottom:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:22px;font-weight:700;color:var(--gold);line-height:1.15}
+.kpi span{display:block;font-size:11px;color:var(--hd);text-transform:uppercase;letter-spacing:.4px;margin-top:3px;font-weight:600}
+.pd-seasons-line{font-size:13px;color:var(--hd);margin-bottom:8px}
+.pd-seasons-line b{color:var(--hd);font-weight:600}
+
+.pd-body{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){.pd-body{grid-template-columns:1fr}}
+.pd-sec{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.pd-sec.full{grid-column:1 / -1}
+.pd-sec h3{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--gold);font-weight:700;border-bottom:1px solid var(--line-soft);padding-bottom:6px;margin-bottom:9px}
+.pd-list{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.5;color:var(--hd)}
+.pd-list li{padding-left:14px;position:relative}
+.pd-list li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.pd-empty-txt{font-size:13px;color:var(--hd);font-style:italic}
+.pd-hist p{font-size:14.5px;line-height:1.75;color:var(--hd)}
+.pd-hist p + p{margin-top:12px}
+
+.pd-nav{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pd-nav-group{display:flex;gap:6px;align-items:center}
+
+/* Empty & States */
+.empty{text-align:center;color:var(--mu);padding:40px 16px;font-size:14px;line-height:1.6;grid-column:1 / -1;background:var(--card);border:1px dashed var(--line);border-radius:8px}
+.empty b{color:var(--hd)}
+.err{color:#ff8a8a;border-color:rgba(239,91,91,.4)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="empty" style="margin-top:24px">Carregando jogadores...</p></div>
+<script>
+// ============================================================
+// CAMINHOS CONFIGURÁVEIS (ajuste conforme as pastas do seu site)
+// ============================================================
+window.JSON_PATH = "jogadorescards.json";
+window.FRAME_PATH = "img/cards/moldura.webp";
+window.IMG_DIR = "img/cards/";
+</script>
+<script>
+(function(){
+  const POS_LIST = ['ATA','MEI','VOL','LAT','ZAG','GOL'];
+  const WIN_RATIO = 400 / 490;
+  const IS_EDITOR = !!window.__ASR_EDITOR_MODE__;
+  const state = {
+    data: { frame: '', players: [] },
+    search: '',
+    pos: '',
+    country: '',
+    season: '',
+    sort: 'az',
+    onlyPending: false,
+    openId: null
+  };
+
+  function norm(s){
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+  function initials(name){
+    const parts = String(name || '?').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return '?';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+  function nameSizeClass(name){
+    const n = String(name || '').trim().length;
+    if (n >= 16) return 'nm-lg';
+    if (n >= 12) return 'nm-md';
+    return '';
+  }
+  function seasonSortKey(s){
+    const m = String(s || '').match(/(\d{4})/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+  function fmtStat(v){
+    if (v === null || v === undefined || v === '') return '—';
+    return esc(v);
+  }
+  function getFrameSrc(){
+    if (IS_EDITOR && window.__ASR_EDITOR_HOOKS__) {
+      const f = window.__ASR_EDITOR_HOOKS__.getFrameSrc();
+      if (f) return f;
+    }
+    if (typeof window.FRAME_PATH === 'string' && window.FRAME_PATH && state.data.frame && !state.data.frame.startsWith('data:')) {
+      return window.FRAME_PATH;
+    }
+    return state.data.frame || (typeof window.FRAME_PATH === 'string' ? window.FRAME_PATH : 'img/cards/moldura.webp');
+  }
+  function getPhotoSrc(p){
+    if (!p) return '';
+    if (IS_EDITOR && p.photoData) return p.photoData;
+    if (!p.photo) return '';
+    if (p.photo.startsWith('data:') || p.photo.startsWith('http://') || p.photo.startsWith('https://') || p.photo.startsWith('blob:')) return p.photo;
+    if (typeof window.IMG_DIR === 'string' && window.IMG_DIR && !p.photo.includes('/')) {
+      const dir = window.IMG_DIR.endsWith('/') ? window.IMG_DIR : window.IMG_DIR + '/';
+      return dir + p.photo;
+    }
+    return p.photo;
+  }
+  function fitStyle(fit){
+    const f = fit || { x: 0, y: 0, zoom: 1 };
+    const x = Number(f.x) || 0;
+    const y = Number(f.y) || 0;
+    const z = Number(f.zoom) || 1;
+    return `left:${(50 + x).toFixed(2)}%;top:${(50 + y).toFixed(2)}%;transform:translate(-50%,-50%) scale(${z.toFixed(3)})`;
+  }
+  function applyCoverRatio(img){
+    if (!img || !img.naturalWidth || !img.naturalHeight) return;
+    const r = img.naturalWidth / img.naturalHeight;
+    if (r > WIN_RATIO) {
+      img.style.height = '100%';
+      img.style.width = 'auto';
+    } else {
+      img.style.width = '100%';
+      img.style.height = 'auto';
+    }
+  }
+  window.__ASR_APPLY_RATIO__ = applyCoverRatio;
+
+  // Avisa o index (quando esta página está dentro do iframe dele) qual jogador está aberto,
+  // para o endereço do navegador acompanhar (#jogadores/slug) e o botão voltar funcionar.
+  let lastSent = null;
+  function avisarIndex(slug){
+    if (IS_EDITOR || slug === lastSent) return;
+    lastSent = slug;
+    if (!slug) return;
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ tipo: 'asr-jogador', slug: slug }, '*');
+      }
+    } catch(_){}
+  }
+
+  function missingFields(p){
+    const miss = [];
+    if (!p.pos) miss.push('pos');
+    if (!p.country) miss.push('país');
+    if (!getPhotoSrc(p)) miss.push('foto');
+    return miss;
+  }
+
+  function renderFramedCard(p, frameSrc, extraCls){
+    const photo = getPhotoSrc(p);
+    const nmCls = nameSizeClass(p.name);
+    const innerImg = photo
+      ? `<img class="pimg" src="${esc(photo)}" alt="${esc(p.name)}" loading="lazy" decoding="async" style="${fitStyle(p.photoFit)}" onload="window.__ASR_APPLY_RATIO__&&window.__ASR_APPLY_RATIO__(this)" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'">` +
+        `<div class="nophoto" style="display:none"><div class="init">${esc(initials(p.name))}</div><small>Sem imagem</small></div>`
+      : `<div class="nophoto"><div class="init">${esc(initials(p.name))}</div><small>${IS_EDITOR ? 'Adicionar foto' : 'Sem foto'}</small></div>`;
+    return `<div class="cframe-box ${extraCls || ''}">` +
+      `<div class="cwin">${innerImg}</div>` +
+      (frameSrc ? `<img class="cframe-img" src="${esc(frameSrc)}" alt="" aria-hidden="true">` : '') +
+      `<div class="cname ${nmCls}"><span>${esc(p.name || 'Sem nome')}</span></div>` +
+      `</div>`;
+  }
+
+  function getFilteredPlayers(){
+    const q = norm(state.search);
+    const list = (state.data.players || []).filter(p => {
+      if (q && !norm(p.name).includes(q)) return false;
+      if (state.pos && p.pos !== state.pos) return false;
+      if (state.country && norm(p.country) !== norm(state.country)) return false;
+      if (state.season && !(Array.isArray(p.seasons) && p.seasons.includes(state.season))) return false;
+      if (IS_EDITOR && state.onlyPending && missingFields(p).length === 0) return false;
+      return true;
+    });
+    const sorted = list.slice();
+    sorted.sort((a, b) => {
+      if (state.sort === 'games') return (Number(b.games) || -1) - (Number(a.games) || -1) || norm(a.name).localeCompare(norm(b.name));
+      if (state.sort === 'goals') {
+        const ga = a.pos === 'GOL' ? -1 : (Number(a.goals) || 0);
+        const gb = b.pos === 'GOL' ? -1 : (Number(b.goals) || 0);
+        return gb - ga || norm(a.name).localeCompare(norm(b.name));
+      }
+      if (state.sort === 'era') {
+        const sa = (a.seasons && a.seasons.length) ? Math.min(...a.seasons.map(seasonSortKey)) : 9999;
+        const sb = (b.seasons && b.seasons.length) ? Math.min(...b.seasons.map(seasonSortKey)) : 9999;
+        return sa - sb || norm(a.name).localeCompare(norm(b.name));
+      }
+      return norm(a.name).localeCompare(norm(b.name));
+    });
+    return sorted;
+  }
+
+  function renderDetail(p, filtered, frameSrc){
+    const idx = filtered.findIndex(x => x.id === p.id);
+    const prev = idx > 0 ? filtered[idx - 1] : null;
+    const next = idx >= 0 && idx < filtered.length - 1 ? filtered[idx + 1] : null;
+
+    const badges = [];
+    if (p.pos) badges.push(`<span class="bdg">${esc(p.pos)}</span>`);
+    if (p.country) badges.push(`<span class="bdg">${esc(p.country)}</span>`);
+    if (p.shirt) badges.push(`<span class="bdg">Camisa ${esc(p.shirt)}</span>`);
+
+    const kpis = [];
+    kpis.push(`<div class="kpi"><b>${fmtStat(p.games)}</b><span>Jogos</span></div>`);
+    if (p.pos === 'GOL') {
+      kpis.push(`<div class="kpi"><b>${fmtStat(p.goalsConceded)}</b><span>Gols sofridos</span></div>`);
+      kpis.push(`<div class="kpi"><b>${fmtStat(p.cleanSheets)}</b><span>Clean sheets</span></div>`);
+      if (p.goals !== null && p.goals !== undefined && p.goals !== '' && Number(p.goals) > 0) {
+        kpis.push(`<div class="kpi"><b>${fmtStat(p.goals)}</b><span>Gols</span></div>`);
+      }
+      if (p.assists !== null && p.assists !== undefined && p.assists !== '' && Number(p.assists) > 0) {
+        kpis.push(`<div class="kpi"><b>${fmtStat(p.assists)}</b><span>Assistências</span></div>`);
+      }
+    } else {
+      kpis.push(`<div class="kpi"><b>${fmtStat(p.goals)}</b><span>Gols</span></div>`);
+      kpis.push(`<div class="kpi"><b>${fmtStat(p.assists)}</b><span>Assistências</span></div>`);
+      if (p.cleanSheets !== null && p.cleanSheets !== undefined && p.cleanSheets !== '' && Number(p.cleanSheets) > 0) {
+        kpis.push(`<div class="kpi"><b>${fmtStat(p.cleanSheets)}</b><span>Clean sheets</span></div>`);
+      }
+    }
+
+    const seasonsArr = Array.isArray(p.seasons) ? p.seasons : [];
+
+    const titles = Array.isArray(p.titles) ? p.titles.filter(Boolean) : [];
+    const highlights = Array.isArray(p.highlights) ? p.highlights.filter(Boolean) : [];
+    const histParas = String(p.history || '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+
+    const editBtns = IS_EDITOR
+      ? `<button type="button" class="ibtn" data-ed-edit="${esc(p.id)}">Editar</button>` +
+        `<button type="button" class="ibtn" data-ed-del="${esc(p.id)}" style="color:#ff8a8a">Excluir</button>`
+      : '';
+
+    return `<div class="pdetail" id="pd-open">` +
+      `<div class="pd-top">` +
+        `<div class="pd-card-wrap">${renderFramedCard(p, frameSrc)}</div>` +
+        `<div>` +
+          `<div class="pd-head-row">` +
+            `<h2 class="pd-name">${esc(p.name)}</h2>` +
+            `<div class="pd-actions">${editBtns}<button type="button" class="ibtn close" data-close-pd title="Fechar">✕</button></div>` +
+          `</div>` +
+          `<div class="pd-badges">${badges.join('') || '<span class="bdg">Sem posição/país definidos</span>'}</div>` +
+          `<div class="pd-stats">${kpis.join('')}</div>` +
+          `<div class="pd-seasons-line">Temporadas: <b>${esc(p.seasonsText || (seasonsArr.length ? seasonsArr.length + ' temporada(s)' : '—'))}</b></div>` +
+        `</div>` +
+      `</div>` +
+      `<div class="pd-body">` +
+        `<div class="pd-sec"><h3>Títulos</h3>` +
+          (titles.length ? `<ul class="pd-list">${titles.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="pd-empty-txt">Nenhum título registrado.</p>`) +
+        `</div>` +
+        `<div class="pd-sec"><h3>Destaques & Vices</h3>` +
+          (highlights.length ? `<ul class="pd-list">${highlights.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="pd-empty-txt">Nenhum destaque registrado.</p>`) +
+        `</div>` +
+        (histParas.length ? `<div class="pd-sec full pd-hist"><h3>História</h3>${histParas.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : '') +
+      `</div>` +
+      `<div class="pd-nav">` +
+        `<div class="pd-nav-group">` +
+          `<button type="button" class="ibtn" data-nav-pd="${prev ? esc(prev.id) : ''}" ${prev ? '' : 'disabled style="opacity:.35;cursor:not-allowed"'}>‹ ${prev ? esc(prev.name) : 'Anterior'}</button>` +
+        `</div>` +
+        `<div class="pd-nav-group">` +
+          `<button type="button" class="ibtn" data-nav-pd="${next ? esc(next.id) : ''}" ${next ? '' : 'disabled style="opacity:.35;cursor:not-allowed"'}>${next ? esc(next.name) : 'Próximo'} ›</button>` +
+        `</div>` +
+      `</div>` +
+    `</div>`;
+  }
+
+  function renderApp(){
+    const app = document.getElementById('app');
+    if (!app) return;
+    const all = state.data.players || [];
+    const countries = Array.from(new Set(all.map(p => (p.country || '').trim()).filter(Boolean)))
+      .sort((a, b) => norm(a).localeCompare(norm(b)));
+    const seasons = Array.from(new Set(all.flatMap(p => Array.isArray(p.seasons) ? p.seasons : [])))
+      .sort((a, b) => seasonSortKey(a) - seasonSortKey(b) || a.localeCompare(b));
+
+    // Keep dropdown selections valid
+    if (state.country && !countries.some(c => norm(c) === norm(state.country))) state.country = '';
+    if (state.season && !seasons.includes(state.season)) state.season = '';
+
+    const filtered = getFilteredPlayers();
+    const frameSrc = getFrameSrc();
+    const hasFilter = !!(state.search || state.pos || state.country || state.season || state.onlyPending);
+
+    // Ensure openId is still in filtered list
+    if (state.openId && !filtered.some(p => p.id === state.openId)) state.openId = null;
+
+    // Preserve search input focus & cursor if re-rendering on typing
+    const activeEl = document.activeElement;
+    const wasSearch = activeEl && activeEl.id === 'q-search';
+    const selStart = wasSearch ? activeEl.selectionStart : null;
+    const selEnd = wasSearch ? activeEl.selectionEnd : null;
+
+    let shell = document.getElementById('viewer-shell');
+    if (!shell) {
+      app.innerHTML =
+        `<div id="viewer-shell">` +
+          `<section class="controls">` +
+            `<div class="sbox">` +
+              `<span class="sico">⌕</span>` +
+              `<input id="q-search" type="search" placeholder="Pesquisar jogador por nome..." autocomplete="off">` +
+              `<button type="button" class="sclr" id="q-clr" title="Limpar busca" hidden>×</button>` +
+            `</div>` +
+            `<div class="pos-bar" id="pos-bar"></div>` +
+            `<div class="fselects">` +
+              `<div class="fsel"><label for="f-country">País</label><select id="f-country"></select></div>` +
+              `<div class="fsel"><label for="f-season">Temp.</label><select id="f-season"></select></div>` +
+              `<div class="fsel sort-wrap"><label for="f-sort">Ordem</label><select id="f-sort">` +
+                `<option value="az">A–Z</option>` +
+                `<option value="games">+ Jogos</option>` +
+                `<option value="goals">+ Gols</option>` +
+                `<option value="era">Mais antigos</option>` +
+              `</select></div>` +
+            `</div>` +
+          `</section>` +
+          `<div class="meta-bar"><span id="v-meta"></span><button type="button" class="lnk" id="v-reset" hidden>Limpar filtros</button></div>` +
+          `<main class="pgrid" id="pgrid"></main>` +
+        `</div>`;
+
+      document.getElementById('q-search').addEventListener('input', e => {
+        state.search = e.target.value;
+        updateResults();
+      });
+      document.getElementById('q-clr').addEventListener('click', () => {
+        state.search = '';
+        const inp = document.getElementById('q-search');
+        inp.value = '';
+        inp.focus();
+        updateResults();
+      });
+      document.getElementById('f-country').addEventListener('change', e => {
+        state.country = e.target.value;
+        updateResults();
+      });
+      document.getElementById('f-season').addEventListener('change', e => {
+        state.season = e.target.value;
+        updateResults();
+      });
+      document.getElementById('f-sort').addEventListener('change', e => {
+        state.sort = e.target.value;
+        updateResults();
+      });
+      document.getElementById('v-reset').addEventListener('click', () => {
+        state.search = '';
+        state.pos = '';
+        state.country = '';
+        state.season = '';
+        state.onlyPending = false;
+        document.getElementById('q-search').value = '';
+        if (IS_EDITOR && window.__ASR_EDITOR_HOOKS__) window.__ASR_EDITOR_HOOKS__.onPendingSync(false);
+        renderApp();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && state.openId && !document.querySelector('.modal-bg:not([hidden])')) {
+          state.openId = null;
+          updateResults();
+        }
+      });
+    }
+
+    // Update position chips
+    const posBar = document.getElementById('pos-bar');
+    posBar.innerHTML = [`<button type="button" class="chip${state.pos === '' ? ' on' : ''}" data-pos="">Todas</button>`]
+      .concat(POS_LIST.map(pos => `<button type="button" class="chip${state.pos === pos ? ' on' : ''}" data-pos="${pos}">${pos}</button>`))
+      .join('');
+    posBar.querySelectorAll('button').forEach(btn => {
+      btn.onclick = () => {
+        state.pos = btn.dataset.pos;
+        posBar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.pos === state.pos));
+        updateResults();
+      };
+    });
+
+    // Update country & season selects
+    const cSel = document.getElementById('f-country');
+    cSel.innerHTML = `<option value="">Todos</option>` + countries.map(c => `<option value="${esc(c)}"${norm(c) === norm(state.country) ? ' selected' : ''}>${esc(c)}</option>`).join('');
+    const sSel = document.getElementById('f-season');
+    sSel.innerHTML = `<option value="">Todas</option>` + seasons.map(s => `<option value="${esc(s)}"${s === state.season ? ' selected' : ''}>${esc(s)}</option>`).join('');
+    document.getElementById('f-sort').value = state.sort;
+    document.getElementById('q-search').value = state.search;
+
+    if (wasSearch && selStart !== null) {
+      const inp = document.getElementById('q-search');
+      inp.focus();
+      try { inp.setSelectionRange(selStart, selEnd); } catch(_){}
+    }
+
+    updateResults();
+  }
+
+  function updateResults(){
+    const all = state.data.players || [];
+    const filtered = getFilteredPlayers();
+    const frameSrc = getFrameSrc();
+    const hasFilter = !!(state.search || state.pos || state.country || state.season || state.onlyPending);
+    if (state.openId && !filtered.some(p => p.id === state.openId)) state.openId = null;
+
+    document.getElementById('q-clr').hidden = !state.search;
+    document.getElementById('v-reset').hidden = !hasFilter;
+    document.getElementById('v-meta').innerHTML = hasFilter
+      ? `<b>${filtered.length}</b> de ${all.length} ${all.length === 1 ? 'jogador' : 'jogadores'}`
+      : (all.length ? `<b>${all.length}</b> ${all.length === 1 ? 'jogador' : 'jogadores'}` : '');
+
+    const grid = document.getElementById('pgrid');
+    if (!all.length) {
+      grid.innerHTML = `<div class="empty">${IS_EDITOR
+        ? 'Nenhum jogador carregado.<br>Toque em <b>Importar (.html / .json / .zip)</b> ou em <b>+ Novo jogador</b>.'
+        : 'Nenhum jogador encontrado neste arquivo.'}</div>`;
+      return;
+    }
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty">Nenhum jogador corresponde aos filtros atuais.<br><button type="button" class="lnk" id="emp-clr" style="margin-top:6px">Limpar filtros</button></div>`;
+      document.getElementById('emp-clr').onclick = () => document.getElementById('v-reset').click();
+      return;
+    }
+
+    const parts = [];
+    for (const p of filtered) {
+      const isOpen = p.id === state.openId;
+      const miss = IS_EDITOR ? missingFields(p) : [];
+      parts.push(
+        `<article class="pcard${isOpen ? ' open' : ''}" id="p-${esc(p.id)}" data-pid="${esc(p.id)}" role="button" tabindex="0" aria-expanded="${isOpen}">` +
+          renderFramedCard(p, frameSrc) +
+          (miss.length ? `<div class="pbadge-miss">Falta: ${esc(miss.join(', '))}</div>` : '') +
+        `</article>`
+      );
+      if (isOpen) parts.push(renderDetail(p, filtered, frameSrc));
+    }
+    grid.innerHTML = parts.join('');
+
+    // Ensure cached images get cover ratio applied immediately
+    grid.querySelectorAll('img.pimg').forEach(img => {
+      if (img.complete && img.naturalWidth) applyCoverRatio(img);
+    });
+
+    grid.querySelectorAll('.pcard').forEach(el => {
+      const toggle = () => {
+        const pid = el.dataset.pid;
+        state.openId = (state.openId === pid) ? null : pid;
+        updateResults();
+        if (state.openId) {
+          if (!IS_EDITOR && history.replaceState) history.replaceState(null, '', '#' + state.openId);
+          setTimeout(() => {
+            const pd = document.getElementById('pd-open');
+            if (pd) pd.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 40);
+        } else if (!IS_EDITOR && history.replaceState && location.hash) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+      };
+      el.addEventListener('click', toggle);
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+    });
+
+    const closeBtn = grid.querySelector('[data-close-pd]');
+    if (closeBtn) closeBtn.onclick = () => {
+      state.openId = null;
+      if (!IS_EDITOR && history.replaceState && location.hash) history.replaceState(null, '', location.pathname + location.search);
+      updateResults();
+    };
+    grid.querySelectorAll('[data-nav-pd]').forEach(btn => {
+      if (!btn.dataset.navPd) return;
+      btn.onclick = () => {
+        state.openId = btn.dataset.navPd;
+        if (!IS_EDITOR && history.replaceState) history.replaceState(null, '', '#' + state.openId);
+        updateResults();
+        setTimeout(() => {
+          const pd = document.getElementById('pd-open');
+          if (pd) pd.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 40);
+      };
+    });
+    if (IS_EDITOR && window.__ASR_EDITOR_HOOKS__) {
+      const eb = grid.querySelector('[data-ed-edit]');
+      if (eb) eb.onclick = () => window.__ASR_EDITOR_HOOKS__.editPlayer(eb.dataset.edEdit);
+      const db = grid.querySelector('[data-ed-del]');
+      if (db) db.onclick = () => window.__ASR_EDITOR_HOOKS__.deletePlayer(db.dataset.edDel);
+    }
+    avisarIndex(state.openId);
+  }
+
+  function applyHash(){
+    const h = decodeURIComponent((location.hash || '').replace(/^#/, '').trim());
+    if (!h) return;
+    const match = (state.data.players || []).find(p => p.id === h);
+    if (match) {
+      state.openId = match.id;
+      updateResults();
+      setTimeout(() => {
+        const pd = document.getElementById('pd-open');
+        if (pd) pd.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  }
+
+  window.__ASR_VIEWER__ = {
+    setData(d){
+      state.data = d || { frame: '', players: [] };
+      renderApp();
+    },
+    setOpen(id){
+      state.openId = id || null;
+      updateResults();
+    },
+    setOnlyPending(v){
+      state.onlyPending = !!v;
+      updateResults();
+    },
+    getFilteredIds(){
+      return getFilteredPlayers().map(p => p.id);
+    },
+    refresh(){ renderApp(); }
+  };
+
+  if (!IS_EDITOR) {
+    if (window.__PRELOADED_STATE__) {
+      state.data = window.__PRELOADED_STATE__;
+      renderApp();
+      applyHash();
+    } else {
+      const url = typeof window.JSON_PATH === 'string' && window.JSON_PATH ? window.JSON_PATH : 'jogadores.json';
+      fetch(url)
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(json => {
+          state.data = json;
+          renderApp();
+          applyHash();
+        })
+        .catch(err => {
+          const app = document.getElementById('app');
+          if (app) app.innerHTML = `<div class="empty err" style="margin-top:24px">Não foi possível carregar <code>${esc(url)}</code> (${esc(err.message)}).<br>Ao testar localmente, use um servidor local (ou GitHub Pages) para que o navegador libere a leitura do JSON.</div>`;
+        });
+    }
+    window.addEventListener('hashchange', applyHash);
+  }
+})();
+</script>
+</body>
+</html>

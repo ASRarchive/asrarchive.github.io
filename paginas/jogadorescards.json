@@ -1,0 +1,4218 @@
+{
+  "frame": "img/cards/moldura.webp",
+  "players": [
+    {
+      "id": "abel-balbo",
+      "name": "Abel Balbo",
+      "pos": "ATA",
+      "country": "Argentina",
+      "shirt": "9",
+      "aliases": [],
+      "seasonsText": "9 (1993/94-1998, 2000/01-2001/02)",
+      "seasons": [
+        "1993/94",
+        "1994/95",
+        "1995/96",
+        "1996/97",
+        "1997/98",
+        "2000/01",
+        "2001/02"
+      ],
+      "games": 182,
+      "goals": 87,
+      "assists": 16,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (2000/01)",
+        "1x Supercoppa Italia (2001)"
+      ],
+      "highlights": [
+        "1x vice campeão Serie A (2001/02)"
+      ],
+      "history": "Contratado em julho de 1993 junto à Udinese, o atacante argentino Abel Balbo foi a principal referência ofensiva da Roma durante a década de 1990. Artilheiro máximo da equipe por quatro temporadas consecutivas (1993/94 a 1996/97), com destaque para os 22 gols na Serie A de 1994/95, destacou-se pelo faro de gol, jogo aéreo, técnica e raça em campo.\n\nApós passagens por Parma e Fiorentina, retornou ao clube em julho de 2000 como opção experiente no elenco de Fabio Capello. Mesmo atuando pouco em sua segunda passagem, encerrou seu ciclo vitorioso em 2002 coroando sua história com a conquista do histórico Scudetto de 2000/01 e da Supercopa da Itália de 2001.",
+      "photo": "img/cards/abel-balbo.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "aldair",
+      "name": "Aldair",
+      "pos": "ZAG",
+      "country": "Brasil",
+      "shirt": "6",
+      "aliases": [],
+      "seasonsText": "13 (1990/91-2002/03)",
+      "seasons": [
+        "1990/91",
+        "1991/92",
+        "1992/93",
+        "1993/94",
+        "1994/95",
+        "1995/96",
+        "1996/97",
+        "1997/98",
+        "1998/99",
+        "1999/00",
+        "2000/01",
+        "2001/02",
+        "2002/03"
+      ],
+      "games": 436,
+      "goals": 20,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia 1990/91",
+        "1x Serie A 2000/01",
+        "1x Supercopa da Itália 2001"
+      ],
+      "highlights": [
+        "1x Copa da UEFA 1990/91",
+        "1x Supercopa da Itália 1991",
+        "1x Coppa Italia 1992/93",
+        "1x Serie A 2001/02",
+        "1x Coppa Italia 2002/03"
+      ],
+      "history": "Aldair chegou à AS Roma em 1990, vindo do Benfica, e rapidamente se tornou peça fundamental da defesa giallorossa. Ao longo de 13 temporadas consecutivas no clube, disputou 436 partidas oficiais e marcou 20 gols, consolidando-se como um dos maiores ídolos e estrangeiros com mais jogos pela equipe. Durante sua passagem, conquistou a Coppa Italia em 1990/91, o Scudetto da Serie A em 2000/01 e a Supercopa da Itália em 2001, além de diversos vice-campeonatos. Em 2003, deixou a Roma e teve sua camisa número 6 aposentada pelo clube em homenagem à sua trajetória.",
+      "photo": "img/cards/aldair.webp",
+      "photoFit": {
+        "x": -1.5,
+        "y": 14.6,
+        "zoom": 1.42
+      }
+    },
+    {
+      "id": "ancelotti",
+      "name": "Ancelotti",
+      "pos": "VOL",
+      "country": "Italia",
+      "shirt": "8",
+      "aliases": [],
+      "seasonsText": "8 (1979/80-1986/87)",
+      "seasons": [
+        "1979/80",
+        "1980/81",
+        "1981/82",
+        "1982/83",
+        "1983/84",
+        "1984/85",
+        "1985/86",
+        "1986/87"
+      ],
+      "games": 227,
+      "goals": 17,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (1982/83)",
+        "4x Coppa Italia (1979/80, 1980/81, 1983/84, 1985/86)"
+      ],
+      "highlights": [
+        "1x vice campeão Champions (1983/84)",
+        "3x vice campeão Serie A (1980/81, 1983/84, 1985/86)"
+      ],
+      "history": "Carlo Ancelotti chegou à Roma em 1979, vindo do Parma, trazido por Nils Liedholm como uma jovem promessa do meio-campo italiano. Com grande inteligência tática, visão de jogo, vigor físico e qualidade no passe, rapidamente se tornou titular e peça fundamental ao lado de Falcão e Di Bartolomei na conquista do Scudetto de 1982/83 e de quatro Coppe Italia (1979/80, 1980/81, 1983/84 e 1985/86). Apesar de ter sofrido graves lesões no joelho que o afastaram inclusive da final da Copa dos Campeões de 1983/84, consolidou-se como capitão e ídolo giallorosso. Deixou a Roma em 1987, vendido ao Milan de Arrigo Sacchi.",
+      "photo": "img/cards/ancelotti.webp",
+      "photoFit": {
+        "x": -6.4,
+        "y": 14.5,
+        "zoom": 1.68
+      }
+    },
+    {
+      "id": "annoni",
+      "name": "Annoni",
+      "pos": "LAT",
+      "country": "Itália",
+      "shirt": "2 (1995/96), 4 (1996/97)",
+      "aliases": [],
+      "seasonsText": "3 (1994/95-1996/97)",
+      "seasons": [
+        "1994/95",
+        "1995/96",
+        "1996/97"
+      ],
+      "games": 73,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Chegou à Roma no verão de 1994, vindo do Torino, para reforçar o elenco comandado por Carlo Mazzone em uma negociação de 4,5 milhões. Atuou como lateral-direito e defensor por três temporadas, alternando entre a equipe titular e o banco, mas encontrou dificuldades técnicas para se firmar plenamente diante da torcida e da crítica. Disputou 73 partidas oficiais e não marcou gols pelo clube giallorosso, estreando contra o Fiorenzuola pela Coppa Italia e fazendo seu último jogo em 26 de janeiro de 1997, contra o Piacenza. Em fevereiro de 1997, sob o comando de Carlos Bianchi, deixou a Roma e transferiu-se para o Celtic, da Escócia.",
+      "photo": "img/cards/annoni.webp",
+      "photoFit": {
+        "x": 6.6,
+        "y": 24.2,
+        "zoom": 1.42
+      }
+    },
+    {
+      "id": "antonio-comi",
+      "name": "Antonio Comi",
+      "pos": "VOL",
+      "country": "Italia",
+      "shirt": "6",
+      "aliases": [
+        "Comi",
+        "antonio comi"
+      ],
+      "seasonsText": "5 (1989/90-1993/94)",
+      "seasons": [
+        "1989/90",
+        "1990/91",
+        "1991/92",
+        "1992/93",
+        "1993/94"
+      ],
+      "games": 135,
+      "goals": 5,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia (1990/91)"
+      ],
+      "highlights": [
+        "1x vice campeão Copa da UEFA (1990/91)",
+        "1x vice campeão Supercoppa Italiana (1991)",
+        "1x vice campeão Coppa Italia (1992/93)"
+      ],
+      "history": "Antonio Comi chegou à AS Roma no verão de 1989, vindo do Torino após anos de destaque pelo clube granata, para dar mais profundidade ao meio-campo ofensivo e ao ataque giallorosso. Atuando em cinco temporadas consecutivas pelo clube, destacou-se principalmente pela versatilidade tática e pela disposição em campo, integrando o elenco campeão da Coppa Italia em 1990/91 e também as campanhas que terminaram com os vices da Copa da UEFA (1990/91), da Supercoppa Italiana (1991) e da Coppa Italia (1992/93). Com menor espaço na reta final de sua passagem, deixou a Roma em 1994 rumo ao Como.",
+      "photo": "img/cards/antonio-comi.webp",
+      "photoFit": {
+        "x": 3.5,
+        "y": 22.2,
+        "zoom": 1.66
+      }
+    },
+    {
+      "id": "antonioli",
+      "name": "Antonioli",
+      "pos": "GOL",
+      "country": "Itália",
+      "shirt": "1",
+      "aliases": [],
+      "seasonsText": "4 (1999/00-2002/03)",
+      "seasons": [
+        "1999/00",
+        "2000/01",
+        "2001/02",
+        "2002/03"
+      ],
+      "games": 145,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": 138,
+      "cleanSheets": 51,
+      "titles": [
+        "1x Serie A 2000/01",
+        "1x Supercoppa Italiana 2001"
+      ],
+      "highlights": [
+        "1x Serie A 2001/02",
+        "1x Coppa Italia 2002/03"
+      ],
+      "history": "Francesco Antonioli chegou à AS Roma no verão de 1999, contratado junto ao Bologna a pedido do técnico Fabio Capello. Em quatro temporadas como principal goleiro da equipe, disputou 145 jogos oficiais e sofreu 138 gols. Pelo clube, conquistou o Scudetto de 2000/01 e a Supercoppa Italiana de 2001, além de ter sido vice-campeão da Serie A em 2001/02 e da Coppa Italia em 2002/03. Deixou a Roma em 2003 para se transferir à Sampdoria.",
+      "photo": "img/cards/antonioli.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 12.1,
+        "zoom": 1.02
+      }
+    },
+    {
+      "id": "aquilani",
+      "name": "Aquilani",
+      "pos": "MEI",
+      "country": "Itália",
+      "shirt": "8",
+      "aliases": [],
+      "seasonsText": "6 (2002/03, 2004/05-2008/09)",
+      "seasons": [
+        "2002/03",
+        "2004/05",
+        "2005/06",
+        "2006/07",
+        "2007/08",
+        "2008/09"
+      ],
+      "games": 149,
+      "goals": 15,
+      "assists": 8,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (2006/07, 2007/08)",
+        "1x Supercoppa Italiana 2007"
+      ],
+      "highlights": [
+        "3x Coppa Italia (2002/03, 2004/05, 2005/06)",
+        "3x Serie A (2005/06, 2006/07, 2007/08)",
+        "2x Supercoppa Italiana (2006, 2008)"
+      ],
+      "history": "Revelado pelas categorias de base da Roma, estreou na Serie A aos 18 anos em 10 de maio de 2003, na vitória por 3 a 1 sobre o Torino, antes de ser emprestado à Triestina na temporada 2003/04. De volta ao clube em 2004/05, firmou-se no meio-campo com Luciano Spalletti, marcou no derby vencido por 2 a 0 em fevereiro de 2006 e anotou dois gols na final da Supercoppa Italiana 2006 contra a Inter. Seu ciclo foi marcado por lesões recorrentes, incluindo uma grave lesão no joelho direito em novembro de 2006 que o afastou por cerca de seis meses, além de problemas musculares nas temporadas seguintes. Em 8 de agosto de 2009, deixou a Roma e foi vendido ao Liverpool por 20 milhões de euros mais bônus, encerrando sua passagem com 149 jogos oficiais e 15 gols.",
+      "photo": "img/cards/aquilani.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "assuncao",
+      "name": "Assunção",
+      "pos": "VOL",
+      "country": "Brasil",
+      "shirt": "5 (1999/00-2000/01), 8 (2001/02)",
+      "aliases": [],
+      "seasonsText": "3 (1999/00-2001/02)",
+      "seasons": [
+        "1999/00",
+        "2000/01",
+        "2001/02"
+      ],
+      "games": 83,
+      "goals": 10,
+      "assists": 11,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A 2000/01",
+        "1x Supercoppa Italiana 2001"
+      ],
+      "highlights": [
+        "1x Serie A 2001/02"
+      ],
+      "history": "Marcos Assunção chegou à Roma no verão de 1999 e estreou na Serie A em 29 de agosto de 1999 no empate em 1 a 1 com o Piacenza. Meio-campista conhecido pela qualidade nas cobranças de falta, atuou por três temporadas no clube, somando 83 jogos oficiais e 10 gols, distribuindo 11 assistências. Fez parte do elenco campeão da Serie A em 2000/01, com gols nas vitórias em casa sobre Inter e Brescia, e da Supercoppa Italiana de 2001, além do vice-campeonato da Serie A em 2001/02. Deixou a Roma em 2002 para se transferir ao Real Betis, da Espanha.",
+      "photo": "img/cards/assuncao.webp",
+      "photoFit": {
+        "x": -2.1,
+        "y": 13.9,
+        "zoom": 1.32
+      }
+    },
+    {
+      "id": "batistuta",
+      "name": "Batistuta",
+      "pos": "ATA",
+      "country": "Argentina",
+      "shirt": "18",
+      "aliases": [],
+      "seasonsText": "3 (2000/01-2002/03)",
+      "seasons": [
+        "2000/01",
+        "2001/02",
+        "2002/03"
+      ],
+      "games": 87,
+      "goals": 33,
+      "assists": 6,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (2000/01)",
+        "1x Supercoppa Italia (2001)"
+      ],
+      "highlights": [
+        "1x vice campeão Serie A (2001/02)"
+      ],
+      "history": "Contratado em maio de 2000 junto à Fiorentina na transferência mais cara do futebol mundial para um jogador acima dos 30 anos na época. Em sua temporada de estreia, o centroavante argentino teve impacto avassalador: marcou 20 gols em 28 jogos pela Serie A, incluindo decisivo contra o Parma na última rodada, liderando a Roma na conquista histórica do Scudetto de 2000/01, o primeiro do clube em 18 anos. Após o título nacional e a Supercoppa Italia de 2001, o rendimento de Batistuta caiu nas duas temporadas seguintes devido a seguidos problemas físicos nos joelhos e tornozelos. Encerrou sua passagem pelos Giallorossi em janeiro de 2003, em uma passagem curta mas avassaladora.",
+      "photo": "img/cards/batistuta.webp",
+      "photoFit": {
+        "x": -2.5,
+        "y": 10.7,
+        "zoom": 1.58
+      }
+    },
+    {
+      "id": "berggreen",
+      "name": "Berggreen",
+      "pos": "MEI",
+      "country": "Dinamarca",
+      "shirt": "7",
+      "aliases": [],
+      "seasonsText": "1 (1986/87)",
+      "seasons": [
+        "1986/87"
+      ],
+      "games": 32,
+      "goals": 5,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Klaus Berggreen chegou à Roma no verão de 1986, vindo do Pisa, após quatro boas temporadas no futebol italiano. Meio-campista dinâmico e de boa chegada ao ataque, disputou a temporada 1986/87 com a camisa giallorossa, somando 32 partidas oficiais e 5 gols, todos pela Serie A, incluindo gols importantes contra Torino, Udinese, Juventus (na vitória por 3 a 0), Atalanta e o gol da vitória por 1 a 0 sobre a Inter. Ao fim da temporada, transferiu-se para o Torino.",
+      "photo": "img/cards/berggreen.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "berthold",
+      "name": "Berthold",
+      "pos": "LAT",
+      "country": "Alemanha",
+      "shirt": "5",
+      "aliases": [],
+      "seasonsText": "2 (1989/90-1990/91)",
+      "seasons": [
+        "1989/90",
+        "1990/91"
+      ],
+      "games": 87,
+      "goals": 5,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia (1990/91"
+      ],
+      "highlights": [
+        "1x vice campeão Copa da UEFA (1990/91)"
+      ],
+      "history": "Thomas Berthold chegou à Roma no verão de 1989, vindo do Hellas Verona, para reforçar o sistema defensivo giallorosso com sua força física e versatilidade para atuar tanto na lateral direita quanto na zaga. Titular durante as duas temporadas em que vestiu a camisa do clube, consolidou-se como uma peça confiável da equipe, período em que também se sagrou campeão da Copa do Mundo de 1990 pela Alemanha e foi importante nas campanhas que renderam o título da Coppa Italia e o vice-campeonato da Copa da UEFA em 1990/91. No verão de 1991, encerrou sua passagem pela capital italiana ao ser negociado com o Bayern de Munique.",
+      "photo": "img/cards/berthold.webp",
+      "photoFit": {
+        "x": -0.1,
+        "y": 14.6,
+        "zoom": 1.48
+      }
+    },
+    {
+      "id": "bojan",
+      "name": "Bojan",
+      "pos": "ATA",
+      "country": "Espanha",
+      "shirt": "14",
+      "aliases": [],
+      "seasonsText": "1 (2011/12)",
+      "seasons": [
+        "2011/12"
+      ],
+      "games": 37,
+      "goals": 7,
+      "assists": 1,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "O atacante espanhol Bojan Krkić foi contratado pela Roma junto ao Barcelona em 22 de julho de 2011 por 12 milhões de euros, com cláusula de recompra catalã de 17 milhões em 2012 ou obrigatória de 13 milhões em 2013, assumindo a camisa 14 sob o comando de Luis Enrique. Estreou em 18 de agosto de 2011 contra o Slovan Bratislava, pela Europa League, e marcou seu primeiro gol na Serie A em 1º de outubro de 2011, na vitória por 3 a 1 sobre a Atalanta, encerrando 2011/12 com 37 jogos oficiais e 7 gols. Em 29 de agosto de 2012, foi emprestado pela Roma ao Milan por 250 mil euros antes de retornar ao Barcelona ao fim do contrato de empréstimo.",
+      "photo": "img/cards/bojan.webp",
+      "photoFit": {
+        "x": -3,
+        "y": 3.4,
+        "zoom": 1.18
+      }
+    },
+    {
+      "id": "bonacina",
+      "name": "Bonacina",
+      "pos": "VOL",
+      "country": "Italia",
+      "shirt": "8",
+      "aliases": [
+        "3 (1991/92-1993/94)"
+      ],
+      "seasonsText": "",
+      "seasons": [],
+      "games": 114,
+      "goals": 2,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "1x Supercopa da Itália 1991",
+        "1x Coppa Italia 1992/93"
+      ],
+      "history": "",
+      "photo": "img/cards/bonacina.webp",
+      "photoFit": {
+        "x": 4.4,
+        "y": 18.8,
+        "zoom": 1.66
+      }
+    },
+    {
+      "id": "bonetti",
+      "name": "Bonetti",
+      "pos": "ZAG",
+      "country": "Italia",
+      "shirt": "4",
+      "aliases": [],
+      "seasonsText": "4 (1980/81-1981/82, 1983/84-1985/86",
+      "seasons": [
+        "1980/81",
+        "1981/82",
+        "1983/84",
+        "1984/85",
+        "1985/86"
+      ],
+      "games": 105,
+      "goals": 3,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "3x Coppa Italia (1980/81, 1983/84, 1985/86)"
+      ],
+      "highlights": [
+        "1x vice campeão Champions (1983/84)",
+        "3x vice campeão Serie A (1980/81, 1983/84, 1985/86)"
+      ],
+      "history": "Dario Bonetti foi um zagueiro firme e de forte marcação formado nas categorias de base da Roma, que estreou pelo time principal na temporada 1980/81 sob o comando de Nils Liedholm. Após ganhar espaço no início da década e conquistar a Coppa Italia de 1980/81, teve uma passagem por empréstimo pela Sampdoria antes de retornar à capital para integrar o elenco que venceu a Coppa Italia de 1983/84 e chegou à final da Champions na mesma temporada. Com boas atuações no miolo de zaga e no jogo aéreo, permaneceu até 1986, acumulando também a Coppa Italia de 1985/86 e o vice-campeonato italiano daquele ano, antes de deixar o clube definitivamente rumo ao Milan.",
+      "photo": "img/cards/bonetti.webp",
+      "photoFit": {
+        "x": -0.1,
+        "y": 6.9,
+        "zoom": 1.14
+      }
+    },
+    {
+      "id": "boniek",
+      "name": "Boniek",
+      "pos": "MEI",
+      "country": "Polonia",
+      "shirt": "8",
+      "aliases": [],
+      "seasonsText": "3 (1985/86-1987/88)",
+      "seasons": [
+        "1985/86",
+        "1986/87",
+        "1987/88"
+      ],
+      "games": 92,
+      "goals": 23,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia (1985/86)"
+      ],
+      "highlights": [
+        "1x vice-campeão Serie A (1985/86)"
+      ],
+      "history": "Zbigniew Boniek chegou à Roma no verão de 1985, transferindo-se da Juventus após conquistar a Copa dos Campeões da Europa. Dono de grande velocidade, força física e capacidade de finalização com ambas as pernas, atuou com versatilidade entre o meio-campo e o ataque durante três temporadas. Com a camisa giallorossa, disputou 92 partidas oficiais e marcou 23 gols, conquistando a Coppa Italia de 1985/86 e ficando com o vice-campeonato da Serie A na mesma temporada. Encerrou a carreira profissional na própria Roma em 1988, aos 32 anos.",
+      "photo": "img/cards/boniek.webp",
+      "photoFit": {
+        "x": 1.3,
+        "y": 22.1,
+        "zoom": 1.42
+      }
+    },
+    {
+      "id": "borriello",
+      "name": "Borriello",
+      "pos": "ATA",
+      "country": "Itália",
+      "shirt": "22, 88",
+      "aliases": [],
+      "seasonsText": "4 (2010/11-2011/12, 2013/14-2014/15)",
+      "seasons": [
+        "2010/11",
+        "2011/12",
+        "2013/14",
+        "2014/15"
+      ],
+      "games": 65,
+      "goals": 18,
+      "assists": 8,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "2x Serie A (2013/14, 2014/15)"
+      ],
+      "history": "Marco Borriello chegou à AS Roma em 31 de agosto de 2010, emprestado pelo Milan com obrigação de compra fixada em 10 milhões de euros. Teve seu melhor momento logo na temporada de estreia (2010/11), quando marcou 17 gols em 46 partidas oficiais, sendo o único jogador do elenco a balançar as redes em todas as três competições disputadas (Serie A, Coppa Italia e Champions League). Sem espaço após mudanças no comando técnico, passou a ser cedido por empréstimo sucessivamente à Juventus (janeiro de 2012), ao Genoa (2012/13) e ao West Ham (janeiro de 2014), voltando a atuar pela Roma apenas no primeiro semestre de 2013/14, quando anotou o gol da décima vitória consecutiva da equipe contra o Chievo. De volta ao elenco para 2014/15 sem entrar em campo nenhuma vez, deixou definitivamente o clube romano em 2 de fevereiro de 2015 para retornar ao Genoa.",
+      "photo": "img/cards/borriello.webp",
+      "photoFit": {
+        "x": 0.9,
+        "y": 34.5,
+        "zoom": 1.58
+      }
+    },
+    {
+      "id": "brighi",
+      "name": "Brighi",
+      "pos": "MEI",
+      "country": "Itália",
+      "shirt": "33",
+      "aliases": [],
+      "seasonsText": "5 (2007/08-2011/12)",
+      "seasons": [
+        "2007/08",
+        "2008/09",
+        "2009/10",
+        "2010/11",
+        "2011/12"
+      ],
+      "games": 141,
+      "goals": 13,
+      "assists": 9,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia 2007/08",
+        "1x Supercoppa Italiana 2007"
+      ],
+      "highlights": [
+        "2x Serie A (2007/08, 2009/10)",
+        "1x Coppa Italia 2009/10",
+        "2x Supercoppa Italiana (2008, 2010)"
+      ],
+      "history": "Matteo Brighi foi adquirido em definitivo pela AS Roma junto à Juventus em 2004, na negociação envolvendo Emerson, mas passou as três temporadas seguintes emprestado ao ChievoVerona antes de se integrar ao elenco romano no verão de 2007. Meio-campista versátil, conquistou a Supercoppa Italiana de 2007 e a Coppa Italia de 2007/08 logo em seu primeiro ano no clube, tornando-se peça frequente com Luciano Spalletti e Claudio Ranieri. Seu período mais produtivo ocorreu em 2008/09, quando disputou 44 jogos e marcou 6 gols, incluindo dois na vitória sobre o Cluj e um contra o Bordeaux pela Champions League. Em maio de 2011, sofreu uma fratura na fíbula do joelho direito contra o Milan e, após disputar apenas uma partida oficial na abertura da temporada 2011/12, perdeu espaço com a chegada de Luis Enrique e foi emprestado à Atalanta em 31 de agosto de 2011.",
+      "photo": "img/cards/brighi.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "bruno-conti",
+      "name": "Bruno Conti",
+      "pos": "ATA",
+      "country": "Italia",
+      "shirt": "7",
+      "aliases": [],
+      "seasonsText": "16 (1973/74-1974/75, 1976/77-1977/78, 1979/80-1990/91)",
+      "seasons": [
+        "1973/74",
+        "1974/75",
+        "1976/77",
+        "1977/78",
+        "1979/80",
+        "1980/81",
+        "1981/82",
+        "1982/83",
+        "1983/84",
+        "1984/85",
+        "1985/86",
+        "1986/87",
+        "1987/88",
+        "1988/89",
+        "1989/90",
+        "1990/91"
+      ],
+      "games": 402,
+      "goals": 47,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (1982/83)",
+        "5x Coppa Italia (1979/80, 1980/81, 1983/84, 1985/86, 1990/91)"
+      ],
+      "highlights": [
+        "1x  vice campeão Champions (1983/84)",
+        "1x vice campeão Copa da UEFA (1990/91)",
+        "3x vice campeão Serie A (1980/81, 1983/84, 1985/86)"
+      ],
+      "history": "Bruno Conti foi formado nas categorias de base da Roma e estreou no time principal na temporada 1973/74, intercalando dois empréstimos ao Genoa (1975/76 e 1978/79) antes de se firmar em definitivo em 1979 sob o comando de Nils Liedholm. Apelidado de \"Marazico\" por sua habilidade, drible curto, velocidade e qualidade nos cruzamentos, tornou-se um dos maiores ídolos da história giallorossa, sendo peça fundamental no histórico Scudetto de 1982/83 e na conquista de cinco Coppe Italia (1979/80, 1980/81, 1983/84, 1985/86 e 1990/91). Também disputou as finais europeias da Copa dos Campeões em 1983/84 e da Copa da UEFA em 1990/91. Encerrou a carreira de jogador em 1991, aos 36 anos, vestindo exclusivamente as camisas de Roma e Genoa em nível profissional, e seguiu ligado ao clube como dirigente e técnico das categorias de base.",
+      "photo": "img/cards/bruno-conti.webp",
+      "photoFit": {
+        "x": -2.6,
+        "y": 16,
+        "zoom": 1.6
+      }
+    },
+    {
+      "id": "burdisso",
+      "name": "Burdisso",
+      "pos": "ZAG",
+      "country": "Argentina",
+      "shirt": "29",
+      "aliases": [],
+      "seasonsText": "5 (2009/10-2013/14)",
+      "seasons": [
+        "2009/10",
+        "2010/11",
+        "2011/12",
+        "2012/13",
+        "2013/14"
+      ],
+      "games": 131,
+      "goals": 6,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "1x Serie A 2009/10",
+        "2x Coppa Italia (2009/10, 2012/13)"
+      ],
+      "history": "Chegou à Roma por empréstimo gratuito da Inter em 22 de agosto de 2009, estreando como titular contra o Genoa e marcando seu primeiro gol no empate por 3 a 3 com o Palermo. Foi adquirido em definitivo em 28 de agosto de 2010 por 8 milhões de euros e, na temporada 2010/11, atuou ao lado do irmão Guillermo Burdisso no clube. Uma grave lesão no joelho esquerdo sofrida pela seleção argentina em novembro de 2011 o afastou por cerca de seis meses, reduzindo sua participação em 2011/12. Sem espaço com o técnico Rudi Garcia em 2013/14 diante da titularidade de Benatia e Castán, foi vendido ao Genoa em 23 de janeiro de 2014 pelo valor simbólico de 1.000 euros, encerrando sua passagem com 131 jogos oficiais e 6 gols.",
+      "photo": "img/cards/burdisso.webp",
+      "photoFit": {
+        "x": 0.1,
+        "y": 26.5,
+        "zoom": 1.4
+      }
+    },
+    {
+      "id": "cafu",
+      "name": "Cafu",
+      "pos": "LAT",
+      "country": "Brasil",
+      "shirt": "2",
+      "aliases": [],
+      "seasonsText": "7 (1997/98-2002-03)",
+      "seasons": [
+        "1997/98",
+        "1998/99",
+        "1999/00",
+        "2000/01",
+        "2001/02",
+        "2002/03"
+      ],
+      "games": 218,
+      "goals": 8,
+      "assists": 35,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (2000/01)",
+        "1x Supercoppa Italia (2001)"
+      ],
+      "highlights": [
+        "1x vice campeão Serie A (2001/02)",
+        "1x vice campeão Coppa Italia (2002/03)"
+      ],
+      "history": "Contratado em julho de 1997 junto ao Palmeiras, Cafu revolucionou a lateral direita da Roma e ganhou da torcida o apelido de \"Il Pendolino\" (O Trem Expresso) pelo fôlego incansável no apoio ao ataque. Peça fundamental no histórico título do Scudetto de 2000–01 sob o comando de Fabio Capello, protagonizou momentos icônicos, como a sequência de três chapéus seguidos sobre Pavel Nedvěd no clássico contra a Lazio em 2000, e consolidou-se como o maior lateral-direito da história giallorossa, sendo posteriormente eternizado no Hall da Fama do clube. Encerrou seu ciclo vitorioso na capital italiana em junho de 2003, aos 33 anos, ao fim de seu contrato, transferindo-se para o Milan.",
+      "photo": "img/cards/cafu.webp",
+      "photoFit": {
+        "x": -2.1,
+        "y": 13.3,
+        "zoom": 1.36
+      }
+    },
+    {
+      "id": "candela",
+      "name": "Candela",
+      "pos": "LAT",
+      "country": "Italia",
+      "shirt": "32",
+      "aliases": [],
+      "seasonsText": "9 temporadas (1996/97 a 2004/05)",
+      "seasons": [
+        "1996/97",
+        "1997/98",
+        "1998/99",
+        "1999/00",
+        "2000/01",
+        "2001/02",
+        "2002/03",
+        "2003/04",
+        "2004/05"
+      ],
+      "games": 289,
+      "goals": 16,
+      "assists": 27,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (2000/01)",
+        "1x Supercoppa Italiana (2001)"
+      ],
+      "highlights": [
+        "2x vice campeão Serie A (2001/02 e 2003/04)",
+        "1x vice campeão Coppa Italia (2002/03)"
+      ],
+      "history": "Contratado junto ao Guingamp em janeiro de 1997, durante a temporada 1996/97, Vincent Candela rapidamente se consolidou como o dono da lateral esquerda da AS Roma graças à sua técnica refinada, habilidade no drible e capacidade de atuar com a mesma eficiência tanto na linha de quatro defensores quanto como ala no esquema 3-4-1-2 de Fabio Capello. Destro jogando pelo lado esquerdo, formou ao lado de Cafu uma das duplas de laterais mais ofensivas e emblemáticas da história do futebol italiano, sendo peça fundamental na conquista histórica do Scudetto em 2000/01. Ídolo da torcida giallorossa pela elegância em campo e identificação com a cidade, permaneceu na capital italiana até a janela de inverno de 2004/05, deixando um legado de quase 300 partidas e um lugar eterno no Hall da Fama do clube.",
+      "photo": "img/cards/candela.webp",
+      "photoFit": {
+        "x": 6.2,
+        "y": 24.8,
+        "zoom": 1.36
+      }
+    },
+    {
+      "id": "cappioli",
+      "name": "Cappioli",
+      "pos": "MEI",
+      "country": "Itália",
+      "shirt": "17",
+      "aliases": [],
+      "seasonsText": "4 (1993/94-1996/97)",
+      "seasons": [
+        "1993/94",
+        "1994/95",
+        "1995/96",
+        "1996/97"
+      ],
+      "games": 110,
+      "goals": 20,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Formado nas categorias de base da Roma no fim dos anos 1980, sem atuar pela equipe principal, voltou ao clube em novembro de 1993 vindo do Cagliari por 5 milhões. Estreou em 7 de novembro de 1993, contra o Foggia, e logo se firmou como titular no meio-campo de Carlo Mazzone, destacando-se pelas infiltrações e pelos gols, como o segundo na vitória por 3 a 0 no dérbi contra a Lazio em 27 de novembro de 1994. Ao todo disputou 110 partidas oficiais e marcou 20 gols em quatro temporadas (1993/94 a 1996/97). No fim de 1996, durante a passagem de Carlos Bianchi, deixou a Roma e se transferiu para a Udinese.",
+      "photo": "img/cards/cappioli.webp",
+      "photoFit": {
+        "x": -4,
+        "y": 28.1,
+        "zoom": 1.76
+      }
+    },
+    {
+      "id": "carboni",
+      "name": "Carboni",
+      "pos": "LAT",
+      "country": "Italia",
+      "shirt": "3",
+      "aliases": [],
+      "seasonsText": "7 (1990/91-1996/97)",
+      "seasons": [
+        "1990/91",
+        "1991/92",
+        "1992/93",
+        "1993/94",
+        "1994/95",
+        "1995/96",
+        "1996/97"
+      ],
+      "games": 230,
+      "goals": 4,
+      "assists": 4,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia 1990/91"
+      ],
+      "highlights": [
+        "1x Copa da UEFA 1990/91",
+        "1x Supercopa da Itália 1991",
+        "1x Coppa Italia 1992/93"
+      ],
+      "history": "Amedeo Carboni chegou à AS Roma em 1990, vindo da Sampdoria, para reforçar o setor defensivo. Permaneceu no clube por sete temporadas consecutivas, firmando-se como titular na lateral esquerda durante a maior parte dos anos 1990 e conquistando a Coppa Italia logo em sua temporada de estreia. Ao todo, somou mais de duzentas partidas oficiais com a camisa giallorossa, passando também a usar a camisa 3 com a adoção da numeração fixa na Serie A. Em 1997, encerrou sua passagem pela Roma ao ser transferido para o Valencia, da Espanha.",
+      "photo": "img/cards/carboni.webp",
+      "photoFit": {
+        "x": 0.6,
+        "y": 15.6,
+        "zoom": 1.42
+      }
+    },
+    {
+      "id": "carnevale",
+      "name": "Carnevale",
+      "pos": "ATA",
+      "country": "Itália",
+      "shirt": "9",
+      "aliases": [],
+      "seasonsText": "3 (1990/91-1992/93)",
+      "seasons": [
+        "1990/91",
+        "1991/92",
+        "1992/93"
+      ],
+      "games": 73,
+      "goals": 25,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia 1990/91"
+      ],
+      "highlights": [
+        "1x Coppa UEFA 1990/91",
+        "1x Supercoppa Italiana 1991/92",
+        "1x Coppa Italia 1992/93"
+      ],
+      "history": "Chegou à Roma no verão de 1990, vindo do Napoli por 6,8 milhões de libras, após conquistar dois títulos da Serie A e uma Coppa UEFA. Começou bem a temporada 1990/91 com quatro gols em cinco jogos da Serie A, mas acabou suspenso por um ano por doping no caso Lipopill, ao lado de Angelo Peruzzi, ainda integrando o elenco campeão da Coppa Italia daquela temporada. Retornou aos gramados em outubro de 1991 e disputou mais duas temporadas regulares pelo clube, somando 73 partidas oficiais e 25 gols, além de ser vice da Supercoppa Italiana de 1991 e da Coppa Italia de 1992/93. Deixou a Roma no verão de 1993, transferindo-se para a Udinese.",
+      "photo": "img/cards/carnevale.webp",
+      "photoFit": {
+        "x": 0.1,
+        "y": -0.7,
+        "zoom": 1.08
+      }
+    },
+    {
+      "id": "cassano",
+      "name": "Cassano",
+      "pos": "ATA",
+      "country": "Italia",
+      "shirt": "18",
+      "aliases": [],
+      "seasonsText": "5 (2001/02-2005/06)",
+      "seasons": [
+        "2001/02",
+        "2002/03",
+        "2003/04",
+        "2004/05",
+        "2005/06"
+      ],
+      "games": 161,
+      "goals": 52,
+      "assists": 27,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Supercopa da Itália (2001)"
+      ],
+      "highlights": [
+        "2x vice campeão Serie A (2001/02 e 2003/04) 2x vice campeão Coppa Italia (2002/03 e 2004/05)"
+      ],
+      "history": "Contratado em julho de 2001 junto ao Bari como a maior promessa do futebol italiano na época, Antonio Cassano viveu na Roma o auge técnico de sua carreira. Sob a tutela de Fabio Capello e formando uma parceria genial dentro de campo com Francesco Totti, encantou a torcida pelo talento puro e imprevisibilidade, tendo como ápice a temporada 2003/04, quando marcou 14 gols na Serie A, brilhou na histórica goleada por 4 a 0 sobre a Juventus e foi eleito o melhor jogador jovem do campeonato em 2001 e 2003.\n\nApesar do brilho, sua passagem ficou marcada pelo temperamento explosivo e constantes atos de indisciplina (cassanate), incluindo atritos públicos com treinadores e com o próprio Totti. O desgaste atingiu o limite na temporada 2005–06, quando um impasse na renovação de contrato o afastou do elenco principal, culminando em sua saída conturbada para o Real Madrid em janeiro de 2006.",
+      "photo": "img/cards/cassano.webp",
+      "photoFit": {
+        "x": -1.9,
+        "y": 16.2,
+        "zoom": 1.38
+      }
+    },
+    {
+      "id": "cassetti",
+      "name": "Cassetti",
+      "pos": "LAT",
+      "country": "Itália",
+      "shirt": "77",
+      "aliases": [],
+      "seasonsText": "6 (2006/07-2011/12)",
+      "seasons": [
+        "2006/07",
+        "2007/08",
+        "2008/09",
+        "2009/10",
+        "2010/11",
+        "2011/12"
+      ],
+      "games": 198,
+      "goals": 5,
+      "assists": 11,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (2006/07, 2007/08)",
+        "1x Supercoppa Italiana 2007"
+      ],
+      "highlights": [
+        "3x Serie A (2006/07, 2007/08, 2009/10)",
+        "3x Supercoppa Italiana (2006, 2008, 2010)",
+        "1x Coppa Italia 2009/10"
+      ],
+      "history": "Cassetti chegou à AS Roma no verão de 2006, contratado junto ao Lecce em regime de copropriedade por 1,5 milhão de euros (com a outra metade adquirida em junho de 2007 por 851,5 mil euros). Durante seis temporadas, foi peça útil pela versatilidade na lateral direita, vestindo a camisa 77 em referência ao seu ano de nascimento e acumulando 198 jogos oficiais e 5 gols. Conquistou duas Coppe Italia (2006/07 e 2007/08) e a Supercoppa Italiana de 2007, entrando para a memória da torcida ao marcar o gol da vitória por 1 a 0 no clássico contra a Lazio em 6 de dezembro de 2009, no minuto 77. Encerrou seu vínculo em junho de 2012, ao fim natural do contrato, e em agosto assinou com a Udinese sendo imediatamente emprestado ao Watford.",
+      "photo": "img/cards/cassetti.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "cerezo",
+      "name": "Cerezo",
+      "pos": "MEI",
+      "country": "Brasil",
+      "shirt": "8",
+      "aliases": [
+        "Toninho Cerezo"
+      ],
+      "seasonsText": "4 (1983/84-1985/86)",
+      "seasons": [
+        "1983/84",
+        "1984/85",
+        "1985/86"
+      ],
+      "games": 104,
+      "goals": 25,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (1983/84, 1985/86)"
+      ],
+      "highlights": [
+        "1x vice campeão Champions (1983/84)",
+        "2x vice campeão Serie A (1983/84, 1985/86)"
+      ],
+      "history": "Contratado em julho de 1983 junto ao Atlético Mineiro logo após o título nacional da equipe, Toninho Cerezo desembarcou na capital italiana para formar uma lendária dupla brasileira de meio-campo ao lado de Paulo Roberto Falcão. Sob o comando de Nils Liedholm, encantou a torcida pela combinação rara de elegância técnica, fôlego incansável e chegada ao ataque, sendo peça-chave no bicampeonato da Coppa Italia e na histórica campanha até a final da Champions de 1983/84. Ídolo imediato da Curva Sud, que criou cânticos exclusivos em sua homenagem, e posteriormente eternizado no Hall da Fama do clube, Cerezo destacou-se também pela regularidade goleadora mesmo atuando como volante. Após sofrer com algumas lesões e perder espaço na reformulação conduzida pelo técnico Sven-Göran Eriksson, encerrou sua passagem pela Roma em junho de 1986, transferindo-se para a Sampdoria, onde se tornaria ídolo.",
+      "photo": "img/cards/cerezo.webp",
+      "photoFit": {
+        "x": -0.3,
+        "y": 16.6,
+        "zoom": 1.44
+      }
+    },
+    {
+      "id": "cervone",
+      "name": "Cervone",
+      "pos": "GOL",
+      "country": "Italia",
+      "shirt": "1",
+      "aliases": [],
+      "seasonsText": "8 (1989/90-1996/97)",
+      "seasons": [
+        "1989/90",
+        "1990/91",
+        "1991/92",
+        "1992/93",
+        "1993/94",
+        "1994/95",
+        "1995/96",
+        "1996/97"
+      ],
+      "games": 288,
+      "goals": null,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia (1990/91)"
+      ],
+      "highlights": [
+        "1x vice campeão Copa da UEFA (1990/91)",
+        "1x vice campeão Supercoppa Italiana (1991)",
+        "1x vice campeão Coppa Italia (1992/93)"
+      ],
+      "history": "Giovanni Cervone chegou à AS Roma no verão de 1989, contratado junto ao Hellas Verona para herdar a difícil tarefa de substituir Franco Tancredi. Assumiu a titularidade logo na sua primeira temporada e permaneceu no clube por oito anos, consolidando-se como um goleiro seguro, de forte personalidade e muito identificado com a torcida giallorossa, especialmente por sua frieza em pênaltis e atuação na conquista da Coppa Italia de 1990/91 e na campanha até a final da Copa da UEFA na mesma temporada. Entre altos e baixos da equipe na primeira metade dos anos 1990, defendeu o gol romanista em quase 200 partidas de Serie A antes de perder espaço em 1996/97 na disputa pela posição com Giorgio Sterchele e deixar o clube em 1997 rumo ao Brescia.",
+      "photo": "img/cards/cervone.webp",
+      "photoFit": {
+        "x": 2.8,
+        "y": 6.4,
+        "zoom": 1.56
+      }
+    },
+    {
+      "id": "chierico",
+      "name": "Chierico",
+      "pos": "MEI",
+      "country": "Italia",
+      "shirt": "11",
+      "aliases": [],
+      "seasonsText": "4 (1981/82-1984/85)",
+      "seasons": [
+        "1981/82",
+        "1982/83",
+        "1983/84",
+        "1984/85"
+      ],
+      "games": 130,
+      "goals": 18,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (1982/83)",
+        "1x Coppa Italia (1983/84)"
+      ],
+      "highlights": [
+        "1x vice campeão Champions League (1983/84)",
+        "1x vice campeão Serie A (1983/84)"
+      ],
+      "history": "Odoacre Chierico chegou à Roma em 1981, vindo da Udinese, para dar velocidade, drible e dinamismo ao lado esquerdo do ataque sob o comando de Nils Liedholm. Embora muitas vezes alternasse entre a titularidade e o papel de \"12º jogador\", foi peça muito útil na conquista histórica do Scudetto de 1982/83 e da Coppa Italia de 1983/84, além de marcar presença na campanha até a final da Copa dos Campeões em 1983/84. Com a chegada de novos reforços para o setor ofensivo após o fim da era Liedholm, deixou a capital italiana em 1985 para retornar à Udinese.",
+      "photo": "img/cards/chierico.webp",
+      "photoFit": {
+        "x": -0.7,
+        "y": 10.5,
+        "zoom": 1.08
+      }
+    },
+    {
+      "id": "chimenti",
+      "name": "Chimenti",
+      "pos": "GOL",
+      "country": "Itália",
+      "shirt": "12",
+      "aliases": [],
+      "seasonsText": "2 (1997/98-1998/99)",
+      "seasons": [
+        "1997/98",
+        "1998/99"
+      ],
+      "games": 45,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": 52,
+      "cleanSheets": 16,
+      "titles": [],
+      "highlights": [],
+      "history": "",
+      "photo": "img/cards/chimenti.webp",
+      "photoFit": {
+        "x": -0.3,
+        "y": 9.9,
+        "zoom": 1.44
+      }
+    },
+    {
+      "id": "chivu",
+      "name": "Chivu",
+      "pos": "ZAG",
+      "country": "Romênia",
+      "shirt": "13",
+      "aliases": [],
+      "seasonsText": "4 (2003/04 a 2006/07)",
+      "seasons": [
+        "2003/04",
+        "2004/05",
+        "2005/06",
+        "2006/07"
+      ],
+      "games": 124,
+      "goals": 6,
+      "assists": 4,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia 2006/07"
+      ],
+      "highlights": [
+        "3x Serie A 2003/04, 2005/06, 2006/07",
+        "2x Coppa Italia 2004/05, 2005/06",
+        "1x Supercoppa Italiana 2006"
+      ],
+      "history": "Cristian Chivu chegou à AS Roma em julho de 2003, contratado junto ao Ajax por € 18 milhões, e estreou na Serie A em 14 de setembro de 2003 marcando um gol na vitória por 5 a 0 sobre o Brescia. Após uma primeira temporada regular, sofreu uma lesão no início de 2004/05 que o limitou a 15 jogos oficiais, mas voltou a se firmar como titular na zaga ao lado de Philippe Mexès nas duas campanhas seguintes. Em 2006/07, participou da derrota por 4 a 3 na prorrogação para a Inter na Supercoppa Italiana, na qual foi expulso, ajudou a equipe a chegar às quartas de final da Champions League e conquistou seu único título pelo clube, a Coppa Italia, na decisão contra a própria Inter. Fez sua última partida pela Roma em 27 de maio de 2007, na vitória por 4 a 3 sobre o Messina pela Serie A. No fim de julho de 2007, acertou sua saída para a Internazionale em uma operação de € 16 milhões, composta por € 13 milhões mais a copropriedade do zagueiro Marco Andreolli.",
+      "photo": "img/cards/chivu.webp",
+      "photoFit": {
+        "x": 1.2,
+        "y": 16,
+        "zoom": 1.12
+      }
+    },
+    {
+      "id": "collovati",
+      "name": "Collovati",
+      "pos": "ZAG",
+      "country": "Italia",
+      "shirt": "5",
+      "aliases": [],
+      "seasonsText": "2 (1987/88-1988/89)",
+      "seasons": [
+        "1987/88",
+        "1988/89"
+      ],
+      "games": 45,
+      "goals": 1,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Campeão mundial com a Itália em 1982 e com passagens marcantes por Milan e Inter, Fulvio Collovati chegou à AS Roma no verão de 1987, vindo da Udinese, para trazer experiência ao sistema defensivo sob o comando de Nils Liedholm. Zagueiro de marcação firme e boa leitura de jogo, atuou por duas temporadas com a camisa giallorossa, participando da campanha que levou a equipe ao terceiro lugar na Serie A em 1987/88. Sem conquistar títulos no período, deixou a capital em 1989 para defender o Genoa, clube onde encerrou a carreira.",
+      "photo": "img/cards/collovati.webp",
+      "photoFit": {
+        "x": -4.4,
+        "y": 7.7,
+        "zoom": 1.26
+      }
+    },
+    {
+      "id": "cufre",
+      "name": "Cufré",
+      "pos": "ZAG",
+      "country": "Argentina",
+      "shirt": "25",
+      "aliases": [],
+      "seasonsText": "5 (2001/02, 2002/03 e 2004/05 a 2006/07)",
+      "seasons": [
+        "2001/02",
+        "2002/03",
+        "2003/04",
+        "2004/05",
+        "2006/07"
+      ],
+      "games": 108,
+      "goals": 2,
+      "assists": 4,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "2x Serie A 2001/02, 2005/06",
+        "3x Coppa Italia 2002/03, 2004/05, 2005/06",
+        "1x Supercoppa Italiana 2006"
+      ],
+      "history": "Leandro Cufré chegou à AS Roma em agosto de 2001, contratado junto ao Gimnasia La Plata por cerca de € 3,1 milhões, e estreou oficialmente em 11 de novembro de 2001 na derrota por 2 a 1 para o Piacenza pela Coppa Italia. Após estrear na Serie A em 22 de setembro de 2002 na derrota por 2 a 1 para o Modena e integrar o elenco vice da Coppa Italia em 2002/03, disputou a temporada 2003/04 emprestado ao Siena. Retornou ao clube em 2004/05 para assumir a titularidade na lateral esquerda, acumulando 46 jogos nessa campanha e marcando seus dois únicos gols oficiais pela equipe em 2005/06, diante do Tromsø em 20 de outubro de 2005 pela Copa da UEFA e contra a Fiorentina em 2 de abril de 2006 pela Serie A. Embora não tenha conquistado títulos pela Roma, acumulou dois vices na Serie A e três na Coppa Italia, encerrando sua passagem em campo como titular na derrota por 4 a 3 na prorrogação para a Internazionale na Supercoppa Italiana, em 26 de agosto de 2006, quatro dias antes de sua transferência definitiva para o Monaco por € 2,1 milhões.",
+      "photo": "img/cards/cufre.webp",
+      "photoFit": {
+        "x": -0.9,
+        "y": 9.9,
+        "zoom": 1.02
+      }
+    },
+    {
+      "id": "dacourt",
+      "name": "Dacourt",
+      "pos": "VOL",
+      "country": "França",
+      "shirt": "15",
+      "aliases": [],
+      "seasonsText": "4 (2002/03 a 2005/06)",
+      "seasons": [
+        "2002/03",
+        "2003/04",
+        "2004/05",
+        "2005/06"
+      ],
+      "games": 122,
+      "goals": 2,
+      "assists": 5,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "2x Serie A 2003/04, 2005/06",
+        "3x Coppa Italia 2002/03, 2004/05, 2005/06"
+      ],
+      "history": "Olivier Dacourt chegou à AS Roma em janeiro de 2003, emprestado pelo Leeds United, e estreou como titular em 12 de janeiro de 2003 na derrota por 1 a 0 para o Chievo pela Serie A. Em 10 de julho de 2003, o clube acertou sua contratação definitiva por € 5 milhões em contrato de três temporadas. Sob o comando de Fabio Capello, virou peça importante no meio de campo ao lado de Emerson na campanha do vice da Serie A de 2003/04 e marcou seu primeiro gol na competição em 8 de fevereiro de 2004, abrindo a vitória por 4 a 0 sobre a Juventus. Nas duas temporadas seguintes, manteve presença regular na equipe, participou das campanhas que levaram às finais da Coppa Italia de 2004/05 e 2005/06 e anotou seu segundo gol oficial no empate por 4 a 4 contra o Chievo, em 30 de abril de 2006. Fez sua última partida pela Roma em 14 de maio de 2006, na derrota por 2 a 1 para o Milan pela rodada final da Serie A, e deixou o clube sem custos ao fim do vínculo para reforçar a Internazionale, transferência concluída em julho de 2006.",
+      "photo": "img/cards/dacourt.webp",
+      "photoFit": {
+        "x": 1.6,
+        "y": 18.7,
+        "zoom": 1.42
+      }
+    },
+    {
+      "id": "de-rossi",
+      "name": "De Rossi",
+      "pos": "VOL",
+      "country": "Itália",
+      "shirt": "16",
+      "aliases": [],
+      "seasonsText": "18 (2001/02 a 2018/19)",
+      "seasons": [
+        "2001/02",
+        "2002/03",
+        "2003/04",
+        "2004/05",
+        "2005/06",
+        "2006/07",
+        "2007/08",
+        "2008/09",
+        "2009/10",
+        "2010/11",
+        "2011/12",
+        "2012/13",
+        "2013/14",
+        "2014/15",
+        "2015/16",
+        "2016/17",
+        "2017/18",
+        "2018/19"
+      ],
+      "games": 616,
+      "goals": 63,
+      "assists": 60,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (2006/07, 2007/08)",
+        "1x Supercoppa Italiana 2007"
+      ],
+      "highlights": [
+        "9x Serie A (2001/02, 2003/04, 2005/06, 2006/07, 2007/08, 2009/10, 2013/14, 2014/15, 2016/17)",
+        "5x Coppa Italia (2002/03, 2004/05, 2005/06, 2009/10, 2012/13)",
+        "3x Supercoppa Italiana (2006, 2008, 2010)"
+      ],
+      "history": "Daniele De Rossi chegou às categorias de base da AS Roma em 2000, vindo do Ostiamare, e estreou no time principal sob o comando de Fabio Capello em 30 de outubro de 2001, diante do Anderlecht, pela Champions League. Estreou na Serie A em 25 de janeiro de 2003 contra o Como e se firmou como volante titular sob Luciano Spalletti, vestindo as camisas 27 e 4 antes de adotar a 16 em 2005/06. Ao longo de 18 temporadas, disputou 616 jogos oficiais e marcou 63 gols, ficando como o segundo atleta com mais partidas na história do clube, atrás apenas de Francesco Totti, além de herdar a faixa de capitão em 2017/18 e conquistar duas edições da Coppa Italia e a Supercoppa Italiana de 2007. Fez sua última partida pela Roma em 26 de maio de 2019, na vitória por 2 a 1 sobre o Parma no Stadio Olimpico, e em julho de 2019 assinou oficialmente com o Boca Juniors, da Argentina.",
+      "photo": "img/cards/de-rossi.webp",
+      "photoFit": {
+        "x": 0.3,
+        "y": 9.9,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "delvecchio",
+      "name": "Delvecchio",
+      "pos": "ATA",
+      "country": "Italia",
+      "shirt": "24",
+      "aliases": [
+        "Dellvecchio",
+        "Dellvechio",
+        "Delvecchio"
+      ],
+      "seasonsText": "9 (1995/96-2004/05)",
+      "seasons": [
+        "1995/96",
+        "1996/97",
+        "1997/98",
+        "1998/99",
+        "1999/00",
+        "2000/01",
+        "2001/02",
+        "2002/03",
+        "2003/04",
+        "2004/05"
+      ],
+      "games": 300,
+      "goals": 83,
+      "assists": 28,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (2000/01)",
+        "1x Supercoppa Italia (2001)"
+      ],
+      "highlights": [
+        "2x vice campeão Serie A (2001/02, 2003/04) 1x vice campeão Coppa Italia (2002/03)"
+      ],
+      "history": "Contratado em novembro de 1995 junto à Internazionale em uma troca envolvendo Marco Branca, Marco Delvecchio tornou-se um dos atacantes mais emblemáticos da era moderna da Roma. Dono de grande entrega tática, força física e faro de gol em jogos grandes, \"SuperMarco\" ganhou a eterna idolatria da torcida ao se consagrar como o \"Homem do Derby\": marcou nove gols no Derby della Capitale contra a Lazio, marca histórica no clássico, imortalizando a comemoração levando as mãos às orelhas diante da Curva Sud. Viveu sua melhor temporada em 98/99, com 23 gols e 6 assistências.\n\nPeça fundamental na conquista do Scudetto de 2000/01 e da Supercoppa Italia 2001, Delvecchio atingiu a marca simbólica de 300 partidas oficiais pelo clube. Com o passar dos anos, perdeu espaço na rotação ofensiva diante da concorrência e de problemas físicos, encerrando seu ciclo de quase uma década na capital italiana em janeiro de 2005, ao transferir-se para o Brescia.",
+      "photo": "img/cards/delvecchio.webp",
+      "photoFit": {
+        "x": 6.1,
+        "y": 7.5,
+        "zoom": 1.36
+      }
+    },
+    {
+      "id": "desideri",
+      "name": "Desideri",
+      "pos": "MEI",
+      "country": "Italia",
+      "shirt": "7",
+      "aliases": [],
+      "seasonsText": "6 (1985/86-1990/91)",
+      "seasons": [
+        "1985/86",
+        "1986/87",
+        "1987/88",
+        "1988/89",
+        "1989/90",
+        "1990/91"
+      ],
+      "games": 136,
+      "goals": 24,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (1985/86, 1990/91)"
+      ],
+      "highlights": [
+        "1x vice-campeão Serie A (1985/86)",
+        "1x vice-campeão Copa da UEFA (1990/91)"
+      ],
+      "history": "Formado nas categorias de base da Roma, Stefano Desideri estreou no time principal na temporada 1985/86 e permaneceu no clube até 1991. Meio-campista técnico, forte fisicamente e perigoso nas chegadas à área e nos chutes de longa distância, destacou-se como um dos principais jogadores da equipe na transição entre o fim dos anos 1980 e o início dos anos 1990. Com a camisa giallorossa, conquistou duas vezes a Coppa Italia (1985/86 e 1990/91) e integrou os elencos vice-campeões da Serie A em 1985/86 e da Copa da UEFA em 1990/91. Deixou a Roma no verão de 1991, transferindo-se para a Inter de Milão.",
+      "photo": "img/cards/desideri.webp",
+      "photoFit": {
+        "x": -0.3,
+        "y": 24.4,
+        "zoom": 1.24
+      }
+    },
+    {
+      "id": "agostino-di-bartolomei",
+      "name": "Di Bartolomei",
+      "pos": "VOL",
+      "country": "Italia",
+      "shirt": "10",
+      "aliases": [
+        "Agostino",
+        "Di Bartolomei",
+        "Ago"
+      ],
+      "seasonsText": "11 (1972/73-1974/75, 1976/77-1983/84)",
+      "seasons": [
+        "1972/73",
+        "1973/74",
+        "1974/75",
+        "1976/77",
+        "1977/78",
+        "1978/79",
+        "1979/80",
+        "1980/81",
+        "1981/82",
+        "1982/83",
+        "1983/84"
+      ],
+      "games": 314,
+      "goals": 69,
+      "assists": 32,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (1982/83)",
+        "3x Coppa Italia (1979/80, 1980/81, 1983/84)"
+      ],
+      "highlights": [
+        "1x vice campeão Champions League (1983/84)",
+        "2x vice campeão Serie A (1980/81, 1983/84)"
+      ],
+      "history": "Agostino Di Bartolomei foi formado nas categorias de base da Roma e estreou no time principal na temporada 1972/73, passando ainda por um empréstimo ao Lanerossi Vicenza em 1975/76 antes de retornar e se tornar o grande símbolo do clube. Dono de técnica refinada, passe cirúrgico, chute potente e liderança silenciosa, foi o capitão da equipe de Nils Liedholm na conquista histórica do Scudetto de 1982/83, atuando muitas vezes recuado como líbero, e ergueu três Coppe Italia (1979/80, 1980/81 e 1983/84). Após a dolorosa derrota nos pênaltis na final da Copa dos Campeões de 1983/84 e com a saída de Liedholm para o Milan, Di Bartolomei foi vendido ao próprio Milan em 1984, encerrando uma passagem eterna na história giallorossa.",
+      "photo": "img/cards/agostino-di-bartolomei.webp",
+      "photoFit": {
+        "x": -5.5,
+        "y": 6.9,
+        "zoom": 1.42
+      }
+    },
+    {
+      "id": "di-biagio",
+      "name": "Di Biagio",
+      "pos": "MEI",
+      "country": "Itália",
+      "shirt": "13",
+      "aliases": [],
+      "seasonsText": "4 (1995/96-1998/99)",
+      "seasons": [
+        "1995/96",
+        "1996/97",
+        "1997/98",
+        "1998/99"
+      ],
+      "games": 140,
+      "goals": 20,
+      "assists": 9,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Revelado pela Lazio e vindo do Foggia de Zdeněk Zeman, Luigi Di Biagio chegou à Roma no verão de 1995 para a última temporada do técnico Carlo Mazzone. Após um início abaixo das expectativas sob Mazzone e um ano difícil com Carlos Bianchi em 1996/97, reencontrou o melhor futebol ao voltar a trabalhar com Zeman entre 1997 e 1999, firmando-se no meio-campo giallorosso e chegando à seleção italiana. Pela Roma, somou 140 jogos oficiais e 20 gols com 9 assistências em quatro temporadas. No verão de 1999, com a saída de Zeman e a chegada de Fabio Capello, foi negociado com a Internazionale.",
+      "photo": "img/cards/di-biagio.webp",
+      "photoFit": {
+        "x": 4.6,
+        "y": 15.2,
+        "zoom": 1.5
+      }
+    },
+    {
+      "id": "di-francesco",
+      "name": "Di Francesco",
+      "pos": "MEI",
+      "country": "Itália",
+      "shirt": "11",
+      "aliases": [],
+      "seasonsText": "4 (1997/98-2000/01)",
+      "seasons": [
+        "1997/98",
+        "1998/99",
+        "1999/00",
+        "2000/01"
+      ],
+      "games": 129,
+      "goals": 16,
+      "assists": 8,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A 2000/01"
+      ],
+      "highlights": [],
+      "history": "Contratado junto ao Piacenza no verão de 1997, Eusebio Di Francesco chegou à Roma no início do trabalho de Zdeněk Zeman e rapidamente se tornou peça fundamental do meio-campo giallorosso. Entre 1997 e 2000, destacou-se pela intensidade e pelas infiltrações no ataque, o que o levou à seleção italiana. Na temporada 2000/01, já sob o comando de Fabio Capello, atuou como reserva e fez apenas 6 jogos oficiais, mas integrou o elenco campeão da Serie A. Encerrou sua passagem como jogador pela Roma com 129 partidas oficiais e 16 gols, retornando ao Piacenza no verão de 2001.",
+      "photo": "img/cards/di-francesco.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.32
+      }
+    },
+    {
+      "id": "di-mauro",
+      "name": "Di Mauro",
+      "pos": "MEI",
+      "country": "Italia",
+      "shirt": "8",
+      "aliases": [],
+      "seasonsText": "4 (1988/89-1991/92)",
+      "seasons": [
+        "1988/89",
+        "1989/90",
+        "1990/91",
+        "1991/92"
+      ],
+      "games": 132,
+      "goals": 9,
+      "assists": 7,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia (1990/91)"
+      ],
+      "highlights": [
+        "1x vice campeão Copa da UEFA (1990/91)",
+        "1x vice campeão Supercoppa Italiana (1991)"
+      ],
+      "history": "Nascido em Roma e formado nas categorias de base do clube, Fabrizio Di Mauro retornou à Roma em 1988 após passagens por Arezzo e Avellino. No meio-campo giallorosso, destacou-se pela qualidade técnica e entrega tática ao longo de quatro temporadas, sendo peça importante no elenco que conquistou a Coppa Italia de 1990/91 e chegou à final da Copa da UEFA na mesma temporada, além do vice da Supercoppa Italiana em 1991. Em 1992, deixou a capital italiana ao ser negociado com a Fiorentina.",
+      "photo": "img/cards/di-mauro.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "domini",
+      "name": "Domini",
+      "pos": "MEI",
+      "country": "Italia",
+      "shirt": "8",
+      "aliases": [],
+      "seasonsText": "1 (1987/88)",
+      "seasons": [
+        "1987/88"
+      ],
+      "games": 20,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "",
+      "photo": "img/cards/domini.webp",
+      "photoFit": {
+        "x": 12.4,
+        "y": 20.1,
+        "zoom": 2.4
+      }
+    },
+    {
+      "id": "doni",
+      "name": "Doni",
+      "pos": "GOL",
+      "country": "Brasil",
+      "shirt": "32",
+      "aliases": [],
+      "seasonsText": "6 (2005/06 a 2010/11)",
+      "seasons": [
+        "2005/06",
+        "2006/07",
+        "2007/08",
+        "2008/09",
+        "2009/10",
+        "2010/11"
+      ],
+      "games": 199,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": 217,
+      "cleanSheets": 74,
+      "titles": [
+        "2x Coppa Italia 2006/07, 2007/08",
+        "1x Supercoppa Italiana 2007"
+      ],
+      "highlights": [
+        "4x Serie A 2005/06, 2006/07, 2007/08, 2009/10",
+        "2x Coppa Italia 2005/06, 2009/10",
+        "3x Supercoppa Italiana 2006, 2008, 2010"
+      ],
+      "history": "Doniéber Alexander Marangon, conhecido como Doni, chegou à AS Roma em 30 de agosto de 2005, contratado junto ao Juventude após o pagamento de cláusula estimada em € 18.000, estreando oficialmente em 29 de setembro daquele ano diante do Aris Salonicco e na Serie A em 23 de outubro, no empate por 1 a 1 com a Lazio. Inicialmente reserva de Gianluca Curci, ganhou espaço com o técnico Luciano Spalletti ainda em 2005/06 e renovou contrato em abril de 2006, firmando a titularidade com a camisa 32 nas temporadas seguintes. Pelo clube, conquistou duas edições da Coppa Italia em 2006/07 e 2007/08 e a Supercoppa Italiana de 2007, além de viver momentos marcantes como a goleada sofrida por 7 a 1 para o Manchester United na Champions League em abril de 2007. A partir de 2009/10, problemas físicos, a concorrência com Júlio Sérgio e o desgaste com Claudio Ranieri limitaram suas aparições, recuperando minutos apenas com a chegada de Vincenzo Montella em fevereiro de 2011 e encerrando sua trajetória em campo em 15 de maio de 2011, diante do Catania. Em 15 de julho de 2011, deixou a Roma sem custos rumo ao Liverpool, em acordo no qual o clube italiano pagou € 1,5 milhão líquidos ao goleiro para cobrir a diferença salarial.",
+      "photo": "img/cards/doni.webp",
+      "photoFit": {
+        "x": -31.9,
+        "y": 26.3,
+        "zoom": 1.6
+      }
+    },
+    {
+      "id": "dybala",
+      "name": "Dybala",
+      "pos": "ATA",
+      "country": "Argentina",
+      "shirt": "21",
+      "aliases": [],
+      "seasonsText": "4 temporadas (2022/23 a 2025/26)",
+      "seasons": [
+        "2022/23",
+        "2023/24",
+        "2024/25",
+        "2025/26"
+      ],
+      "games": 140,
+      "goals": 45,
+      "assists": 30,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "——"
+      ],
+      "highlights": [
+        "1x vice campeão UEFA Europa League (2022/23)",
+        "Seleção da UEFA Europa League (2022/23)"
+      ],
+      "history": "Contratado sem custos após o fim de seu vínculo com a Juventus em julho de 2022, Paulo Dybala foi recebido por uma multidão histórica diante do Palazzo della Civiltà Italiana e rapidamente assumiu o papel de principal referência técnica da Roma. Com sua canhota, visão de jogo e precisão nas bolas paradas, liderou o ataque giallorosso na campanha até a final da UEFA Europa League de 2022/23, marcando o gol romano na decisão contra o Sevilla, e manteve protagonismo decisivo nas temporadas seguintes, adaptando seu jogo para uma função mais articuladora na campanha de 2025/26 que garantiu o retorno do clube à Champions League. Mesmo convivendo com problemas musculares recorrentes ao longo das quatro temporadas, consolidou-se como o grande ídolo da torcida na década de 2020 ao abrir mão de ofertas financeiramente superiores para seguir vestindo a camisa 21 no Estádio Olímpico.",
+      "photo": "img/cards/dybala.webp",
+      "photoFit": {
+        "x": -0.9,
+        "y": 3.6,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "edin-dzeko",
+      "name": "Edin Dzeko",
+      "pos": "ATA",
+      "country": "Bosnia",
+      "shirt": "9",
+      "aliases": [],
+      "seasonsText": "6 (2015/16-2020/21)",
+      "seasons": [
+        "2015/16",
+        "2016/17",
+        "2017/18",
+        "2018/19",
+        "2019/20",
+        "2020/21"
+      ],
+      "games": 260,
+      "goals": 119,
+      "assists": 55,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "1x vice campeão Serie A (2016/17)",
+        "Artilheiro da Serie A (2016–17)",
+        "Artilheiro Liga Europa (2016–17)"
+      ],
+      "history": "Contratado em agosto de 2015 junto ao Manchester City, Edin Džeko teve um primeiro ano de adaptação na Roma, mas explodiu em 2016/17 ao marcar 39 gols, recorde do clube em uma única temporada, e conquistar a artilharia da Serie A e da Liga Europa. Ídolo e capitão, protagonizou a histórica virada contra o Barcelona na Champions League de 2017/18 e tornou-se o terceiro maior artilheiro da história giallorossa, além de ser o primeiro jogador a atingir 50 gols em três das cinco grandes ligas europeias. Após atritos com o técnico Paulo Fonseca e a chegada de José Mourinho, encerrou seu ciclo em agosto de 2021 rumo à Internazionale.",
+      "photo": "img/cards/edin-dzeko.webp",
+      "photoFit": {
+        "x": -3.8,
+        "y": 8.9,
+        "zoom": 1.2
+      }
+    },
+    {
+      "id": "el-shaarawy",
+      "name": "El Shaarawy",
+      "pos": "ATA",
+      "country": "Italia",
+      "shirt": "22/92",
+      "aliases": [],
+      "seasonsText": "10 (2015/16-2018/19-2020/21-2025/26)",
+      "seasons": [
+        "2015/16",
+        "2016/17",
+        "2017/18",
+        "2018/19",
+        "2020/21",
+        "2021/22",
+        "2022/23",
+        "2023/24",
+        "2024/25",
+        "2025/26"
+      ],
+      "games": 320,
+      "goals": 64,
+      "assists": 42,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x UEFA Europa Conference League(2021/22)"
+      ],
+      "highlights": [
+        "1x vice campeão Serie A (2016/17)",
+        "1x vice campeão Europa League (2022/23)"
+      ],
+      "history": "Contratado inicialmente por empréstimo junto ao Milan em janeiro de 2016, Stephan El Shaarawy construiu uma trajetória marcada por regularidade, entrega tática e gols decisivos em duas passagens pela AS Roma (2016–2019 e a partir de janeiro de 2021, após breve experiência no futebol chinês). Conhecido como Il Faraone, destacou-se tanto como ponta-esquerda incisivo na primeira etapa quanto como peça-chave de rotação e até ala-esquerdo sob o comando de José Mourinho e Daniele De Rossi na segunda, ultrapassando a marca de 300 partidas oficiais e consolidando-se como uma das lideranças técnicas e de vestiário da equipe na última década.",
+      "photo": "img/cards/el-shaarawy.webp",
+      "photoFit": {
+        "x": 1.2,
+        "y": 43.6,
+        "zoom": 1.58
+      }
+    },
+    {
+      "id": "emerson",
+      "name": "Emerson",
+      "pos": "VOL",
+      "country": "Brasil",
+      "shirt": "11",
+      "aliases": [],
+      "seasonsText": "4 (2000/01 a 2003/04)",
+      "seasons": [
+        "2000/01",
+        "2001/02",
+        "2002/03",
+        "2003/04"
+      ],
+      "games": 145,
+      "goals": 21,
+      "assists": 10,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A 2000/01",
+        "1x Supercoppa Italiana 2001"
+      ],
+      "highlights": [
+        "1x Serie A 2001/02",
+        "1x Coppa Italia 2002/03",
+        "1x Serie A 2003/04"
+      ],
+      "history": "Emerson chegou à AS Roma no verão europeu de 2000, contratado junto ao Bayer Leverkusen por cerca de 18,1 milhões de euros. Uma grave lesão nos ligamentos do joelho esquerdo durante os treinamentos adiou sua estreia por seis meses, até 28 de janeiro de 2001, na vitória por 3 a 0 sobre o Napoli, e ele marcou seu primeiro gol semanas depois contra o Bologna. Ao longo de quatro temporadas com a camisa 11, disputou 145 partidas oficiais, anotou 21 gols e conquistou a Serie A 2000/01 e a Supercoppa Italiana de 2001 sob o comando de Fabio Capello. Em julho de 2004, após longa negociação em que a Roma preferia vender seus direitos ao Real Madrid, ele se transferiu para a Juventus em operação avaliada em 28 milhões de euros, voltando a trabalhar com Capello.",
+      "photo": "img/cards/emerson.webp",
+      "photoFit": {
+        "x": 3,
+        "y": 24,
+        "zoom": 1.26
+      }
+    },
+    {
+      "id": "falcao",
+      "name": "Falcão",
+      "pos": "VOL",
+      "country": "Brasil",
+      "shirt": "5",
+      "aliases": [],
+      "seasonsText": "5 (1980/81-1984/85)",
+      "seasons": [
+        "1980/81",
+        "1981/82",
+        "1982/83",
+        "1983/84",
+        "1984/85"
+      ],
+      "games": 152,
+      "goals": 27,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (1982/83)",
+        "2x Coppa Italia (1980/81, 1983/84)"
+      ],
+      "highlights": [
+        "1x vice campeão Champions (1983/84)",
+        "2x vice campeão Serie A (1980/81, 1983/84)"
+      ],
+      "history": "Paulo Roberto Falcão chegou à Roma em 1980, vindo do Internacional, e rapidamente transformou o patamar do clube, ganhando o apelido de \"Oitavo Rei de Roma\". Com técnica refinada, visão de jogo privilegiada, liderança e inteligência tática, foi o cérebro da equipe comandada por Nils Liedholm que conquistou o histórico Scudetto de 1982/83, além de duas Coppe Italia (1980/81 e 1983/84), e chegou à final da Copa dos Campeões em 1983/84. Após cinco temporadas marcadas por idolatria, lesões no joelho e divergências contratuais na reta final com o presidente Dino Viola, deixou a capital italiana em 1985 para encerrar a carreira no São Paulo.",
+      "photo": "img/cards/falcao.webp",
+      "photoFit": {
+        "x": 4,
+        "y": 22.8,
+        "zoom": 1.54
+      }
+    },
+    {
+      "id": "ferrari",
+      "name": "Ferrari",
+      "pos": "ZAG",
+      "country": "Itália",
+      "shirt": "21",
+      "aliases": [],
+      "seasonsText": "3 (2004/05, 2006/07 e 2007/08)",
+      "seasons": [
+        "2004/05",
+        "2006/07",
+        "2007/08"
+      ],
+      "games": 108,
+      "goals": 2,
+      "assists": 2,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia 2006/07, 2007/08",
+        "1x Supercoppa Italiana 2007"
+      ],
+      "highlights": [
+        "2x Serie A 2006/07, 2007/08",
+        "1x Coppa Italia 2004/05",
+        "1x Supercoppa Italiana 2006"
+      ],
+      "history": "Matteo Ferrari chegou à AS Roma em 31 de julho de 2004, contratado junto ao Parma por € 7,25 milhões em operação que envolveu Damiano Ferronetti e o empréstimo de Cesare Bovo para substituir Walter Samuel, atuando como titular em 34 dos seus 35 jogos na Serie A de 2004/05. Naquela temporada de estreia, disputou a final da Coppa Italia perdida para a Internazionale, e em 24 de agosto de 2005 foi emprestado ao Everton por € 200 mil, com opção de compra de € 5,5 milhões que acabou não exercida. Retornou ao elenco romano em 2006/07 para formar dupla de zaga com Philippe Mexès, ficando no banco na derrota da Supercoppa Italiana de 2006 e contribuindo para o vice da Serie A e o título da Coppa Italia. Em 2007/08, participou da conquista de mais uma Coppa Italia e da Supercoppa Italiana de 2007, além de outro vice na Serie A, mas uma lesão no joelho esquerdo que exigiu cirurgia encerrou sua passagem em campo em 29 de março de 2008, no empate por 1 a 1 com o Cagliari marcado por um gol contra seu. Com o término do contrato ao fim de 2007/08, deixou a Roma sem custos para assinar com o Genoa.",
+      "photo": "img/cards/ferrari.webp",
+      "photoFit": {
+        "x": 1.2,
+        "y": 10.9,
+        "zoom": 1.04
+      }
+    },
+    {
+      "id": "fonseca",
+      "name": "Fonseca",
+      "pos": "ATA",
+      "country": "Uruguai",
+      "shirt": "11",
+      "aliases": [],
+      "seasonsText": "3 (1994/95-1996/97)",
+      "seasons": [
+        "1994/95",
+        "1995/96",
+        "1996/97"
+      ],
+      "games": 79,
+      "goals": 28,
+      "assists": 5,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Contratado junto ao Napoli no verão de 1994 por 17,5 bilhões de liras mais o passe de Benito Carbone (avaliado em 7,5 milhões), chegou à AS Roma cercado de expectativa, com o presidente Franco Sensi declarando que havia dado \"uma Ferrari\" ao técnico Carlo Mazzone. Estreou oficialmente em 4 de setembro de 1994 contra o Foggia e atuou por três temporadas formando dupla de ataque com Abel Balbo, vestindo a camisa 11 em 1995/96 e a 10 em 1996/97. Ao todo, disputou 79 partidas oficiais e marcou 28 gols pelos giallorossi (10 em 1994/95, 10 em 1995/96 e 8 em 1996/97). Fez seu último jogo em 19 de abril de 1997 contra a Fiorentina e, com a chegada de Zdeněk Zeman ao comando, a Roma optou por não mantê-lo, negociando-o com a Juventus para 1997/98 por 9 milhões.",
+      "photo": "img/cards/fonseca.webp",
+      "photoFit": {
+        "x": -1.5,
+        "y": 33.4,
+        "zoom": 1.4
+      }
+    },
+    {
+      "id": "francesco-totti",
+      "name": "Francesco Totti",
+      "pos": "MEI",
+      "country": "Italia",
+      "shirt": "10",
+      "aliases": [
+        "Totti",
+        "Francesco Totti"
+      ],
+      "seasonsText": "25 (1992/93-2016/17)",
+      "seasons": [
+        "1992/93",
+        "1993/94",
+        "1994/95",
+        "1995/96",
+        "1996/97",
+        "1997/98",
+        "1998/99",
+        "1999/00",
+        "2000/01",
+        "2001/02",
+        "2002/03",
+        "2003/04",
+        "2004/05",
+        "2005/06",
+        "2006/07",
+        "2007/08",
+        "2008/09",
+        "2009/10",
+        "2010/11",
+        "2011/12",
+        "2012/13",
+        "2013/14",
+        "2014/15",
+        "2015/16",
+        "2016/17"
+      ],
+      "games": 786,
+      "goals": 307,
+      "assists": 205,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (2000/01)",
+        "2x Coppa Italia (2006/07, 2007/08)",
+        "2x Supercoppa Italiana (2001, 2007)"
+      ],
+      "highlights": [
+        "9x vice campeão Serie A (2001/02, 2003/04, 2005/06, 2006/07, 2007/08, 2009/10, 2013/14, 2014/15, 2016/17)",
+        "5x vice campeão Coppa Italia (2002/03, 2004/05, 2005/06, 2009/10, 2012/13)",
+        "3x vice campeão Supercoppa Italiana (2006, 2008, 2010)"
+      ],
+      "history": "Francesco Totti chegou às categorias de base da AS Roma em 1989, vindo do Lodigiani, e estreou no time principal em 1993, sob o comando de Vujadin Boškov. Ao longo de 25 temporadas defendendo exclusivamente a camisa giallorossa, tornou-se capitão em 1998 e se consolidou como o maior ídolo e recordista da história do clube em jogos (786) e gols (307), atuando tanto como meia-atacante clássico quanto como falso 9, função na qual conquistou a Chuteira de Ouro Europeia em 2006/07 com 32 gols na temporada. Sob sua liderança, a Roma ergueu o Scudetto de 2000/01, duas Coppas Italia e duas Supercoppas Italiana, além de inúmeros vice-campeonatos nacionais. Encerrou sua carreira de jogador no dia 28 de maio de 2017, aos 40 anos, saindo como maior ídolo do clube.",
+      "photo": "img/cards/francesco-totti.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "gago",
+      "name": "Gago",
+      "pos": "VOL",
+      "country": "Argentina",
+      "shirt": "19",
+      "aliases": [],
+      "seasonsText": "1 (2011/12)",
+      "seasons": [
+        "2011/12"
+      ],
+      "games": 32,
+      "goals": 1,
+      "assists": 3,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "O volante argentino Fernando Gago chegou à Roma por empréstimo do Real Madrid em 31 de agosto de 2011, em negócio de 500 mil euros com opção de compra estimada em 7 milhões de euros, para reforçar o meio-campo de Luis Enrique na temporada 2011/12. Estreou na Serie A em 11 de setembro de 2011, na derrota por 2 a 1 para o Cagliari, e disputou 32 partidas oficiais, marcando seu único gol pelo clube na vitória por 2 a 1 sobre o Lecce em 20 de novembro de 2011. Sem o exercício da opção de compra após o sétimo lugar na liga, deixou a Roma ao término do empréstimo.",
+      "photo": "img/cards/gago.webp",
+      "photoFit": {
+        "x": -32.3,
+        "y": 1.8,
+        "zoom": 1.08
+      }
+    },
+    {
+      "id": "garzja",
+      "name": "Garzja",
+      "pos": "ZAG",
+      "country": "Italia",
+      "shirt": "2",
+      "aliases": [],
+      "seasonsText": "3 (1991/92-1993/94)",
+      "seasons": [
+        "1991/92",
+        "1992/93",
+        "1993/94"
+      ],
+      "games": 103,
+      "goals": null,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "1x Supercopa da Itália 1991",
+        "1x Coppa Italia 1992/93"
+      ],
+      "history": "Luigi Garzya chegou à AS Roma em 1991, vindo do Lecce, para reforçar o setor defensivo. Permaneceu no clube por três temporadas, atuando principalmente como zagueiro e lateral-direito. Durante sua passagem, a equipe foi vice-campeã da Supercopa da Itália de 1991 e da Coppa Italia de 1992/93. Em 1994, deixou a Roma para se transferir para a Cremonese.",
+      "photo": "img/cards/garzja.webp",
+      "photoFit": {
+        "x": 0.4,
+        "y": 14.6,
+        "zoom": 1.5
+      }
+    },
+    {
+      "id": "gerolin",
+      "name": "Gerolin",
+      "pos": "VOL",
+      "country": "Italia",
+      "shirt": "4",
+      "aliases": [],
+      "seasonsText": "6 (1985/86-1990/91)",
+      "seasons": [
+        "1985/86",
+        "1986/87",
+        "1987/88",
+        "1988/89",
+        "1989/90",
+        "1990/91"
+      ],
+      "games": 195,
+      "goals": 9,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (1985/86, 1990/91)"
+      ],
+      "highlights": [
+        "1x vice-campeão Serie A (1985/86)",
+        "1x vice-campeão Copa da UEFA (1990/91)"
+      ],
+      "history": "Manuel Gerolin chegou à AS Roma no verão de 1985, vindo da Udinese, como reforço para o meio-campo sob o comando de Sven-Göran Eriksson. Jogador versátil, combativo e taticamente disciplinado, cumpriu seis temporadas consistentes com a camisa giallorossa, sendo peça útil na rotação e no equilíbrio do setor central. Pelo clube, conquistou duas vezes a Coppa Italia (1985/86 e 1990/91) e integrou os elencos vice-campeões da Serie A em 1985/86 e da Copa da UEFA em 1990/91. Deixou a Roma em 1991, transferindo-se para o Bologna.",
+      "photo": "img/cards/gerolin.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "giannini",
+      "name": "Giannini",
+      "pos": "MEI",
+      "country": "Italia",
+      "shirt": "10",
+      "aliases": [],
+      "seasonsText": "15 (1981/82-1995/96)",
+      "seasons": [
+        "1981/82",
+        "1982/83",
+        "1983/84",
+        "1984/85",
+        "1985/86",
+        "1986/87",
+        "1987/88",
+        "1988/89",
+        "1989/90",
+        "1990/91",
+        "1991/92",
+        "1992/93",
+        "1993/94",
+        "1994/95",
+        "1995/96"
+      ],
+      "games": 487,
+      "goals": 75,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "3x Coppa Italia (1983/84, 1985/86, 1990/91)"
+      ],
+      "highlights": [
+        "2x vice-campeão Serie A (1983/84, 1985/86)",
+        "1x vice-campeão Copa dos Campeões da Europa (1983/84)",
+        "1x vice-campeão Copa da UEFA (1990/91)",
+        "1x vice-campeão Coppa Italia (1992/93)",
+        "1x vice-campeão Supercoppa Italiana (1991)"
+      ],
+      "history": "Formado nas categorias de base do clube, Giuseppe Giannini estreou no time principal em janeiro de 1982, sob o comando de Nils Liedholm, e rapidamente se tornou o símbolo técnico e emocional do clube. Conhecido como \"Il Principe\" pela elegância na criação de jogadas, atuou por 15 temporadas consecutivas com a camisa giallorossa, assumindo a braçadeira de capitão após a saída de Agostino Di Bartolomei. Ao longo de sua passagem, conquistou três vezes a Coppa Italia (1983/84, 1985/86 e 1990/91) e liderou a equipe em diversas campanhas decisivas na Itália e na Europa. Deixou a Roma no verão de 1996, transferindo-se para o Sturm Graz, da Áustria, e posteriormente foi incluído no Hall da Fama do clube.",
+      "photo": "img/cards/giannini.webp",
+      "photoFit": {
+        "x": 0.4,
+        "y": 8.8,
+        "zoom": 1.22
+      }
+    },
+    {
+      "id": "graziani",
+      "name": "Graziani",
+      "pos": "ATA",
+      "country": "Italia",
+      "shirt": "11",
+      "aliases": [],
+      "seasonsText": "3 (1983/84-1985/86)",
+      "seasons": [
+        "1983/84",
+        "1984/85",
+        "1985/86"
+      ],
+      "games": 96,
+      "goals": 20,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (1983/84, 1985/86)"
+      ],
+      "highlights": [
+        "2x vice campeão Serie A (1983/84, 1985/86)",
+        "1x vice campeão Champions League (1983/84)"
+      ],
+      "history": "Francesco Graziani chegou à Roma no verão de 1983, vindo da Fiorentina, já consagrado como campeão mundial pela Itália em 1982, para reforçar o ataque ao lado de Roberto Pruzzo. Em suas três temporadas pelos giallorossi, conquistou duas vezes a Coppa Italia (1983/84 e 1985/86) e foi duas vezes vice-campeão da Serie A (1983/84 e 1985/86), além de participar da campanha do vice-campeonato da Copa dos Campeões da Europa em 1984, ficando marcado pelo pênalti perdido na decisão contra o Liverpool no Olímpico. Deixou a Roma no verão de 1986 para defender a Udinese.",
+      "photo": "img/cards/graziani.webp",
+      "photoFit": {
+        "x": -8.3,
+        "y": 29.8,
+        "zoom": 1.7
+      }
+    },
+    {
+      "id": "hassler",
+      "name": "Hässler",
+      "pos": "MEI",
+      "country": "Alemanha",
+      "shirt": "7",
+      "aliases": [],
+      "seasonsText": "3 (1991/92-1993/94)",
+      "seasons": [
+        "1991/92",
+        "1992/93",
+        "1993/94"
+      ],
+      "games": 118,
+      "goals": 14,
+      "assists": 11,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "1x Supercopa da Itália 1991",
+        "1x Coppa Italia 1992/93"
+      ],
+      "history": "Thomas Hässler chegou à Roma em 1991, contratado da Juventus após uma temporada em Turim por 14 milhões de marcos alemães. Ao longo de três temporadas na capital italiana, atuou sob o comando de Ottavio Bianchi, Vujadin Boskov e Carlo Mazzone, somando 118 partidas oficiais e 14 gols (88 jogos e 11 gols na Serie A, 16 jogos e 1 gol na Coppa Italia, 13 jogos e 2 gols em competições europeias e 1 jogo na Supercopa da Itália). Embora não tenha conquistado títulos pelo clube, participou das campanhas dos vices da Supercopa da Itália de 1991 (derrota por 1 a 0 para a Sampdoria) e da Coppa Italia de 1992/93. Deixou a Roma em 1994, transferindo-se de volta ao futebol alemão para defender o Karlsruher SC.",
+      "photo": "img/cards/hassler.webp",
+      "photoFit": {
+        "x": -1.5,
+        "y": 25.3,
+        "zoom": 1.6
+      }
+    },
+    {
+      "id": "heinze",
+      "name": "Heinze",
+      "pos": "ZAG",
+      "country": "Argentina",
+      "shirt": "5",
+      "aliases": [],
+      "seasonsText": "1 (2011/12)",
+      "seasons": [
+        "2011/12"
+      ],
+      "games": 32,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "O defensor argentino Gabriel Heinze chegou à Roma sem custos em julho de 2011, após encerrar sua passagem pelo Olympique de Marseille, assinando contrato para a temporada 2011/12 sob o comando de Luis Enrique. Estreou na Serie A em 11 de setembro de 2011, na derrota por 2 a 1 para o Cagliari, e disputou 32 partidas oficiais pelo clube sem marcar gols. Em 10 de agosto de 2012, rescindiu seu contrato com a Roma para retornar ao Newell's Old Boys, da Argentina.",
+      "photo": "img/cards/heinze.webp",
+      "photoFit": {
+        "x": 0.7,
+        "y": -1,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "iorio",
+      "name": "Iorio",
+      "pos": "ATA",
+      "country": "Italia",
+      "shirt": "11",
+      "aliases": [],
+      "seasonsText": "2 (1982/83, 1984/85)",
+      "seasons": [
+        "1982/83",
+        "1984/85"
+      ],
+      "games": 64,
+      "goals": 12,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A 1982/83"
+      ],
+      "highlights": [],
+      "history": "Maurizio Iorio chegou à AS Roma no verão de 1982, vindo do Ascoli, para reforçar o ataque giallorosso como alternativa no setor ofensivo. Sob o comando de Nils Liedholm, participou de boa parte da campanha do histórico Scudetto na temporada 1982/83, contribuindo com gols importantes na Serie A mesmo disputando espaço com Roberto Pruzzo. Após apenas uma temporada no clube, deixou a Roma no verão de 1983 para defender o Hellas Verona, voltou ao clube novamente em 1983/84, em sua última passagem pelo clube",
+      "photo": "img/cards/iorio.webp",
+      "photoFit": {
+        "x": 0.3,
+        "y": 14.5,
+        "zoom": 1.3
+      }
+    },
+    {
+      "id": "jose-angel",
+      "name": "José Ángel",
+      "pos": "LAT",
+      "country": "Espanha",
+      "shirt": "3",
+      "aliases": [],
+      "seasonsText": "1 (2011/12)",
+      "seasons": [
+        "2011/12"
+      ],
+      "games": 32,
+      "goals": 0,
+      "assists": 1,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "O lateral-esquerdo espanhol José Ángel foi contratado pela Roma junto ao Sporting de Gijón em 19 de julho de 2011 por 5 milhões de euros, assinando contrato de cinco anos para atuar sob o comando de Luis Enrique. Estreou em 18 de agosto de 2011 contra o Slovan Bratislava, pela Europa League, e somou 32 partidas oficiais sem marcar gols na temporada 2011/12, marcando sua estreia na Serie A com uma expulsão diante do Cagliari. Sem espaço após a saída de Luis Enrique, foi emprestado à Real Sociedad por duas temporadas a partir de agosto de 2012 e transferido sem custos ao Porto em 29 de julho de 2014, mantendo a Roma 50% do valor de uma futura venda.",
+      "photo": "img/cards/jose-angel.webp",
+      "photoFit": {
+        "x": -2.4,
+        "y": 15.4,
+        "zoom": 1.18
+      }
+    },
+    {
+      "id": "juan",
+      "name": "Juan",
+      "pos": "ZAG",
+      "country": "Brasil",
+      "shirt": "4",
+      "aliases": [],
+      "seasonsText": "5 (2007/08-2011/12)",
+      "seasons": [
+        "2007/08",
+        "2008/09",
+        "2009/10",
+        "2010/11",
+        "2011/12"
+      ],
+      "games": 148,
+      "goals": 11,
+      "assists": 4,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Supercoppa Italiana 2007",
+        "1x Coppa Italia 2007/08"
+      ],
+      "highlights": [
+        "2x Serie A (2007/08, 2009/10)",
+        "2x Supercoppa Italiana (2008, 2010)",
+        "1x Coppa Italia 2009/10"
+      ],
+      "history": "Juan chegou à AS Roma no verão de 2007, contratado junto ao Bayer Leverkusen por 6,3 milhões de euros para substituir Cristian Chivu na zaga titular. Durante cinco temporadas, firmou-se como referência defensiva ao lado de Philippe Mexès, mesmo convivendo com lesões musculares recorrentes, e conquistou a Coppa Italia de 2007/08 e a Supercoppa Italiana de 2007. Com a camisa 4, somou 148 jogos oficiais e 11 gols, marcando tanto na Serie A quanto na Champions League (inclusive contra o Sporting e o Arsenal). Em 16 de julho de 2012, rescindiu contrato em comum acordo com o clube e acertou sua volta ao Brasil para defender o Internacional.",
+      "photo": "img/cards/juan.webp",
+      "photoFit": {
+        "x": 21,
+        "y": 21.1,
+        "zoom": 1.56
+      }
+    },
+    {
+      "id": "julio-sergio",
+      "name": "Júlio Sérgio",
+      "pos": "GOL",
+      "country": "Brasil",
+      "shirt": "27",
+      "aliases": [],
+      "seasonsText": "6 (2006/07-2010/11, 2012/13)",
+      "seasons": [
+        "2006/07",
+        "2007/08",
+        "2008/09",
+        "2009/10",
+        "2010/11",
+        "2012/13"
+      ],
+      "games": 61,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": 72,
+      "cleanSheets": 17,
+      "titles": [
+        "2x Coppa Italia (2006/07, 2007/08)",
+        "1x Supercoppa Italiana 2007"
+      ],
+      "highlights": [
+        "3x Serie A (2006/07, 2007/08, 2009/10)",
+        "3x Supercoppa Italiana (2006, 2008, 2010)",
+        "2x Coppa Italia (2009/10, 2012/13)"
+      ],
+      "history": "Júlio Sérgio chegou à AS Roma em 2006 após período de testes indicado pelo ex-zagueiro Zago, passando suas três primeiras temporadas sem entrar em campo como terceira opção no gol. Em 30 de agosto de 2009, estreou na Serie A contra a Juventus e logo conquistou a titularidade com Claudio Ranieri, somando 61 jogos oficiais em duas temporadas efetivas (2009/10 e 2010/11), com destaque para o pênalti defendido no clássico contra a Lazio em abril de 2010. Sofreu 72 gols e manteve 17 jogos sem ser vazado com a camisa 27, integrando o elenco campeão de duas Coppe Italia (2006/07 e 2007/08) e da Supercoppa Italiana de 2007, mesmo sem atuar naquelas campanhas. Após empréstimo ao Lecce em 2011/12, retornou à Roma em julho de 2012, não voltou a jogar oficialmente e rescindiu o contrato em 4 de dezembro de 2013.",
+      "photo": "img/cards/julio-sergio.webp",
+      "photoFit": {
+        "x": 39.4,
+        "y": 2,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "kj-r",
+      "name": "Kjær",
+      "pos": "ZAG",
+      "country": "Dinamarca",
+      "shirt": "44",
+      "aliases": [],
+      "seasonsText": "1 (2011/12)",
+      "seasons": [
+        "2011/12"
+      ],
+      "games": 24,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Contratado por empréstimo junto ao VfL Wolfsburg em 31 de agosto de 2011 por 3 milhões de euros, com opção de compra fixada em 7 milhões de euros, o zagueiro dinamarquês Simon Kjær chegou à Roma a pedido do diretor esportivo Walter Sabatini para a temporada 2011/12 sob o comando de Luis Enrique. Disputou 24 partidas oficiais sem marcar gols, tendo marcado um gol contra na eliminação por 3 a 0 para a Juventus nas quartas de final da Coppa Italia. Sem convencer em meio à campanha irregular da equipe, não teve a opção de compra exercida e retornou ao clube alemão ao término do empréstimo.",
+      "photo": "img/cards/kj-r.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "konsel",
+      "name": "Konsel",
+      "pos": "GOL",
+      "country": "Áustria",
+      "shirt": "1",
+      "aliases": [],
+      "seasonsText": "2 (1997/98-1998/99)",
+      "seasons": [
+        "1997/98",
+        "1998/99"
+      ],
+      "games": 45,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": 64,
+      "cleanSheets": 10,
+      "titles": [],
+      "highlights": [],
+      "history": "Contratado junto ao Rapid Viena no verão de 1997, aos 35 anos, o austríaco Michael Konsel tornou-se o primeiro goleiro estrangeiro da história da AS Roma. Apesar do ceticismo inicial, destacou-se na temporada 1997/98. Após passar por cirurgia no tendão de Aquiles em 1998, retornou em janeiro de 1999, mas perdeu espaço na disputa com Antonio Chimenti, encerrando sua passagem com 45 jogos. Em setembro de 1999, já sem espaço após a chegada do técnico Fabio Capello e do goleiro Francesco Antonioli, transferiu-se para o Venezia.",
+      "photo": "img/cards/konsel.webp",
+      "photoFit": {
+        "x": 8.9,
+        "y": 14.2,
+        "zoom": 1.54
+      }
+    },
+    {
+      "id": "lamela",
+      "name": "Lamela",
+      "pos": "ATA",
+      "country": "Argentina",
+      "shirt": "8",
+      "aliases": [],
+      "seasonsText": "2 (2011/12-2012/13)",
+      "seasons": [
+        "2011/12",
+        "2012/13"
+      ],
+      "games": 67,
+      "goals": 21,
+      "assists": 14,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "1x Coppa Italia 2012/13"
+      ],
+      "history": "O atacante argentino Erik Lamela foi contratado pela Roma junto ao River Plate em 6 de agosto de 2011 por 12 milhões de euros, recebendo a camisa 8. Estreou na Serie A em 23 de outubro de 2011 marcando o gol da vitória por 1 a 0 sobre o Palermo e encerrou sua primeira temporada com 6 gols em 31 jogos oficiais. Em 2012/13, destacando-se como ponta-direita, marcou 15 gols na Serie A. Ao todo, somou 67 partidas oficiais e 21 gols pela Roma antes de ser transferido ao Tottenham Hotspur em agosto de 2013 por 30 milhões de euros.",
+      "photo": "img/cards/lamela.webp",
+      "photoFit": {
+        "x": -8.3,
+        "y": 26.3,
+        "zoom": 1.42
+      }
+    },
+    {
+      "id": "lanna",
+      "name": "Lanna",
+      "pos": "ZAG",
+      "country": "Itália",
+      "shirt": "3",
+      "aliases": [],
+      "seasonsText": "4 (1993/94-1996/97)",
+      "seasons": [
+        "1993/94",
+        "1994/95",
+        "1995/96",
+        "1996/97"
+      ],
+      "games": 131,
+      "goals": 2,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Chegou à Roma no verão de 1993, contratado junto à Sampdoria por 10 milhões para suprir a lesão de Aldair. Estreou em 29 de agosto de 1993, contra o Genoa, e se firmou como titular na defesa, disputando quatro temporadas consecutivas com 131 partidas oficiais e 2 gols marcados. Entre os episódios marcantes da passagem está o pênalti cometido com a mão nos minutos finais do dérbi contra a Lazio em 18 de fevereiro de 1996, convertido por Giuseppe Signori. Após a difícil temporada 1996/97 sob o comando de Carlos Bianchi, deixou a Roma em 1997 para defender o Salamanca, da Espanha.",
+      "photo": "img/cards/lanna.webp",
+      "photoFit": {
+        "x": 1.3,
+        "y": 17.4,
+        "zoom": 1.42
+      }
+    },
+    {
+      "id": "lima",
+      "name": "Lima",
+      "pos": "VOL",
+      "country": "Brasil",
+      "shirt": "5",
+      "aliases": [
+        "Francisco Lima"
+      ],
+      "seasonsText": "3 (2001/02 a 2003/04)",
+      "seasons": [
+        "2001/02",
+        "2002/03",
+        "2003/04"
+      ],
+      "games": 131,
+      "goals": 0,
+      "assists": 6,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Supercoppa Italiana 2001"
+      ],
+      "highlights": [
+        "1x Serie A 2001/02",
+        "1x Coppa Italia 2002/03",
+        "1x Serie A 2003/04"
+      ],
+      "history": "Francisco Govinho Lima foi anunciado pela AS Roma em junho de 2001, vindo do Bologna em operação de cerca de 6,7 milhões de euros e com contrato de três temporadas. Logo no início de sua passagem, integrou o elenco campeão da Supercoppa Italiana de 2001 diante da Fiorentina, permanecendo no banco de reservas, e vestiu a camisa 5 na temporada de estreia antes de assumir a 8 nas duas campanhas seguintes. Conhecido em Roma pelo apelido de Duracell, disputou 131 partidas oficiais sob o comando de Fabio Capello sem marcar gols, sendo vice campeão da Serie A em 2001/02 e 2003/04 e da Coppa Italia em 2002/03. Ao término da temporada 2003/04, deixou a capital italiana para se transferir ao Lokomotiv Moscou, em negociação definitiva avaliada em 5,7 milhões de euros.",
+      "photo": "img/cards/lima.webp",
+      "photoFit": {
+        "x": -2.1,
+        "y": 9,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "lorieri",
+      "name": "Lorieri",
+      "pos": "GOL",
+      "country": "Itália",
+      "shirt": "1",
+      "aliases": [],
+      "seasonsText": "2 (1993/94-1994/95)",
+      "seasons": [
+        "1993/94",
+        "1994/95"
+      ],
+      "games": 27,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": 31,
+      "cleanSheets": 5,
+      "titles": [],
+      "highlights": [],
+      "history": "Chegou à Roma no verão de 1993, contratado junto ao Ascoli por 4 milhões. Estreou em 29 de agosto de 1993, na derrota por 2 a 0 para o Genoa, e disputou 20 jogos da Serie A na temporada 1993/94 antes de perder a titularidade para Giovanni Cervone. Na temporada seguinte atuou apenas quatro vezes somando Serie A e Coppa Italia, encerrando sua passagem em 22 de janeiro de 1995, no empate por 1 a 1 contra a Cremonese. Deixou o clube em 1995, transferindo-se para o Lecce, então na Serie C1.",
+      "photo": "img/cards/lorieri.webp",
+      "photoFit": {
+        "x": 1.6,
+        "y": 27.6,
+        "zoom": 1.6
+      }
+    },
+    {
+      "id": "maggiora",
+      "name": "Maggiora",
+      "pos": "VOL",
+      "country": "Italia",
+      "shirt": "6",
+      "aliases": [],
+      "seasonsText": "6 (1976/77-1981/82)",
+      "seasons": [
+        "1976/77",
+        "1977/78",
+        "1978/79",
+        "1979/80",
+        "1980/81",
+        "1981/82"
+      ],
+      "games": 135,
+      "goals": null,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (1979/80, 1980/81)"
+      ],
+      "highlights": [
+        "1x Serie A (1980/81)"
+      ],
+      "history": "Domenico Maggiora chegou à Roma em 1976, vindo da Juventus (após passagem por empréstimo pelo Varese), para reforçar um elenco que buscava solidez e versatilidade. Conhecido pela entrega física, disciplina tática e capacidade de atuar tanto na lateral quanto no meio-campo defensivo e na zaga, conquistou a confiança de Nils Liedholm e foi um jogador muito útil na transição do clube para o topo do futebol italiano. Fez parte das campanhas vitoriosas da Coppa Italia em 1979/80 e 1980/81, além do vice-campeonato da Serie A em 1980/81. Deixou a Roma em 1982, transferindo-se para a Sampdoria após a chegada de novos reforços para a equipe que venceria o Scudetto na temporada seguinte.",
+      "photo": "img/cards/maggiora.webp",
+      "photoFit": {
+        "x": -7.8,
+        "y": 19.2,
+        "zoom": 1.46
+      }
+    },
+    {
+      "id": "maldera",
+      "name": "Maldera",
+      "pos": "LAT",
+      "country": "Italia",
+      "shirt": "3",
+      "aliases": [],
+      "seasonsText": "3 (1982/83-1984/85)",
+      "seasons": [
+        "1982/83",
+        "1983/84",
+        "1984/85"
+      ],
+      "games": 117,
+      "goals": 8,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A 1982/83",
+        "1x Coppa Italia 1983/84"
+      ],
+      "highlights": [
+        "1x vice campeão Serie A (1983/84)",
+        "1x vice campeão Champions League (1983/84)"
+      ],
+      "history": "Aldo Maldera chegou à Roma no verão de 1982, vindo do Milan, a pedido do técnico Nils Liedholm para reforçar o setor defensivo esquerdo. Peça importante e experiente do elenco, foi titular na histórica conquista do Scudetto na temporada 1982/83 e também venceu a Coppa Italia em 1983/84, além de fazer parte do time vice-campeão da Serie A e da Copa dos Campeões da Europa em 1984. Após três temporadas defendendo os giallorossi, deixou o clube em 1985 para se transferir à Fiorentina.",
+      "photo": "img/cards/maldera.webp",
+      "photoFit": {
+        "x": -0.1,
+        "y": 17,
+        "zoom": 1.3
+      }
+    },
+    {
+      "id": "mancini",
+      "name": "Mancini",
+      "pos": "MEI",
+      "country": "Brasil",
+      "shirt": "30",
+      "aliases": [],
+      "seasonsText": "5 (2003/04 a 2007/08)",
+      "seasons": [
+        "2003/04",
+        "2004/05",
+        "2005/06",
+        "2006/07",
+        "2007/08"
+      ],
+      "games": 222,
+      "goals": 59,
+      "assists": 39,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia 2006/07, 2007/08",
+        "1x Supercoppa Italiana 2007"
+      ],
+      "highlights": [
+        "4x Serie A 2003/04, 2005/06, 2006/07, 2007/08",
+        "2x Coppa Italia 2004/05, 2005/06",
+        "1x Supercoppa Italiana 2006"
+      ],
+      "history": "Alessandro Faiolhe Amantino, conhecido como Mancini, chegou à Roma no verão de 2003 após empréstimo ao Venezia, contratado por taxas simbólicas que somaram € 1.000 para substituir Cafu, e estreou na Serie A em 31 de agosto de 2003 na vitória por 2 a 1 sobre a Udinese. Sob o comando de Fabio Capello, firmou a titularidade logo na temporada de estreia e ficou marcado pelo gol de calcanhar na vitória por 2 a 0 sobre a Lazio no derby de 9 de novembro de 2003. Foi o artilheiro geral da equipe em 2005/06 com 18 gols e viveu outro ponto alto em 2006/07 ao marcar após série de pedaladas na vitória por 2 a 0 sobre o Lyon, em 6 de março de 2007, pela Champions League, além de anotar gols na derrota da Supercoppa de 2006 e no primeiro jogo da final da Coppa Italia de 2006/07. Conquistou duas edições da Coppa Italia e a Supercoppa Italiana de 2007, ficando no banco tanto na decisão da Supercoppa quanto na final da Coppa Italia de 2007/08, e disputou sua última partida oficial pelo clube em 18 de maio de 2008, diante do Catania. Em 15 de julho de 2008, teve sua transferência oficializada para a Internazionale por € 13 milhões.",
+      "photo": "img/cards/mancini.webp",
+      "photoFit": {
+        "x": 5.5,
+        "y": 15.9,
+        "zoom": 1.24
+      }
+    },
+    {
+      "id": "manfredonia",
+      "name": "Manfredonia",
+      "pos": "VOL",
+      "country": "Italia",
+      "shirt": "4",
+      "aliases": [],
+      "seasonsText": "3 (1987/88-1989/90)",
+      "seasons": [
+        "1987/88",
+        "1988/89",
+        "1989/90"
+      ],
+      "games": 73,
+      "goals": 4,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Lionello Manfredonia chegou à AS Roma no verão de 1987, vindo da Juventus, em uma contratação cercada de grande polêmica e protestos de parte da torcida devido ao seu passado como jogador e símbolo da rival Lazio. Ainda assim, o volante e zagueiro conquistou espaço em campo sob o comando de Nils Liedholm e depois de Luigi Radice, sendo titular regular durante mais de duas temporadas, sem conquistar títulos. Sua passagem — e sua carreira como atleta — foi interrompida abruptamente em 30 de dezembro de 1989, quando sofreu uma parada cardíaca em campo durante uma partida contra o Bologna; socorrido a tempo, sobreviveu, mas precisou encerrar definitivamente a carreira profissional aos 33 anos.",
+      "photo": "img/cards/manfredonia.webp",
+      "photoFit": {
+        "x": 5.8,
+        "y": 24.4,
+        "zoom": 1.72
+      }
+    },
+    {
+      "id": "mangone",
+      "name": "Mangone",
+      "pos": "ZAG",
+      "country": "Itália",
+      "shirt": "20 (1999/00)",
+      "aliases": [],
+      "seasonsText": "2 (1999/00-2000/01)",
+      "seasons": [
+        "1999/00",
+        "2000/01"
+      ],
+      "games": 49,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A 2000/01"
+      ],
+      "highlights": [],
+      "history": "Amedeo Mangone chegou à AS Roma no verão de 1999, contratado junto ao Bologna por 13 milhões. estreando pelo clube em 29 de agosto de 1999 no empate em 1 a 1 com o Piacenza. Em sua primeira temporada (1999/00) teve participação regular na defesa, mas em 2000/01 perdeu espaço diante da concorrência de Aldair, Antônio Carlos Zago e Walter Samuel. Mesmo atuando menos na segunda temporada, integrou o elenco campeão da Serie A em 2000/01 e entrou em campo na partida decisiva contra o Parma, em 17 de junho de 2001. Em julho de 2001, deixou a Roma e transferiu-se para o Parma.",
+      "photo": "img/cards/mangone.webp",
+      "photoFit": {
+        "x": 1.2,
+        "y": 12.8,
+        "zoom": 1.38
+      }
+    },
+    {
+      "id": "marangon",
+      "name": "Marangon",
+      "pos": "LAT",
+      "country": "Italia",
+      "shirt": "2",
+      "aliases": [],
+      "seasonsText": "1 (1981/82)",
+      "seasons": [
+        "1981/82"
+      ],
+      "games": 30,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Luciano Marangon chegou à Roma em 1981, vindo do Napoli, para reforçar o setor defensivo da equipe treinada por Nils Liedholm. Atuando pela lateral esquerda, teve participação regular ao longo da temporada 1981/82, na qual o time terminou a Serie A na terceira colocação. Sua passagem pelo clube durou apenas um ano: ao final da campanha, deixou a capital italiana para se transferir ao Hellas Verona, onde posteriormente viveria o auge da carreira ao conquistar o Scudetto de 1984/85.",
+      "photo": "img/cards/marangon.webp",
+      "photoFit": {
+        "x": 1.6,
+        "y": 8.3,
+        "zoom": 1.26
+      }
+    },
+    {
+      "id": "massaro",
+      "name": "Massaro",
+      "pos": "ATA",
+      "country": "Italia",
+      "shirt": "9",
+      "aliases": [],
+      "seasonsText": "1 (1988/89)",
+      "seasons": [
+        "1988/89"
+      ],
+      "games": 30,
+      "goals": 5,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "",
+      "photo": "img/cards/massaro.webp",
+      "photoFit": {
+        "x": 4,
+        "y": 22.8,
+        "zoom": 1.28
+      }
+    },
+    {
+      "id": "massimo-agostini",
+      "name": "Massimo Agostini",
+      "pos": "ATA",
+      "country": "Italia",
+      "shirt": "11",
+      "aliases": [
+        "Agostini"
+      ],
+      "seasonsText": "2 (1986/87-1987/88)",
+      "seasons": [
+        "1986/87",
+        "1987/88"
+      ],
+      "games": 52,
+      "goals": 8,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Massimo Agostini chegou à Roma no verão de 1986, vindo do Cesena após marcar 13 gols na Serie B de 1985/86. Atacante móvel e oportunista, atuou por duas temporadas com a camisa giallorossa (1986/87 e 1987/88), alternando entre a titularidade e o banco de reservas em um setor ofensivo disputado. Somou 52 partidas oficiais e 8 gols, com destaque para os gols na Serie A contra Torino (duas vezes), Avellino, Atalanta e a doppietta sobre o Pescara em dezembro de 1987. Sem conquistar títulos no período, deixou a capital ao fim da temporada 1987/88 para retornar ao Cesena.",
+      "photo": "img/cards/massimo-agostini.webp",
+      "photoFit": {
+        "x": 12.4,
+        "y": 7.2,
+        "zoom": 2.12
+      }
+    },
+    {
+      "id": "menez",
+      "name": "Ménez",
+      "pos": "ATA",
+      "country": "França",
+      "shirt": "24, 94",
+      "aliases": [],
+      "seasonsText": "3 (2008/09-2010/11)",
+      "seasons": [
+        "2008/09",
+        "2009/10",
+        "2010/11"
+      ],
+      "games": 114,
+      "goals": 12,
+      "assists": 19,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "1x Serie A 2009/10",
+        "1x Coppa Italia 2009/10",
+        "1x Supercoppa Italiana 2010"
+      ],
+      "history": "Jérémy Ménez foi contratado pela AS Roma junto ao Monaco em 28 de agosto de 2008 por 10,5 milhões de euros mais 1,5 milhão em bônus ligados à classificação para a Champions League. Estreou na Serie A três dias depois, no empate em 1 a 1 com o Napoli, e marcou seu primeiro gol pelo clube em dezembro de 2008, na vitória por 1 a 0 sobre o Chievo. Ao longo de três temporadas, alternou lampejos técnicos com irregularidade e utilizou primeiro a camisa 24 antes de adotar a 94 em referência ao departamento francês de sua infância, participando dos vice-campeonatos da Serie A e da Coppa Italia em 2009/10 e da Supercoppa Italiana em 2010. Em 25 de julho de 2011, foi vendido em definitivo ao Paris Saint-Germain por 8 milhões de euros mais 1 milhão em bônus.",
+      "photo": "img/cards/menez.webp",
+      "photoFit": {
+        "x": -1.3,
+        "y": 21.5,
+        "zoom": 1.24
+      }
+    },
+    {
+      "id": "mexes",
+      "name": "Mexès",
+      "pos": "ZAG",
+      "country": "França",
+      "shirt": "5",
+      "aliases": [],
+      "seasonsText": "7 (2004/05 a 2010/11)",
+      "seasons": [
+        "2004/05",
+        "2005/06",
+        "2006/07",
+        "2007/08",
+        "2008/09",
+        "2009/10",
+        "2010/11"
+      ],
+      "games": 267,
+      "goals": 15,
+      "assists": 8,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia 2006/07, 2007/08",
+        "1x Supercoppa Italiana 2007"
+      ],
+      "highlights": [
+        "4x Serie A 2005/06, 2006/07, 2007/08, 2009/10",
+        "3x Coppa Italia 2004/05, 2005/06, 2009/10",
+        "3x Supercoppa Italiana 2006, 2008, 2010"
+      ],
+      "history": "Philippe Mexès chegou à AS Roma em junho de 2004, contratado junto ao Auxerre em uma transferência de € 7 milhões que gerou disputa com o clube francês e resultou em punição de bloqueio de contratações ao time romano, estreando na Serie A em 12 de setembro de 2004 na vitória por 1 a 0 sobre a Fiorentina. Após uma primeira temporada difícil, firmou a titularidade na zaga com a camisa 5 sob o comando de Luciano Spalletti a partir de 2005/06, formando dupla marcante ao lado de Cristian Chivu. Pela equipe, conquistou a Supercoppa Italiana de 2007 e duas edições da Coppa Italia em 2006/07 e 2007/08, abrindo o placar na vitória por 2 a 1 sobre a Internazionale na decisão de 2008. Também acumulou quatro vices na Serie A, três na Coppa Italia e três na Supercoppa Italiana, encerrando sua trajetória em campo em 3 de abril de 2011, quando rompeu o ligamento cruzado anterior na derrota em casa para a Juventus. Com o contrato se encerrando ao fim de 2010/11, acertou sua saída sem custos para o Milan, anunciada em 10 de maio de 2011 e efetivada em 1º de julho daquele ano.",
+      "photo": "img/cards/mexes.webp",
+      "photoFit": {
+        "x": -6.6,
+        "y": 18.6,
+        "zoom": 1.2
+      }
+    },
+    {
+      "id": "mihajlovic",
+      "name": "Mihajlović",
+      "pos": "MEI",
+      "country": "Sérvia",
+      "shirt": "6",
+      "aliases": [],
+      "seasonsText": "2 (1992/93-1993/94)",
+      "seasons": [
+        "1992/93",
+        "1993/94"
+      ],
+      "games": 69,
+      "goals": 7,
+      "assists": 6,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "1x Coppa Italia 1992/93"
+      ],
+      "history": "Siniša Mihajlović chegou à AS Roma em 1992, contratado junto ao Estrela Vermelha por 8,5 milhões de liras, a pedido do técnico Vujadin Boškov. Em duas temporadas pelo clube giallorosso, atuou principalmente no meio-campo e disputou 69 partidas oficiais, marcando 7 gols — sendo 5 na Coppa Italia, 1 na Copa da UEFA (contra o Borussia Dortmund) e 1 na Serie A (contra o Brescia). Na temporada 1992/93, fez parte da equipe vice-campeã da Coppa Italia, marcando o último gol da vitória por 5 a 2 no jogo de volta da final contra o Torino, resultado insuficiente para o título. Sua última partida oficial pela Roma ocorreu em 1º de maio de 1994, na vitória por 2 a 0 sobre o Torino, sendo negociado em definitivo com a Sampdoria ao final da temporada.",
+      "photo": "img/cards/mihajlovic.webp",
+      "photoFit": {
+        "x": 3.7,
+        "y": 19.3,
+        "zoom": 1.5
+      }
+    },
+    {
+      "id": "montella",
+      "name": "Montella",
+      "pos": "ATA",
+      "country": "Italia",
+      "shirt": "9",
+      "aliases": [],
+      "seasonsText": "8 (1999/00-2008/09)",
+      "seasons": [
+        "1999/00",
+        "2000/01",
+        "2001/02",
+        "2002/03",
+        "2003/04",
+        "2004/05",
+        "2005/06",
+        "2006/07",
+        "2007/08",
+        "2008/09"
+      ],
+      "games": 258,
+      "goals": 101,
+      "assists": 31,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (2000/01)",
+        "1x Supercoppa Italia (2001)"
+      ],
+      "highlights": [
+        "3x vice campeão Serie A (2001/02, 2003/04 e 2005/06)",
+        "3x vice campeão Coppa Italia (2002/03, 2004/05 e 2005/06)"
+      ],
+      "history": "Contratado em julho de 1999 junto à Sampdoria, Vincenzo Montella imortalizou a comemoração de braços abertos que lhe rendeu o apelido de \"L'Aeroplanino\" (O Aviãozinho). Atacante letal e oportunista, foi peça fundamental na conquista histórica do Scudetto de 2000/01, marcando gols decisivos na reta final, inclusive na vitória do título contra o Parma e protagonizou uma das maiores atuações individuais da história do clube ao anotar quatro gols na goleada por 5x1 no clássico contra a Lazio, em março de 2002.\n\nQuinto maior artilheiro da história giallorossa e membro do Hall da Fama do clube, Montella perdeu espaço a partir de 2006 com a consolidação do esquema tático sem centroavante fixo de Luciano Spalletti. Após períodos emprestado ao Fulham e à Sampdoria entre 2007 e 2008, retornou para sua última temporada e anunciou sua aposentadoria dos gramados na própria Roma, em julho de 2009, iniciando imediatamente sua carreira como treinador nas categorias de base do clube.",
+      "photo": "img/cards/montella.webp",
+      "photoFit": {
+        "x": -2.1,
+        "y": 10.7,
+        "zoom": 1.38
+      }
+    },
+    {
+      "id": "moriero",
+      "name": "Moriero",
+      "pos": "MEI",
+      "country": "Itália",
+      "shirt": "7",
+      "aliases": [],
+      "seasonsText": "3 (1994/95-1996/97)",
+      "seasons": [
+        "1994/95",
+        "1995/96",
+        "1996/97"
+      ],
+      "games": 88,
+      "goals": 12,
+      "assists": 6,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Chegou à Roma no verão de 1994, contratado junto ao Cagliari por 8,5 milhões. Estreou em 31 de agosto de 1994, contra o Fiorenzuola pela Coppa Italia, e atuou como meia aberto pela direita sob o comando de Carlo Mazzone, destacando-se pela velocidade, drible e marcação. Em três temporadas (1994/95 a 1996/97), disputou 88 partidas oficiais e marcou 12 gols, incluindo dois na vitória por 3 a 1 sobre o Slavia Pragha. Após a conturbada temporada 1996/97 com Carlos Bianchi, deixou a Roma em 1997, chegando a se acertar com o Milan antes de ser negociado com a Internazionale na troca envolvendo André Cruz.",
+      "photo": "img/cards/moriero.webp",
+      "photoFit": {
+        "x": -2.2,
+        "y": 14,
+        "zoom": 1.4
+      }
+    },
+    {
+      "id": "nakata",
+      "name": "Nakata",
+      "pos": "MEI",
+      "country": "Japão",
+      "shirt": "8",
+      "aliases": [],
+      "seasonsText": "2 (1999/00 a 2000/01)",
+      "seasons": [
+        "1999/00",
+        "2000/01"
+      ],
+      "games": 40,
+      "goals": 6,
+      "assists": 3,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A 2000/01"
+      ],
+      "highlights": [],
+      "history": "Hidetoshi Nakata chegou à AS Roma em janeiro de 2000, vindo do Perugia em negociação que envolveu cerca de 30 milhões mais os direitos de Dmitri Alenichev. Em sua meia temporada inicial, 1999/00, disputou 18 partidas oficiais entre Serie A, Coppa Italia e Copa da UEFA, marcando 3 gols. Na campanha 2000/01, atuou em 22 jogos e anotou 3 gols, ficando atrás de Francesco Totti na disputa pela titularidade, mas entrou no lugar do capitão contra a Juventus e marcou o gol que iniciou o empate por 2 a 2 decisivo para o Scudetto, além de dar a assistência para o gol da vitória sobre a Atalanta. No verão europeu de 2001, deixou a capital italiana rumo ao Parma após somar 40 partidas oficiais e conquistar o Campeonato Italiano.",
+      "photo": "img/cards/nakata.webp",
+      "photoFit": {
+        "x": 0.6,
+        "y": 4.2,
+        "zoom": 1.3
+      }
+    },
+    {
+      "id": "oddi",
+      "name": "Oddi",
+      "pos": "LAT",
+      "country": "Italia",
+      "shirt": "5",
+      "aliases": [
+        "5 (1984/85-1988/89)"
+      ],
+      "seasonsText": "5 (1984/85-1988/89)",
+      "seasons": [
+        "1984/85",
+        "1985/86",
+        "1986/87",
+        "1987/88",
+        "1988/89"
+      ],
+      "games": 152,
+      "goals": 2,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia (1985/86)"
+      ],
+      "highlights": [
+        "1x vice-campeão Serie A (1985/86)"
+      ],
+      "history": "Emidio Oddi chegou à Roma no verão de 1984, vindo da Hellas Verona, para reforçar o sistema defensivo na era de Sven-Göran Eriksson. Lateral versátil e também utilizado como zagueiro/líbero, tornou-se peça regular da equipe durante cinco temporadas, destacando-se pela consistência e entrega em campo. Com a camisa giallorossa, conquistou a Coppa Italia de 1985/86 e integrou o elenco que ficou com o vice-campeonato da Serie A na mesma temporada. Deixou o clube em 1989, transferindo-se de volta ao Udinese.",
+      "photo": "img/cards/oddi.webp",
+      "photoFit": {
+        "x": 0.6,
+        "y": 1.6,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "panucci",
+      "name": "Panucci",
+      "pos": "LAT",
+      "country": "Itália",
+      "shirt": "23",
+      "aliases": [],
+      "seasonsText": "8 (2001/02 a 2008/09)",
+      "seasons": [
+        "2001/02",
+        "2002/03",
+        "2003/04",
+        "2004/05",
+        "2005/06",
+        "2006/07",
+        "2007/08",
+        "2008/09"
+      ],
+      "games": 315,
+      "goals": 31,
+      "assists": 21,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (2006/07, 2007/08)",
+        "1x Supercoppa Italiana 2007"
+      ],
+      "highlights": [
+        "5x Serie A (2001/02, 2003/04, 2005/06, 2006/07, 2007/08)",
+        "3x Coppa Italia (2002/03, 2004/05, 2005/06)",
+        "2x Supercoppa Italiana (2006, 2008)"
+      ],
+      "history": "Christian Panucci chegou à AS Roma em 11 de setembro de 2001, vindo do Monaco por empréstimo oneroso de cerca de 1,55 milhão de euros, sendo contratado em definitivo em junho de 2002 por cerca de 9,81 milhões de euros. Após usar as camisas 14 e 23 nas duas primeiras temporadas, herdou a 2 com a saída de Cafu em 2003 e se consolidou na lateral direita e na zaga ao longo de oito campanhas. No período, disputou 315 partidas oficiais, marcou 31 gols (recorde entre defensores da história do clube, com destaque para os dois tentos no 6 a 2 sobre a Inter na ida da final da Coppa Italia 2006/07) e conquistou duas Coppe Italia e a Supercoppa Italiana de 2007. Com o fim do contrato em 30 de junho de 2009, deixou a Roma sem custos e acertou com o Parma em julho, após marcar seu último gol pelos giallorossi na vitória por 4 a 3 sobre o Catania nas rodadas finais da Serie A 2008/09.",
+      "photo": "img/cards/panucci.webp",
+      "photoFit": {
+        "x": 2.8,
+        "y": 27.6,
+        "zoom": 1.28
+      }
+    },
+    {
+      "id": "paulo-sergio",
+      "name": "Paulo Sérgio",
+      "pos": "ATA",
+      "country": "Brasil",
+      "shirt": "7 (1997/98-1998/99)",
+      "aliases": [
+        "P. Sergio",
+        "Sérgio",
+        "P. Sérgio",
+        "Paulo Sérgio",
+        "Paulo Sergio"
+      ],
+      "seasonsText": "2 (1997/98-1998/99)",
+      "seasons": [
+        "1997/98",
+        "1998/99"
+      ],
+      "games": 78,
+      "goals": 26,
+      "assists": 7,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Paulo Sérgio chegou à AS Roma no verão de 1997 vindo do Bayer Leverkusen, tendo estreado na Serie A em 31 de agosto de 1997 na vitória por 3 a 1 sobre o Empoli. Sob o comando de Zdeněk Zeman, formou o trio de ataque ao lado de Francesco Totti e Marco Delvecchio. Disputou duas temporadas pelo clube (1997/98 e 1998/99), nas quais a Roma terminou em 4º e 5º lugar na Serie A. Deixou a equipe no verão de 1999 para se transferir ao Bayern de Munique.",
+      "photo": "img/cards/paulo-sergio.webp",
+      "photoFit": {
+        "x": 1.8,
+        "y": 8.6,
+        "zoom": 1.34
+      }
+    },
+    {
+      "id": "pelizzoli",
+      "name": "Pelizzoli",
+      "pos": "GOL",
+      "country": "Itália",
+      "shirt": "22 (80 em 2001/02)",
+      "aliases": [],
+      "seasonsText": "4 (2001/02 a 2004/05)",
+      "seasons": [
+        "2001/02",
+        "2002/03",
+        "2003/04",
+        "2004/05"
+      ],
+      "games": 92,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": 102,
+      "cleanSheets": 33,
+      "titles": [
+        "1x Supercoppa Italiana 2001"
+      ],
+      "highlights": [
+        "2x Serie A 2001/02, 2003/04",
+        "2x Coppa Italia 2002/03, 2004/05"
+      ],
+      "history": "Ivan Pelizzoli chegou à AS Roma em 2001, contratado da Atalanta em uma negociação de € 14 milhões, e estreou em 19 de agosto de 2001 na vitória sobre a Fiorentina pela Supercoppa Italiana. Inicialmente reserva de Francesco Antonioli, assumiu a titularidade durante a temporada 2002/03 sob o comando de Fabio Capello e ajudou a equipe a alcançar a final da Coppa Italia. Viveu o auge em 2003/04, quando sofreu apenas 14 gols em 31 partidas da Serie A e acumulou 774 minutos consecutivos sem ser vazado na competição. Na temporada seguinte, oscilações e uma lesão abriram espaço para Gianluca Curci e Carlo Zotti, encerrando sua passagem em campo contra a Juventus em 5 de março de 2005. Em 2005 deixou o clube rumo à Reggina em copropriedade gratuita, e em junho de 2006 a Roma cedeu os 50% restantes dos direitos sem custos ao time calabrés.",
+      "photo": "img/cards/pelizzoli.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "pellegrini",
+      "name": "Pellegrini",
+      "pos": "MEI",
+      "country": "Italia",
+      "shirt": "7",
+      "aliases": [],
+      "seasonsText": "10 (2017/18-2026/27)",
+      "seasons": [
+        "2017/18",
+        "2018/19",
+        "2019/20",
+        "2020/21",
+        "2021/22",
+        "2022/23",
+        "2023/24",
+        "2024/25",
+        "2025/26",
+        "2026/27"
+      ],
+      "games": 316,
+      "goals": 56,
+      "assists": 59,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x UEFA Conference League (2021/22)"
+      ],
+      "highlights": [
+        "1x vice campeão Europa League (2022/23)"
+      ],
+      "history": "Criado nas categorias de base da Roma e recontratado junto ao Sassuolo em junho de 2017, Lorenzo Pellegrini tornou-se um dos principais símbolos técnicos da equipe na era moderna. Após herdar a braçadeira de capitão em 2021, viveu o auge de sua trajetória na temporada 2021/22 sob o comando de José Mourinho: foi o maestro do meio-campo na conquista histórica da UEFA Europa Conference League, primeiro título europeu oficial do clube, e acabou eleito o melhor jogador da competição com 5 gols e 2 assistências em 12 jogos.\n\nReferência nas bolas paradas e autor de gols marcantes em dérbis contra a Lazio, o meia romano também liderou o elenco até o vice-campeonato da Liga Europa em 2022/23. Nas temporadas seguintes, porém, sua passagem entrou em fase de desgaste, marcada por oscilações físicas, críticas de parte da torcida e perda gradual de espaço no time titular na reta final de seu vínculo com o clube.",
+      "photo": "img/cards/pellegrini.webp",
+      "photoFit": {
+        "x": 14.8,
+        "y": 5.2,
+        "zoom": 1.22
+      }
+    },
+    {
+      "id": "perrota",
+      "name": "Perrota",
+      "pos": "VOL",
+      "country": "Italia",
+      "shirt": "20",
+      "aliases": [],
+      "seasonsText": "7 (2004/05-2012/13)",
+      "seasons": [
+        "2004/05",
+        "2005/06",
+        "2006/07",
+        "2007/08",
+        "2008/09",
+        "2009/10",
+        "2010/11",
+        "2011/12",
+        "2012/13"
+      ],
+      "games": 326,
+      "goals": 49,
+      "assists": 24,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (2006/07, 2007/08)",
+        "1x Supercoppa Italia (2007)"
+      ],
+      "highlights": [
+        "4x vice campeão Serie A (2005/06, 2006/07, 2007/08 e 2009/0)",
+        "4x vice campeão Coppa Italia (2004/05, 2005/06, 2009/10 e 2012/13)",
+        "3x vice campeão Supercoppa Italia (2006, 2008 e 2010)",
+        "Artilheiro Coppa Italia (2006/07)"
+      ],
+      "history": "Contratado em agosto de 2004, Simone Perrotta tornou-se o motor tático da Roma de Luciano Spalletti. Atuando como meio-campista infiltrador (incursore) logo atrás de Francesco Totti no lendário esquema 4-2-3-1 e formando um trio histórico com Daniele De Rossi e David Pizarro, destacou-se pelo fôlego incansável, inteligência sem a bola e presença na área, sendo peça decisiva no bicampeonato da Coppa Italia (marcando gols nas finais de 2007 e 2008) e na Supercopa da Itália de 2007. Perrotta manteve regularidade exemplar ao longo de nove temporadas na capital italiana. Nos últimos anos, assumiu papel de liderança no vestiário antes de encerrar sua passagem e anunciar sua aposentadoria dos gramados na própria Roma, em junho de 2013, aos 35 anos.",
+      "photo": "img/cards/perrota.webp",
+      "photoFit": {
+        "x": 1.5,
+        "y": 16.9,
+        "zoom": 1.32
+      }
+    },
+    {
+      "id": "petruzzi",
+      "name": "Petruzzi",
+      "pos": "ZAG",
+      "country": "Itália",
+      "shirt": "4 / 13 / 30",
+      "aliases": [],
+      "seasonsText": "7 (1989/90, 1992/93, 1994/95-1998/99)",
+      "seasons": [
+        "1989/90",
+        "1992/93",
+        "1994/95",
+        "1995/96",
+        "1996/97",
+        "1997/98",
+        "1998/99"
+      ],
+      "games": 152,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "1x Coppa Italia 1992/93"
+      ],
+      "history": "Formado nas categorias de base da Roma, estreou na Serie A em 11 de fevereiro de 1990, no empate por 1 a 1 contra a Internazionale. Após passagens por Casertana (1990–1992) e Udinese (1993/94), intercaladas por um retorno em 1992/93 em que disputou a final da Coppa Italia, voltou definitivamente em 1994 e se firmou como titular na defesa ao lado de Aldair sob o comando de Carlo Mazzone. Ao todo fez 152 partidas oficiais pelo clube, sem marcar gols, alcançando inclusive sua única convocação pela seleção italiana em 1995. Sem espaço com Fabio Capello na temporada 1999/00, na qual não entrou em campo, transferiu-se para o Brescia em 2000.",
+      "photo": "img/cards/petruzzi.webp",
+      "photoFit": {
+        "x": -1.5,
+        "y": 1.3,
+        "zoom": 1.2
+      }
+    },
+    {
+      "id": "piacentini",
+      "name": "Piacentini",
+      "pos": "VOL",
+      "country": "Italia",
+      "shirt": "8",
+      "aliases": [],
+      "seasonsText": "6 (1989/90-1994/95)",
+      "seasons": [
+        "1989/90",
+        "1990/91",
+        "1991/92",
+        "1992/93",
+        "1993/94",
+        "1994/95"
+      ],
+      "games": 189,
+      "goals": 2,
+      "assists": 2,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia 1990/91"
+      ],
+      "highlights": [
+        "1x Copa da UEFA 1990/91",
+        "1x Supercopa da Itália 1991",
+        "1x Coppa Italia 1992/93"
+      ],
+      "history": "Giovanni Piacentini chegou à AS Roma no final dos anos 1980, após passagens por Modena e Padova na Serie B, fazendo sua estreia na Serie A em 26 de novembro de 1989, em empate por 2 a 2 contra o Hellas Verona. Ao longo de seis temporadas em Trigoria, atuou como volante de contenção e acumulou 189 partidas oficiais (144 na Serie A, 27 na Coppa Italia e 18 em outras competições). Marcou seus únicos dois gols pelo clube em outubro de 1993: um no clássico contra a Lazio (1 a 1) pela Serie A e outro contra o Padova (1 a 0) pela Coppa Italia. Fez parte do elenco campeão da Coppa Italia de 1990/91 e também esteve nas campanhas dos vices da Copa da UEFA de 1990/91, da Supercopa da Itália de 1991 e da Coppa Italia de 1992/93. Disputou sua última partida pela Roma em 4 de junho de 1995, contra a Cremonese, transferindo-se em seguida para a Fiorentina.",
+      "photo": "img/cards/piacentini.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "pivotto",
+      "name": "Pivotto",
+      "pos": "ZAG",
+      "country": "Itália",
+      "shirt": "27",
+      "aliases": [],
+      "seasonsText": "2 (1996/97-1997/98)",
+      "seasons": [
+        "1996/97",
+        "1997/98"
+      ],
+      "games": 20,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "",
+      "photo": "img/cards/pivotto.webp",
+      "photoFit": {
+        "x": 4.6,
+        "y": 13.7,
+        "zoom": 1.08
+      }
+    },
+    {
+      "id": "pizarro",
+      "name": "Pizarro",
+      "pos": "MEI",
+      "country": "Italia",
+      "shirt": "7",
+      "aliases": [],
+      "seasonsText": "7 (2006/07-2011-12)",
+      "seasons": [
+        "2006/07",
+        "2007/08",
+        "2008/09",
+        "2009/10",
+        "2010/11",
+        "2011/12"
+      ],
+      "games": 209,
+      "goals": 16,
+      "assists": 32,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (2006/07 e 2007/08)",
+        "1x Supercopa da Itália (2007)"
+      ],
+      "highlights": [
+        "3x vice campeão Serie A (2006/07, 2007/08 e 2009/10)",
+        "1x vice campeão Coppa Italia (2009/10)",
+        "3x vice campeão Supercopa da Itália (2006, 2008 e 2010)"
+      ],
+      "history": "Contratado em agosto de 2006 junto à Internazionale a pedido de Luciano Spalletti, o chileno David Pizarro tornou-se o cérebro do meio-campo da Roma. Formando uma dupla histórica com Daniele De Rossi, foi o maestro do vistoso esquema 4-2-3-1 da equipe, destacando-se pela precisão nos passes, controle de ritmo e visão de jogo. Protagonizou campanhas memoráveis, como o bicampeonato da Coppa Italia (2007 e 2008), a classificação sobre o Real Madrid nas oitavas da Champions League de 2007/08 e a disputa acirrada pelo Scudetto em 2009/10 sob o comando de Claudio Ranieri.\n\nApelidado de \"El Pek\", consolidou-se como um dos melhores registas do futebol italiano no período, sendo peça-chave na organização ofensiva giallorossa. Com a chegada do técnico Luis Enrique e a reformulação do elenco, perdeu espaço na temporada 2011/12, sendo emprestado ao Manchester City em janeiro de 2012 e encerrando em definitivo seu ciclo na capital italiana meses depois, ao se transferir para a Fiorentina.",
+      "photo": "img/cards/pizarro.webp",
+      "photoFit": {
+        "x": 0.9,
+        "y": 11.7,
+        "zoom": 1.14
+      }
+    },
+    {
+      "id": "pjanic",
+      "name": "Pjanić",
+      "pos": "MEI",
+      "country": "Bósnia e Herzegovina",
+      "shirt": "15",
+      "aliases": [],
+      "seasonsText": "5 (2011/12-2015/16)",
+      "seasons": [
+        "2011/12",
+        "2012/13",
+        "2013/14",
+        "2014/15",
+        "2015/16"
+      ],
+      "games": 185,
+      "goals": 30,
+      "assists": 44,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "2x Serie A (2013/14, 2014/15)",
+        "1x Coppa Italia 2012/13"
+      ],
+      "history": "O meia bósnio Miralem Pjanić foi contratado pela Roma junto ao Olympique Lyonnais em 31 de agosto de 2011 por 11 milhões de euros, assumindo a camisa 15 e estreando na Serie A em 11 de setembro de 2011, na derrota por 2 a 1 para o Cagliari. Marcou seu primeiro gol pelo clube em 20 de novembro de 2011, na vitória por 2 a 1 sobre o Lecce, e se firmou rapidamente como titular e principal especialista em bolas paradas do elenco. Ao longo de cinco temporadas com a camisa giallorossa, disputou 185 partidas oficiais e marcou 30 gols, participando dos vice-campeonatos da Coppa Italia 2012/13 e da Serie A em 2013/14 e 2014/15, mas sem conquistar títulos. Em junho de 2016, deixou a Roma ao se transferir para a Juventus por 32 milhões de euros.",
+      "photo": "img/cards/pjanic.webp",
+      "photoFit": {
+        "x": 1.2,
+        "y": 0,
+        "zoom": 1.22
+      }
+    },
+    {
+      "id": "prohaska",
+      "name": "Prohaska",
+      "pos": "MEI",
+      "country": "Austria",
+      "shirt": "8",
+      "aliases": [],
+      "seasonsText": "1 (1982/83)",
+      "seasons": [
+        "1982/83"
+      ],
+      "games": 34,
+      "goals": 5,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A 1982/83"
+      ],
+      "highlights": [],
+      "history": "Herbert Prohaska chegou à Roma no verão de 1982, vindo da Internazionale, tornando-se o primeiro jogador austríaco a vestir a camisa giallorossa. Conhecido como \"Schneckerl\", o meia elegante e de passe preciso atuou ao lado de nomes como Falcão e Carlo Ancelotti, superando o ceticismo inicial e tendo papel fundamental na conquista histórica do Scudetto na temporada 1982/83. Apesar de ter dois anos de contrato, encerrou sua passagem pela Roma após apenas uma temporada e retornou à Áustria no verão de 1983 para defender novamente o Austria Viena.",
+      "photo": "img/cards/prohaska.webp",
+      "photoFit": {
+        "x": -1.5,
+        "y": 19,
+        "zoom": 1.4
+      }
+    },
+    {
+      "id": "renato-gaucho",
+      "name": "Renato Gaúcho",
+      "pos": "ATA",
+      "country": "Brasil",
+      "shirt": "9",
+      "aliases": [
+        "Renato",
+        "Renato Gaúcho"
+      ],
+      "seasonsText": "1 (1988/89)",
+      "seasons": [
+        "1988/89"
+      ],
+      "games": 33,
+      "goals": 4,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Renato Gaúcho chegou à AS Roma no verão de 1988, vindo do Flamengo, cercado de grande expectativa após se destacar no futebol brasileiro e conquistar a Copa Libertadores e o Mundial de Clubes de 1983 pelo Grêmio. Atacante de força, velocidade e drible pela direita, porém, não conseguiu se adaptar ao futebol italiano nem à rotina do clube sob o comando de Nils Liedholm. Sua única temporada na capital (1988/89) foi marcada por atuações abaixo do esperado, falta de gols na Serie A e desgaste interno fora de campo, sem conquistar títulos. Em 1989, encerrou a breve passagem pela Europa e retornou ao futebol brasileiro para defender novamente o Flamengo.",
+      "photo": "img/cards/renato-gaucho.webp",
+      "photoFit": {
+        "x": -0.9,
+        "y": 17,
+        "zoom": 1.02
+      }
+    },
+    {
+      "id": "righetti",
+      "name": "Righetti",
+      "pos": "ZAG",
+      "country": "Italia",
+      "shirt": "3",
+      "aliases": [],
+      "seasonsText": "6 (1981/82-1986/87)",
+      "seasons": [
+        "1981/82",
+        "1982/83",
+        "1983/84",
+        "1984/85",
+        "1985/86",
+        "1986/87"
+      ],
+      "games": 172,
+      "goals": 2,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A 1982/83",
+        "2x Coppa Italia (1983/84, 1985/86)"
+      ],
+      "highlights": [
+        "2x vice campeão Serie A (1983/84, 1985/86)",
+        "1x vice campeão Champions League (1983/84)"
+      ],
+      "history": "Ubaldo Righetti foi formado nas categorias de base da Roma e subiu ao time principal na temporada 1981/82, sob o comando de Nils Liedholm. Defensor técnico e versátil, ganhou espaço gradualmente na rotação defensiva giallorossa, participou da conquista do histórico Scudetto em 1982/83 e também integrou o elenco bicampeão da Coppa Italia (1983/84 e 1985/86), além de estar presente na campanha do vice-campeonato da Copa dos Campeões da Europa em 1984. Após seis temporadas no clube, deixou a Roma no verão de 1987 para defender a Udinese.",
+      "photo": "img/cards/righetti.webp",
+      "photoFit": {
+        "x": 0.4,
+        "y": 16.6,
+        "zoom": 1.46
+      }
+    },
+    {
+      "id": "riise",
+      "name": "Riise",
+      "pos": "LAT",
+      "country": "Noruega",
+      "shirt": "17",
+      "aliases": [],
+      "seasonsText": "3 (2008/09-2010/11)",
+      "seasons": [
+        "2008/09",
+        "2009/10",
+        "2010/11"
+      ],
+      "games": 136,
+      "goals": 11,
+      "assists": 13,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "2x Supercoppa Italiana (2008, 2010)",
+        "1x Serie A 2009/10",
+        "1x Coppa Italia 2009/10"
+      ],
+      "history": "Riise chegou à AS Roma em 18 de junho de 2008, contratado junto ao Liverpool por 5 milhões de euros após sete anos na Inglaterra. Nas três temporadas em que vestiu a camisa 17, consolidou-se como titular na lateral esquerda e ficou marcado pela força nas finalizações e cobranças de falta, além de atuar improvisado como zagueiro quando necessário. Ao todo, disputou 136 jogos oficiais e marcou 11 gols, com destaque para o gol da vitória sobre a Juventus em Turim na Serie A de 2009/10 e o gol na Supercoppa Italiana de 2010 contra a Inter. Em 13 de julho de 2011, foi vendido ao Fulham por 2,625 milhões de euros.",
+      "photo": "img/cards/riise.webp",
+      "photoFit": {
+        "x": -4.3,
+        "y": 23.1,
+        "zoom": 1.3
+      }
+    },
+    {
+      "id": "rizzitelli",
+      "name": "Rizzitelli",
+      "pos": "ATA",
+      "country": "Italia",
+      "shirt": "11",
+      "aliases": [],
+      "seasonsText": "6 (1988/89-1993/94)",
+      "seasons": [
+        "1988/89",
+        "1989/90",
+        "1990/91",
+        "1991/92",
+        "1992/93",
+        "1993/94"
+      ],
+      "games": 154,
+      "goals": 29,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia (1990/91)"
+      ],
+      "highlights": [
+        "1x vice campeão Copa da UEFA (1990/91)",
+        "1x vice campeão Supercoppa Italiana (1991)",
+        "1x vice campeão Coppa Italia (1992/93)"
+      ],
+      "history": "Ruggiero Rizzitelli chegou à Roma no verão de 1988, vindo do Cesena como uma das principais promessas do ataque italiano. Permaneceu no clube por seis temporadas e, embora nunca tenha sido um artilheiro de números exuberantes, conquistou o carinho da torcida giallorossa pela entrega em campo, força física e participação decisiva em grandes jogos. Foi titular na campanha da conquista da Coppa Italia de 1990/91 e no vice-campeonato da Copa da UEFA na mesma temporada, marcando inclusive na final contra a Internazionale, além de integrar o elenco vice-campeão da Supercoppa Italiana (1991) e da Coppa Italia (1992/93). Após perder espaço na reta final de sua passagem, deixou a capital italiana em 1994 rumo ao Torino.",
+      "photo": "img/cards/rizzitelli.webp",
+      "photoFit": {
+        "x": -1.5,
+        "y": 19.8,
+        "zoom": 1.46
+      }
+    },
+    {
+      "id": "roberto-pruzzo",
+      "name": "Roberto Pruzzo",
+      "pos": "ATA",
+      "country": "Italia",
+      "shirt": "9",
+      "aliases": [],
+      "seasonsText": "10 (1978/79-1987/88)",
+      "seasons": [
+        "1978/79",
+        "1979/80",
+        "1980/81",
+        "1981/82",
+        "1982/83",
+        "1983/84",
+        "1984/85",
+        "1985/86",
+        "1986/87",
+        "1987/88"
+      ],
+      "games": 315,
+      "goals": 138,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (1982/83)",
+        "4x Coppa Italia (1979/80, 1980/81, 1983/84 e 1985/86)"
+      ],
+      "highlights": [
+        "1x vice campeão Champions (1983/84)",
+        "3x vice campeão Serie A (1980/81, 1983/84 e 1985/86)",
+        "3x Artilheiro da Serie A (1980/81, 18 gols,1981/82, 15 gols e 1985/86, 19 gols)",
+        "1x Artilheiro da Coppa Italia (1979/80, 6 gols)"
+      ],
+      "history": "Contratado em 1978 pelo então valor recorde do futebol italiano, Roberto Pruzzo, tornou-se a grande referência ofensiva da histórica equipe romanista dos anos 1980. Mesmo com 1,75 m de altura, consagrou-se pela impulsão impressionante no jogo aéreo e pelos gols decisivos, como a cabeçada contra o Genoa que confirmou o Scudetto de 1982/83 e o gol de empate na final da Copa dos Campeões de 1984 diante do Liverpool, no Estádio Olímpico. Depois de dez anos como ídolo absoluto e já com menos minutos na temporada 1987–88, despediu-se da Curva Sud homenageado com um mosaico histórico (\"106 volte grazie\", pelos seus gols na liga) antes de encerrar a carreira na Fiorentina.",
+      "photo": "img/cards/roberto-pruzzo.webp",
+      "photoFit": {
+        "x": -13.7,
+        "y": 23,
+        "zoom": 1.64
+      }
+    },
+    {
+      "id": "rosi",
+      "name": "Rosi",
+      "pos": "LAT",
+      "country": "Itália",
+      "shirt": "28, 38, 87",
+      "aliases": [],
+      "seasonsText": "6 (2004/05-2007/08, 2010/11-2011/12)",
+      "seasons": [
+        "2004/05",
+        "2005/06",
+        "2006/07",
+        "2007/08",
+        "2010/11",
+        "2011/12"
+      ],
+      "games": 98,
+      "goals": 3,
+      "assists": 6,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia 2006/07",
+        "1x Supercoppa Italiana 2007"
+      ],
+      "highlights": [
+        "2x Serie A (2005/06, 2006/07)",
+        "2x Coppa Italia (2004/05, 2005/06)",
+        "2x Supercoppa Italiana (2006, 2010)"
+      ],
+      "history": "Formado na base da Roma após deixar a Lazio aos 12 anos, Aleandro Rosi subiu ao elenco principal em 2004/05 e estreou na Serie A em 28 de maio de 2005, no empate por 0 a 0 com o Chievo. Ganhou espaço sob o comando de Luciano Spalletti nas duas temporadas seguintes, marcando seu primeiro gol na elite contra o Parma em setembro de 2006 e conquistando a Coppa Italia 2006/07 e a Supercoppa Italiana 2007 antes de ser emprestado ao Chievo e ao Livorno. Em 2009/10, o Siena adquiriu metade de seus direitos por 1,2 milhão de euros em copropriedade, mas o jogador retornou à Roma em julho de 2010 e o clube recomprou a outra metade por 700 mil euros em junho de 2011. Na temporada 2011/12, com o técnico Luis Enrique, atuou com maior regularidade como titular até rescindir seu contrato em consenso mútuo em 7 de agosto de 2012 para acertar com o Parma.",
+      "photo": "img/cards/rosi.webp",
+      "photoFit": {
+        "x": 2.8,
+        "y": 22.1,
+        "zoom": 1.4
+      }
+    },
+    {
+      "id": "salsano",
+      "name": "Salsano",
+      "pos": "VOL",
+      "country": "Italia",
+      "shirt": "4",
+      "aliases": [],
+      "seasonsText": "3 (1990/91-1992/93)",
+      "seasons": [
+        "1990/91",
+        "1991/92",
+        "1992/93"
+      ],
+      "games": 110,
+      "goals": 6,
+      "assists": 1,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia 1990/91"
+      ],
+      "highlights": [
+        "1x Copa da UEFA 1990/91",
+        "1x Supercopa da Itália 1991",
+        "1x Coppa Italia 1992/93"
+      ],
+      "history": "Fausto Salsano chegou à AS Roma no início da temporada 1990/91, vindo da Sampdoria. Em sua passagem de três temporadas pelo clube giallorosso, consolidou-se como uma peça útil no meio-campo e somou 110 partidas oficiais e 6 gols. Logo em seu primeiro ano, conquistou a Coppa Italia 1990/91, além de integrar o elenco vice-campeão da Copa da UEFA 1990/91, da Supercopa da Itália 1991 e da Coppa Italia 1992/93. Após o fim da temporada 1992/93, deixou a Roma para retornar à Sampdoria.",
+      "photo": "img/cards/salsano.webp",
+      "photoFit": {
+        "x": 0.6,
+        "y": 14.5,
+        "zoom": 1.66
+      }
+    },
+    {
+      "id": "scarnecchia",
+      "name": "Scarnecchia",
+      "pos": "ATA",
+      "country": "Italia",
+      "shirt": "11",
+      "aliases": [],
+      "seasonsText": "5 (1977/78-1981/82)",
+      "seasons": [
+        "1977/78",
+        "1978/79",
+        "1979/80",
+        "1980/81",
+        "1981/82"
+      ],
+      "games": 130,
+      "goals": 15,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (1979/80, 1980/81)"
+      ],
+      "highlights": [
+        "1x vice campeão Serie A (1980/81)"
+      ],
+      "history": "Roberto Scarnecchia foi um ponta-esquerda rápido, habilidoso e de boa condução de bola, formado nas categorias de base da Roma e promovido ao elenco principal na temporada 1977/78. Sob o comando de Nils Liedholm, ganhou espaço e confiança como titular pelo lado esquerdo do ataque, sendo peça importante na equipe que conquistou duas Coppe Italia consecutivas (1979/80 e 1980/81) e disputou o Scudetto de 1980/81 até o final. Embora querido pela torcida por ser prata da casa, acabou perdendo espaço com a renovação do setor ofensivo e deixou a Roma em 1982, transferindo-se para o Napoli na temporada que antecedeu o título italiano giallorosso.",
+      "photo": "img/cards/scarnecchia.webp",
+      "photoFit": {
+        "x": 2.5,
+        "y": 15.8,
+        "zoom": 1.2
+      }
+    },
+    {
+      "id": "sebastino-nela",
+      "name": "Sebastino Nela",
+      "pos": "LAT",
+      "country": "Italia",
+      "shirt": "3",
+      "aliases": [],
+      "seasonsText": "10 (1981/82-1991/92)",
+      "seasons": [
+        "1981/82",
+        "1982/83",
+        "1983/84",
+        "1984/85",
+        "1985/86",
+        "1986/87",
+        "1987/88",
+        "1988/89",
+        "1989/90",
+        "1990/91",
+        "1991/92"
+      ],
+      "games": 397,
+      "goals": 19,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (1982/83)",
+        "3x Coppa Italia (1983/84, 1985/86 e 1990/91)"
+      ],
+      "highlights": [
+        "1x vice campeão Champions (1983/84)",
+        "1x vice campeão Copa da UEFA (1990/91), 2x vice campeão Serie A (1983/84, 1985/86) 1x vice campeão Supercoppa Italia (1991)"
+      ],
+      "history": "Contratado em julho de 1981 junto ao Genoa, Sebastiano \"Sebino\" Nela tornou-se um dos maiores laterais da história da Roma e símbolo de raça da equipe nos anos 1980. Dono de vigor físico impressionante e versatilidade para atuar pelos dois lados do campo, foi titular absoluto no histórico título do Scudetto de 1982/83 sob o comando de Nils Liedholm, além de integrar a campanha vice-campeã da Champions em 198/84 e conquistar três títulos da Coppa Italia.\n\nEternizado no Hall da Fama do clube, Nela também marcou época pela superação: em 1987, sofreu uma gravíssima lesão no joelho que quase encerrou sua carreira, mas deu a volta por cima e seguiu como peça importante do elenco por mais cinco anos. Encerrou sua trajetória de mais de uma década na capital italiana em novembro de 1992, aos 31 anos, quando se transferiu para o Napoli.",
+      "photo": "img/cards/sebastino-nela.webp",
+      "photoFit": {
+        "x": 2.7,
+        "y": 33.5,
+        "zoom": 1.7
+      }
+    },
+    {
+      "id": "signorini",
+      "name": "Signorini",
+      "pos": "ZAG",
+      "country": "Italia",
+      "shirt": "6",
+      "aliases": [],
+      "seasonsText": "1 (1987/88)",
+      "seasons": [
+        "1987/88"
+      ],
+      "games": 39,
+      "goals": 0,
+      "assists": 0,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Gianluca Signorini chegou à AS Roma no verão de 1987, vindo do Parma, para reforçar o setor defensivo sob o comando de Nils Liedholm. Líbero elegante, técnico e de forte liderança em campo, permaneceu por apenas uma temporada com a camisa giallorossa (1987/88), participando da campanha que levou o clube ao terceiro lugar na Serie A. Sem conquistar títulos no período, deixou a capital italiana em 1988, transferindo-se para o Genoa, onde se tornaria ídolo histórico e eterno capitão.",
+      "photo": "img/cards/signorini.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 18.1,
+        "zoom": 1.2
+      }
+    },
+    {
+      "id": "silvano-benedetti",
+      "name": "Silvano Benedetti",
+      "pos": "ZAG",
+      "country": "Itália",
+      "shirt": "3",
+      "aliases": [
+        "Benedetti"
+      ],
+      "seasonsText": "3 (1992/93-1994/95)",
+      "seasons": [
+        "1992/93",
+        "1993/94",
+        "1994/95"
+      ],
+      "games": 73,
+      "goals": 6,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [
+        "1x Coppa Italia 1992/93"
+      ],
+      "history": "Silvano Benedetti chegou à AS Roma em 1992, contratado junto ao Torino após uma temporada em que disputou a final da Copa da UEFA. Na primeira temporada (1992/93), atuou como titular e disputou 46 partidas oficiais, incluindo a final da Coppa Italia perdida para o Torino, na qual marcou um gol contra no jogo de ida. Com a mudança de comando técnico, perdeu espaço nos anos seguintes e somou apenas 27 jogos oficiais entre 1993/94 e 1994/95, sendo sua última partida em 5 de março de 1995, contra a Sampdoria. Em janeiro de 1996, deixou o clube para acertar com o Alessandria, encerrando sua passagem pela equipe giallorossa.",
+      "photo": "img/cards/silvano-benedetti.webp",
+      "photoFit": {
+        "x": 1.2,
+        "y": 8.6,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "spinosi",
+      "name": "Spinosi",
+      "pos": "ZAG",
+      "country": "Italia",
+      "shirt": "2",
+      "aliases": [],
+      "seasonsText": "7 (1967/68-1969/70, 1978/79-1981/82)",
+      "seasons": [
+        "1967/68",
+        "1968/69",
+        "1969/70",
+        "1978/79",
+        "1979/80",
+        "1980/81",
+        "1981/82"
+      ],
+      "games": 150,
+      "goals": 7,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "3x Coppa Italia (1968/69, 1979/80, 1980/81)"
+      ],
+      "highlights": [
+        "1x Serie A (1980/81)"
+      ],
+      "history": "Luciano Spinosi teve duas passagens marcantes pela Roma. Chegou em 1967, vindo da Tevere Roma, e logo se destacou pela versatilidade e força na marcação, atuando como lateral e zagueiro na conquista da Coppa Italia de 1968/69 sob Helenio Herrera, antes de ser vendido à Juventus em 1970. Retornou à capital em 1978 para quatro temporadas sob o comando de Nils Liedholm, trazendo experiência e liderança defensiva na transição para os anos 1980, período em que conquistou mais duas Coppe Italia (1979/80 e 1980/81) e foi vice-campeão da Serie A em 1980/81. Deixou a Roma em definitivo em 1982 rumo ao Hellas Verona.",
+      "photo": "img/cards/spinosi.webp",
+      "photoFit": {
+        "x": 2.4,
+        "y": 6.1,
+        "zoom": 1.54
+      }
+    },
+    {
+      "id": "statuto",
+      "name": "Statuto",
+      "pos": "VOL",
+      "country": "Itália",
+      "shirt": "4",
+      "aliases": [],
+      "seasonsText": "3 (1994/95-1996/97)",
+      "seasons": [
+        "1994/95",
+        "1995/96",
+        "1996/97"
+      ],
+      "games": 85,
+      "goals": 3,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Formado nas categorias de base da Roma, integrou o elenco principal em 1989/90 sem estrear e acumulou passagens por Casertana, Cosenza e Udinese antes de retornar ao clube em 1994, a pedido de Carlo Mazzone. Estreou em 31 de agosto de 1994, contra o Fiorenzuola pela Coppa Italia, e se firmou como volante titular, chegando à seleção italiana em 1995 mesmo após sofrer uma fratura na fíbula. Disputou 85 partidas oficiais e marcou 3 gols em três temporadas (1994/95 a 1996/97). Em outubro de 1997 voltou à Udinese; retornou brevemente à Roma no início de 1998/99 sem entrar em campo com Zdeněk Zeman e saiu em 1999 para defender o Piacenza.",
+      "photo": "img/cards/statuto.webp",
+      "photoFit": {
+        "x": 0.1,
+        "y": 9.6,
+        "zoom": 1.36
+      }
+    },
+    {
+      "id": "stekelenburg",
+      "name": "Stekelenburg",
+      "pos": "GOL",
+      "country": "Países Baixos",
+      "shirt": "24",
+      "aliases": [],
+      "seasonsText": "2 (2011/12-2012/13)",
+      "seasons": [
+        "2011/12",
+        "2012/13"
+      ],
+      "games": 55,
+      "goals": 0,
+      "assists": null,
+      "goalsConceded": 78,
+      "cleanSheets": 13,
+      "titles": [],
+      "highlights": [
+        "1x Coppa Italia 2012/13"
+      ],
+      "history": "Maarten Stekelenburg chegou à AS Roma em 1º de agosto de 2011, contratado junto ao Ajax por cerca de 6,3 milhões de euros, tornando-se o primeiro jogador holandês da história do clube. Estreou em partidas oficiais contra o Slovan Bratislava, pela Europa League, e sofreu uma concussão logo em seu segundo jogo na Serie A, contra a Inter, em choque com o zagueiro Lúcio, encerrando a temporada 2011/12 com 33 jogos e 45 gols sofridos. Em 2012/13, perdeu a titularidade com Zdeněk Zeman para Mauro Goicoechea, mas voltou ao gol após a demissão do treinador e integrou a campanha do vice-campeonato da Coppa Italia. Em 5 de junho de 2013, foi transferido em definitivo para o Fulham por 5,6 milhões de euros.",
+      "photo": "img/cards/stekelenburg.webp",
+      "photoFit": {
+        "x": 9.7,
+        "y": -0.8,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "taddei",
+      "name": "Taddei",
+      "pos": "MEI",
+      "country": "Brasil",
+      "shirt": "11",
+      "aliases": [],
+      "seasonsText": "9 2005/06-2013/14)",
+      "seasons": [
+        "2005/06",
+        "2006/07",
+        "2007/08",
+        "2008/09",
+        "2009/10",
+        "2010/11",
+        "2011/12",
+        "2012/13",
+        "2013/14"
+      ],
+      "games": 296,
+      "goals": 31,
+      "assists": 40,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (2006/07 e 2007/08)",
+        "1x Supercoppa Italia (2007)"
+      ],
+      "highlights": [
+        "5x vice campeão Serie A (2005/06, 2006/07, 2007/08, 2009/10 e 2013/14)",
+        "3x vice campeão Coppa Italia (2005/06, 2009/10 e 2012/13)",
+        "3x vice campeão Supercoppa Italia(2006, 2008 e 2010)"
+      ],
+      "history": "Contratado sem custos junto ao Siena em junho de 2005, Rodrigo Taddei rapidamente conquistou a torcida da Roma pela entrega em campo e rara polivalência tática, atuando como ponta, meia e lateral ao longo de quase uma década. Sob o comando de Luciano Spalletti, viveu seu auge técnico: foi peça-chave nas conquistas nacionais do clube entre 2007 e 2008, imortalizou o drible \"Aurelio\" contra o Olympiacos e marcou gols memoráveis na Liga dos Campeões, incluindo em uma vitória contra o Real Madrid em pleno Santiago Bernabéu.\n\nDepois de perder minutos em temporadas marcadas por lesões e trocas de treinador, Taddei teve uma despedida digna ao ser reintegrado ao meio-campo por Rudi Garcia na campanha do vice-campeonato italiano de 2013/14. Sem acordo para renovação contratual, encerrou sua passagem pelo Olímpico em julho de 2014.",
+      "photo": "img/cards/taddei.webp",
+      "photoFit": {
+        "x": -1.3,
+        "y": 6,
+        "zoom": 1.66
+      }
+    },
+    {
+      "id": "tancredi",
+      "name": "Tancredi",
+      "pos": "GOL",
+      "country": "Italia",
+      "shirt": "1",
+      "aliases": [],
+      "seasonsText": "13 (1977/78-1989/90)",
+      "seasons": [
+        "1977/78",
+        "1978/79",
+        "1979/80",
+        "1980/81",
+        "1981/82",
+        "1982/83",
+        "1983/84",
+        "1984/85",
+        "1985/86",
+        "1986/87",
+        "1987/88",
+        "1988/89",
+        "1989/90"
+      ],
+      "games": 389,
+      "goals": null,
+      "assists": null,
+      "goalsConceded": 365,
+      "cleanSheets": 148,
+      "titles": [
+        "1x Serie A (1982/83)",
+        "4x Coppa Italia (1979/80, 1980/81, 1983/84 e 1985/86)"
+      ],
+      "highlights": [
+        "1x vice campeão Champions League (1983/84)",
+        "3x vice campeão Serie A (1980–81, 1983–84 e 1985–86)"
+      ],
+      "history": "Contratado em 1977 após passagem pelo Rimini, Franco Tancredi passou duas temporadas na reserva de Paolo Conti antes de assumir a titularidade em 1979/80 e se tornar o goleiro mais emblemático da história da Roma. Apesar da estatura modesta para a posição (1,76 m), compensava com explosão física, reflexos rápidos embaixo das traves, agilidade nas saídas nos pés dos atacantes e a característica defesa com apenas um braço esticado. Foi o pilar defensivo da grande equipe montada por Nils Liedholm e Dino Viola na década de 1980, destacando-se pela regularidade impressionante que o levou a disputar 258 partidas consecutivas pela Serie A entre 1980 e 1989 e a ser convocado pela Seleção Italiana para a Copa do Mundo de 1986.",
+      "photo": "img/cards/tancredi.webp",
+      "photoFit": {
+        "x": -0.4,
+        "y": 25.1,
+        "zoom": 1.48
+      }
+    },
+    {
+      "id": "tempestilli",
+      "name": "Tempestilli",
+      "pos": "ZAG",
+      "country": "Italia",
+      "shirt": "2",
+      "aliases": [],
+      "seasonsText": "6 (1987/88-1992/93)",
+      "seasons": [
+        "1987/88",
+        "1988/89",
+        "1989/90",
+        "1990/91",
+        "1991/92",
+        "1992/93"
+      ],
+      "games": 162,
+      "goals": 7,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia (1990/91)"
+      ],
+      "highlights": [
+        "1x vice-campeão Copa da UEFA (1990/91)",
+        "1x vice-campeão Supercoppa Italiana (1991)",
+        "1x vice-campeão Coppa Italia (1992/93)"
+      ],
+      "history": "Antonio Tempestilli chegou à Roma no verão de 1987, vindo do Como, para reforçar o setor defensivo giallorosso. Defensor versátil, atuando principalmente como lateral-direito e também como zagueiro, permaneceu seis temporadas no clube, destacando-se pela regularidade, força física e dedicação tática. Com a camisa da Roma, conquistou a Coppa Italia de 1990/91 e integrou os elencos vice-campeões da Copa da UEFA (1990/91), da Supercoppa Italiana (1991) e da Coppa Italia (1992/93). Encerrou sua passagem como jogador no clube em 1993, posteriormente seguindo ligado à Roma em funções técnicas e diretivas.",
+      "photo": "img/cards/tempestilli.webp",
+      "photoFit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "thern",
+      "name": "Thern",
+      "pos": "VOL",
+      "country": "Suécia",
+      "shirt": "14 (1995/96)",
+      "aliases": [],
+      "seasonsText": "3 (1994/95-1996/97)",
+      "seasons": [
+        "1994/95",
+        "1995/96",
+        "1996/97"
+      ],
+      "games": 69,
+      "goals": 3,
+      "assists": 4,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [],
+      "highlights": [],
+      "history": "Vindo do Napoli em meio às dificuldades financeiras do clube napolitano, o sueco Jonas Thern chegou à AS Roma em 1994 para reforçar o meio-campo sob o comando de Carlo Mazzone. Em sua primeira temporada, teve o espaço limitado pelo limite de três estrangeiros em campo, somando apenas 12 jogos na Serie A, mas ganhou sequência em 1995/96 e 1996/97. Em três temporadas pela Roma, disputou 69 partidas oficiais e marcou 3 gols e 4 assistências. Deixou o clube no verão de 1997, ao fim do contrato, transferindo-se para o Rangers, da Escócia.",
+      "photo": "img/cards/thern.webp",
+      "photoFit": {
+        "x": 0.3,
+        "y": 13.3,
+        "zoom": 1.72
+      }
+    },
+    {
+      "id": "tommasi",
+      "name": "Tommasi",
+      "pos": "VOL",
+      "country": "Italia",
+      "shirt": "17",
+      "aliases": [],
+      "seasonsText": "10 (1996/97-2005/06)",
+      "seasons": [
+        "1996/97",
+        "1997/98",
+        "1998/99",
+        "1999/00",
+        "2000/01",
+        "2001/02",
+        "2002/03",
+        "2003/04",
+        "2004/05",
+        "2005/06"
+      ],
+      "games": 351,
+      "goals": 21,
+      "assists": 17,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (2000/01)",
+        "1x Supercopa Italia (2001)"
+      ],
+      "highlights": [
+        "3x vice campeão Serie A (2001/02, 2003/04 e 2005/06)",
+        "3x vice campeão Coppa Italia (2002/03, 2004/05 e 2005/06)"
+      ],
+      "history": "Contratado em 1996 junto ao Hellas Verona, Damiano Tommasi tornou-se o motor incansável do meio-campo da Roma por uma década. Apelidado de \"Anima Candida\" (Alma Cândida) pela postura exemplar dentro e fora de campo, atingiu seu auge sob o comando de Fabio Capello na conquista do Scudetto de 2000–01, sendo o único jogador de linha do elenco a atuar em todas as 34 rodadas daquela campanha histórica.\n\nSua trajetória também ficou marcada pela superação após sofrer uma gravíssima lesão no joelho em um amistoso em 2004, que o afastou dos gramados por mais de um ano. No retorno, protagonizou um dos gestos mais nobres da história do futebol italiano ao pedir para receber apenas o salário mínimo da categoria (cerca de 1.500 euros mensais) na temporada 2005–06, encerrando sua passagem com status de ídolo ao transferir-se para o Levante, da Espanha, em julho de 2006.",
+      "photo": "img/cards/tommasi.webp",
+      "photoFit": {
+        "x": 1.9,
+        "y": 14.1,
+        "zoom": 1.1
+      }
+    },
+    {
+      "id": "tonetto",
+      "name": "Tonetto",
+      "pos": "LAT",
+      "country": "Itália",
+      "shirt": "22",
+      "aliases": [],
+      "seasonsText": "4 (2006/07 a 2009/10)",
+      "seasons": [
+        "2006/07",
+        "2007/08",
+        "2008/09",
+        "2009/10"
+      ],
+      "games": 122,
+      "goals": 1,
+      "assists": 12,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia 2006/07, 2007/08",
+        "1x Supercoppa Italiana 2007"
+      ],
+      "highlights": [
+        "3x Serie A 2006/07, 2007/08, 2009/10",
+        "1x Coppa Italia 2009/10",
+        "2x Supercoppa Italiana 2006, 2008"
+      ],
+      "history": "Max Tonetto chegou à Roma sem custos em meados de 2006, após encerrar seu contrato com a Sampdoria, e estreou oficialmente em 26 de agosto de 2006 entrando aos 81 minutos da derrota por 4 a 3 na prorrogação para a Internazionale pela Supercoppa Italiana. Contratado a pedido de Luciano Spalletti para atuar na lateral esquerda, firmou a titularidade com a camisa 22 nas duas primeiras temporadas, renovou o vínculo em novembro de 2007 e marcou seu único gol oficial pelo clube em 22 de março de 2008, na vitória por 2 a 1 sobre o Empoli pela Serie A. Na passagem, conquistou duas edições da Coppa Italia (atuando por 90 minutos na final de 2007/08 contra a Internazionale) e a Supercoppa Italiana de 2007, mas ficou marcado também pelo pênalti perdido que eliminou a equipe diante do Arsenal nas oitavas de final da Champions League de 2008/09, em 11 de março de 2009. Na temporada 2009/10, problemas persistentes no tornozelo restringiram sua participação a apenas oito jogos oficiais, encerrando sua trajetória em campo em 16 de maio de 2010, na vitória por 2 a 0 sobre o Chievo pela última rodada da Serie A. Deixou o clube sem custos ao fim do contrato, em 30 de junho de 2010, anunciando a aposentadoria do futebol profissional meses depois.",
+      "photo": "img/cards/tonetto.webp",
+      "photoFit": {
+        "x": 1.6,
+        "y": 11.9,
+        "zoom": 1.24
+      }
+    },
+    {
+      "id": "tovalieri",
+      "name": "Tovalieri",
+      "pos": "ATA",
+      "country": "Italia",
+      "shirt": "11",
+      "aliases": [],
+      "seasonsText": "2 (1982/83 e 1985/86)",
+      "seasons": [
+        "1982/83",
+        "1985/86"
+      ],
+      "games": 33,
+      "goals": 11,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (1982/83)",
+        "1x Coppa Italia (1985/86)"
+      ],
+      "highlights": [],
+      "history": "Formado nas categorias de base da AS Roma, Sandro Tovalieri integrou o elenco campeão italiano em 1982/83 sem chegar a entrar em campo oficialmente. Após duas temporadas emprestado ao Pescara e ao Arezzo na Serie B, retornou ao clube em 1985/86 sob o comando de Sven-Göran Eriksson, estreando na Serie A em setembro de 1985 contra a Atalanta. Conhecido como \"Il Cobra\" pelo faro de gol dentro da área, foi reserva utilizado com frequência naquela campanha, somando 33 jogos oficiais e 11 gols — com grande destaque na Coppa Italia, onde marcou 8 vezes, incluindo gol no jogo de ida da final contra a Sampdoria, e ajudou a equipe a conquistar o título (além do vice-campeonato da Serie A). Deixou a Roma ao fim da temporada 1985/86, transferindo-se para o Avellino.",
+      "photo": "img/cards/tovalieri.webp",
+      "photoFit": {
+        "x": -1.6,
+        "y": 12.1,
+        "zoom": 1.22
+      }
+    },
+    {
+      "id": "turone",
+      "name": "Turone",
+      "pos": "ZAG",
+      "country": "Italia",
+      "shirt": "5",
+      "aliases": [],
+      "seasonsText": "3 (1979/80-1981/82)",
+      "seasons": [
+        "1979/80",
+        "1980/81",
+        "1981/82"
+      ],
+      "games": 109,
+      "goals": 2,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (1979/80, 1980/81)"
+      ],
+      "highlights": [
+        "1x vice campeão Serie A (1980/81)"
+      ],
+      "history": "Maurizio Turone chegou à  Roma em 1979, vindo do Catanzaro, trazido pelo técnico Nils Liedholm para organizar a defesa como líbero. Com estilo firme, boa leitura de jogo e experiência, assumiu rapidamente a titularidade e foi peça importante na conquista da Coppa Italia nas temporadas 1979/80 e 1980/81. Seu nome ficou eternizado na história do clube e do futebol italiano pelo gol em maio de 1981, contra a Juventus em Turim, um gol de cabeça nos minutos finais, anulado por um impedimento polêmico, que teria encaminhado o Scudetto para a Roma. Deixou o clube em 1982, transferindo-se para o Bologna após a chegada de novos reforços para o setor defensivo.",
+      "photo": "img/cards/turone.webp",
+      "photoFit": {
+        "x": -1.6,
+        "y": 5.1,
+        "zoom": 1.14
+      }
+    },
+    {
+      "id": "vierchowod",
+      "name": "Vierchowod",
+      "pos": "ZAG",
+      "country": "Italia",
+      "shirt": "4",
+      "aliases": [],
+      "seasonsText": "1 (1982/83)",
+      "seasons": [
+        "1982/83"
+      ],
+      "games": 43,
+      "goals": null,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A 1982/83"
+      ],
+      "highlights": [],
+      "history": "Pietro Vierchowod chegou à Roma no verão de 1982, por empréstimo da Sampdoria, após ter se destacado na Fiorentina na temporada anterior. Sob o comando de Nils Liedholm, tornou-se imediatamente titular absoluto na defesa e disputou todas as 30 partidas da campanha do histórico Scudetto de 1982/83, formando uma retaguarda quase intransponível com sua força física e velocidade na marcação. Mesmo sendo peça-chave do título, a Roma não conseguiu mantê-lo em definitivo e ele retornou à Sampdoria em 1983 após apenas uma temporada pelos giallorossi.",
+      "photo": "img/cards/vierchowod.webp",
+      "photoFit": {
+        "x": 2.8,
+        "y": 21.1,
+        "zoom": 1.64
+      }
+    },
+    {
+      "id": "voller",
+      "name": "Völler",
+      "pos": "ATA",
+      "country": "Alemanha",
+      "shirt": "9",
+      "aliases": [],
+      "seasonsText": "6 (1987/88-1991/92)",
+      "seasons": [
+        "1987/88",
+        "1988/89",
+        "1989/90",
+        "1990/91",
+        "1991/92"
+      ],
+      "games": 198,
+      "goals": 68,
+      "assists": 9,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Coppa Italia (1990/91)"
+      ],
+      "highlights": [
+        "1x vice campeão Coppa UEFA (1990/91)",
+        "1x vice campeão Supercoppa (1991)",
+        "Artilheiro Coppa UEFA (1990/91)"
+      ],
+      "history": "Contratado em julho de 1987 junto ao Werder Bremen, o atacante alemão Rudi Völler enfrentou uma primeira temporada difícil devido a lesões, mas logo se transformou em um dos maiores ídolos estrangeiros da história da Roma. Apelidado pela torcida de \"Il Tedesco Volante\" (O Alemão Voador) pela entrega incansável, faro de gol e eficiência no jogo aéreo, viveu seu auge em 1990–91: foi o protagonista da conquista da Coppa Italia e artilheiro isolado da Coppa UEFA daquela edição, com 10 gols, na campanha que levou o clube até a decisão contra a Internazionale.\n\nEternizado no Hall da Fama giallorosso e consagrado também por conquistar a Copa do Mundo de 1990 com a Alemanha no próprio Estádio Olímpico durante sua passagem pelo clube, Völler manteve alta média de gols ao longo de cinco temporadas. Em julho de 1992, aos 32 anos e com o clube passando por reformulação no ataque, encerrou seu ciclo na capital italiana e transferiu-se para o Olympique de Marselha.",
+      "photo": "img/cards/voller.webp",
+      "photoFit": {
+        "x": 5.8,
+        "y": 24.7,
+        "zoom": 1.3
+      }
+    },
+    {
+      "id": "vucinic",
+      "name": "Vučinić",
+      "pos": "ATA",
+      "country": "Montenegro",
+      "shirt": "9",
+      "aliases": [],
+      "seasonsText": "5 (2006/07-2010/11)",
+      "seasons": [
+        "2006/07",
+        "2007/08",
+        "2008/09",
+        "2009/10",
+        "2010/11"
+      ],
+      "games": 202,
+      "goals": 64,
+      "assists": 28,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "2x Coppa Italia (2006/07, 2007/08)",
+        "1x Supercoppa Italiana 2007"
+      ],
+      "highlights": [
+        "3x Serie A (2006/07, 2007/08, 2009/10)",
+        "2x Supercoppa Italiana (2008, 2010)",
+        "1x Coppa Italia 2009/10"
+      ],
+      "history": "Vučinić chegou à AS Roma em 30 de agosto de 2006, por empréstimo do Lecce, sendo depois adquirido em operação total estimada em cerca de 19,5 milhões de euros. Após superar problemas no menisco na temporada inicial, firmou-se no ataque como centroavante ou ponta-esquerda, somando 202 jogos oficiais e 64 gols em cinco temporadas com a camisa 9. Durante sua passagem, conquistou duas Coppe Italia (2006/07 e 2007/08) e a Supercoppa Italiana de 2007, além de marcar gols decisivos na Champions League contra Manchester United, Real Madrid e Chelsea e uma doppietta no clássico contra a Lazio em abril de 2010. Em 1º de agosto de 2011, foi vendido à Juventus por 15 milhões de euros.",
+      "photo": "img/cards/vucinic.webp",
+      "photoFit": {
+        "x": 1.9,
+        "y": 30.6,
+        "zoom": 1.34
+      }
+    },
+    {
+      "id": "walter-samuel",
+      "name": "Walter Samuel",
+      "pos": "ZAG",
+      "country": "Argentina",
+      "shirt": "19",
+      "aliases": [],
+      "seasonsText": "4 2000/01-2003/04)",
+      "seasons": [
+        "2000/01",
+        "2001/02",
+        "2002/03",
+        "2003/04"
+      ],
+      "games": 173,
+      "goals": 11,
+      "assists": 2,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A (2000/01)",
+        "1x Supercoppa Italia"
+      ],
+      "highlights": [
+        "2x vice campeão Serie A (2001/02, 2003/04)",
+        "1x vice campeão Coppa Italia (2002/03)"
+      ],
+      "history": "Contratado em julho de 2000 junto ao Boca Juniors, o zagueiro argentino Walter Samuel tornou-se imediatamente o pilar da defesa da Roma. Apelidado pela torcida de \"Il Muro\" (O Muro) pela imposição física, antecipação precisa e força no jogo aéreo, foi peça indispensável no esquema com três zagueiros de Fabio Capello na conquista histórica do Scudetto de 2000/01.\n\nConsolidado como um dos melhores defensores do futebol mundial durante suas quatro temporadas na capital italiana, Samuel manteve regularidade impressionante e protagonizou grandes atuações em clássicos e na Europa. Em meio à crise financeira atravessada pelo clube na época, encerrou sua passagem em maio de 2004, sendo negociado com o Real Madrid por cerca de 25 milhões de euros.",
+      "photo": "img/cards/walter-samuel.webp",
+      "photoFit": {
+        "x": -1.6,
+        "y": -1.3,
+        "zoom": 1.12
+      }
+    },
+    {
+      "id": "zago",
+      "name": "Zago",
+      "pos": "ZAG",
+      "country": "Brasil",
+      "shirt": "3 (1998/99-2001/02)",
+      "aliases": [
+        "Antônio Carlos Zago"
+      ],
+      "seasonsText": "5 (1997/98-2001/02)",
+      "seasons": [
+        "1997/98",
+        "1998/99",
+        "1999/00",
+        "2000/01",
+        "2001/02"
+      ],
+      "games": 138,
+      "goals": 2,
+      "assists": 2,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A 2000/01",
+        "1x Supercoppa Italiana 2001"
+      ],
+      "highlights": [
+        "1x Serie A 2001/02"
+      ],
+      "history": "Antônio Carlos Zago chegou à Roma em janeiro de 1998, contratado junto ao Corinthians por 7,2 milhões, e estreou na Serie A em 11 de fevereiro de 1998 na vitória por 3 a 1 sobre o Lecce. Sob o comando de Zdeněk Zeman e depois de Fabio Capello, firmou-se como zagueiro titular, formando uma defesa sólida ao lado de Aldair, Walter Samuel e Jonathan Zebina. Nas cinco temporadas pelo clube, conquistou o Scudetto de 2000/01 e a Supercoppa Italiana de 2001, além do vice-campeonato da Serie A em 2001/02. Deixou a Roma em 2002 para assinar com o Beşiktaş, da Turquia.",
+      "photo": "img/cards/zago.webp",
+      "photoFit": {
+        "x": -0.9,
+        "y": 20.6,
+        "zoom": 1.38
+      }
+    },
+    {
+      "id": "zanetti",
+      "name": "Zanetti",
+      "pos": "VOL",
+      "country": "Itália",
+      "shirt": "4",
+      "aliases": [],
+      "seasonsText": "2 (1999/00 a 2000/01)",
+      "seasons": [
+        "1999/00",
+        "2000/01"
+      ],
+      "games": 44,
+      "goals": 0,
+      "assists": 2,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A 2000/01"
+      ],
+      "highlights": [],
+      "history": "Cristiano Zanetti chegou à AS Roma em agosto de 1999, vindo da Internazionale em acordo de copropriedade a pedido do técnico Fabio Capello. Em sua primeira temporada na capital italiana, 1999/00, teve dificuldades de adaptação e disputou 14 partidas oficiais entre Serie A, Coppa Italia e Copa da UEFA. Na campanha seguinte, 2000/01, aproveitou a lesão de Emerson para assumir a titularidade no meio de campo, atuou em 30 jogos oficiais e teve papel decisivo na conquista do terceiro Scudetto da história do clube. Em junho de 2001, a Internazionale recomprou seus direitos econômicos e o jogador retornou a Milão após somar 44 jogos e um título italiano.",
+      "photo": "img/cards/zanetti.webp",
+      "photoFit": {
+        "x": -6.9,
+        "y": 19,
+        "zoom": 1.36
+      }
+    },
+    {
+      "id": "zebina",
+      "name": "Zebina",
+      "pos": "ZAG",
+      "country": "França",
+      "shirt": "15",
+      "aliases": [],
+      "seasonsText": "4 (2000/01 a 2003/04)",
+      "seasons": [
+        "2000/01",
+        "2001/02",
+        "2002/03",
+        "2003/04"
+      ],
+      "games": 126,
+      "goals": 1,
+      "assists": null,
+      "goalsConceded": null,
+      "cleanSheets": null,
+      "titles": [
+        "1x Serie A 2000/01",
+        "1x Supercoppa Italiana 2001"
+      ],
+      "highlights": [
+        "1x Serie A 2001/02",
+        "1x Coppa Italia 2002/03",
+        "1x Serie A 2003/04"
+      ],
+      "history": "Em junho de 2000, Jonathan Zebina chegou à AS Roma vindo do Cagliari em acordo de copropriedade, passando a atuar como zagueiro e lateral direito sob o comando de Fabio Capello. Logo em sua temporada de estreia, 2000/01, conquistou a Serie A e, no início da campanha seguinte, venceu a Supercoppa Italiana de 2001 diante da Fiorentina. Ao longo de quatro temporadas na capital italiana, disputou 126 partidas oficiais pelo clube e marcou seu único gol na Serie A 2003/04, justamente contra a Juventus. Com o encerramento de seu contrato em 2004, deixou a Roma sem custos para se juntar à Juventus.",
+      "photo": "img/cards/zebina.webp",
+      "photoFit": {
+        "x": 1.5,
+        "y": 33.9,
+        "zoom": 1.58
+      }
+    }
+  ]
+}
