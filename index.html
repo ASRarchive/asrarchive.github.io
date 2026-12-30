@@ -630,7 +630,7 @@
       { nome: "2010s",     arquivo: "paginas/2010s.html", secoes: true },
       { nome: "JOGOS",     arquivo: "paginas/jogos.html",titulos: false },
       { nome: "ÍDOLOS",    arquivo: "paginas/IDOLOS.html" },
-      { nome: "JOGADORES", arquivo: "paginas/JOGADORES.html" },
+      { nome: "JOGADORES", arquivo: "paginas/JOGADORES.html", jogadores: true },
       { nome: "DERBY",     arquivo: "paginas/DERBY.html" },
       { nome: "ESTATÍSTICAS", arquivo: "paginas/statsplayer.html", titulos: false, jogadores: true },
       { nome: "SOBRE",     arquivo: "paginas/SOBRE.html", titulos: false}
@@ -1312,6 +1312,7 @@
           if (paginaAberta && paginaAberta.secoes) {
             configurarBarraSecoes(doc);
             ligarJogosDaTemporada(doc);
+            ligarJogadoresDaTemporada(doc);
           } else {
             limparBarraSecoes();
           }
@@ -1848,6 +1849,109 @@
           doc.head.appendChild(st);
           doc.addEventListener('click', abrirJogoDaLinha);
           doc.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrirJogoDaLinha(e); });
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // LINKS DE JOGADORES (XI INICIAL e Reservas das temporadas)
+      // -------------------------------------------------------------------
+      const CARDS_JSON = 'paginas/jogadorescards.json';
+      let jogadoresCards = null;
+
+      // ignora acento, pontuação, número, letra dobrada e oe/ae/ue (Voeller = Völler)
+      function nomeTokens(s) {
+        return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+          .replace(/[^a-z]+/g, ' ').replace(/([oau])e/g, '$1').replace(/(.)\1+/g, '$1')
+          .trim().split(' ').filter(Boolean);
+      }
+
+      function acharJogadorPorNome(texto, temporada, lista) {
+        const todos = nomeTokens(texto);
+        const iniciais = todos.filter((x) => x.length === 1);
+        const t = todos.filter((x) => x.length > 1);
+        if (!t.length) return null;
+        const onde = (a, b) => a.findIndex((_, i) => b.every((x, j) => a[i + j] === x));
+        let achados = [];
+        lista.forEach((p) => {
+          const anos = p.seasons || [];
+          const naEpoca = anos.some((s) => s.slice(0, 4) === temporada);
+          // folga de 1 temporada para cadastro incompleto; temporada exata tem prioridade
+          if (anos.length && temporada && !anos.some((s) => Math.abs(s.slice(0, 4) - temporada) <= 1)) return;
+          let nota = 0;
+          [p.name, p.id].concat(p.aliases || []).forEach((n) => {
+            if (/\d/.test(n || '')) return;
+            const k = nomeTokens(n);
+            if (!k.length) return;
+            if (iniciais.length && k.length > 1 && !iniciais.some((i) => k[0][0] === i)) return;
+            const a = onde(t, k), b = onde(k, t);
+            if (a === 0 && t.length === k.length) nota = Math.max(nota, 3);
+            else if ((a >= 0 && a + k.length === t.length) || (b >= 0 && b + t.length === k.length)) nota = Math.max(nota, 2);
+            else if (a > 0 || (a === 0 && k.length > 1)) nota = Math.max(nota, 1);
+          });
+          if (nota) achados.push({ id: p.id, nota: nota + (naEpoca ? 10 : 0) });
+        });
+        achados.sort((x, y) => y.nota - x.nota);
+        if (!achados.length || (achados[1] && achados[1].nota === achados[0].nota)) return null;
+        return achados[0].id;
+      }
+
+      const SEPARADOR_NOMES = /(\s*(?:\(|\)|,|;|\/|\||\d+\s*[-–—.)º°]*|\s[-–—]\s)\s*)/;
+
+      function ligarJogadoresDaTemporada(doc) {
+        const pagina = state.pages.find((p) => /(^|\/)jogadores\.html$/i.test(p.arquivo));
+        if (!doc || !doc.body || !pagina) return;
+        if (!jogadoresCards) {
+          jogadoresCards = fetch(CARDS_JSON)
+            .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then((j) => j.players || [])
+            .catch((e) => { console.warn('Jogadores não carregados:', e); jogadoresCards = null; return null; });
+        }
+        jogadoresCards.then((lista) => {
+          let atual = null;
+          try { atual = pageFrame.contentDocument; } catch (_) {}
+          if (!lista || atual !== doc) return;
+          let temporada = '', ancora = '', dentro = false;
+          doc.body.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,table').forEach((el) => {
+            if (/^H\d$/.test(el.tagName)) {
+              const m = JOGO_TEMPORADA.exec(el.textContent || '');
+              if (m) { temporada = m[1]; ancora = el.id || ''; }
+              dentro = false;
+              return;
+            }
+            const rotulo = textoNormalizado(el.textContent);
+            if (/^(XI INICIAL|RESERVAS?)\b.{0,2}$/.test(rotulo)) { dentro = true; return; }
+            const forte = el.querySelector('strong,b');
+            if (el.tagName === 'TABLE' || (forte && textoNormalizado(forte.textContent) === rotulo)) { dentro = false; return; }
+            if (!dentro) return;
+
+            const nos = [];
+            const andar = doc.createTreeWalker(el, 4);
+            while (andar.nextNode()) if (!andar.currentNode.parentElement.closest('a')) nos.push(andar.currentNode);
+            nos.forEach((no) => {
+              const partes = no.nodeValue.split(SEPARADOR_NOMES);
+              const frag = doc.createDocumentFragment();
+              let ligou = false;
+              partes.forEach((parte, i) => {
+                const slug = i % 2 ? null : acharJogadorPorNome(parte, temporada, lista);
+                if (!slug) { frag.appendChild(doc.createTextNode(parte)); return; }
+                const a = doc.createElement('a');
+                a.href = '#';
+                a.textContent = parte;
+                a.addEventListener('click', (e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  // o botão voltar retorna para a mesma temporada
+                  try {
+                    if (ancora) history.replaceState(null, '', buildHashForRoute(state.activePageId, ancora));
+                  } catch (_) {}
+                  navigateTo(pagina.id, slug);
+                });
+                frag.appendChild(a);
+                ligou = true;
+              });
+              if (ligou) no.parentNode.replaceChild(frag, no);
+            });
+          });
         });
       }
 
